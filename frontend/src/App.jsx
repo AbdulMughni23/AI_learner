@@ -1,0 +1,704 @@
+import { useEffect, useState, useRef } from "react";
+import {
+  Books,
+  Plus,
+  SignOut,
+  UsersThree,
+  PaperPlaneRight,
+  FileText,
+  Trash,
+  UploadSimple,
+  SlidersHorizontal,
+  ChatsCircle,
+  Stack,
+  ArrowRight,
+  List,
+  X,
+} from "@phosphor-icons/react";
+import { api } from "./models/workspace";
+import PasswordInput from "./components/lib/PasswordInput";
+import { ChatSidebarProvider } from "./components/WorkspaceChat/ChatContainer/ChatSidebar";
+import SourcesSidebar from "./components/WorkspaceChat/ChatContainer/SourcesSidebar";
+import Citations from "./components/WorkspaceChat/ChatContainer/ChatHistory/Citation";
+const providers = {
+  search: "Document search",
+  ollama: "Ollama",
+  openai: "OpenAI",
+  openrouter: "OpenRouter",
+};
+function Brand() {
+  return (
+    <div className="brand">
+      <Books weight="duotone" size={29} /> Study
+    </div>
+  );
+}
+function credentials(setup) {
+  return (
+    <>
+      <label>
+        Username
+        <input name="name" required autoComplete="username" maxLength={40} />
+      </label>
+      <label>
+        Password
+        <PasswordInput
+          name="password"
+          required
+          minLength={10}
+          placeholder="At least 10 characters"
+          autoComplete={setup ? "new-password" : "current-password"}
+        />
+      </label>
+    </>
+  );
+}
+function roles(current = "student", onChange) {
+  return (
+    <select
+      aria-label="Role"
+      name="role"
+      defaultValue={current}
+      onChange={onChange}
+    >
+      <option value="student">Student</option>
+      <option value="teacher">Teacher</option>
+      <option value="admin">Admin</option>
+    </select>
+  );
+}
+export default function App() {
+  const [session, setSession] = useState(),
+    [spaces, setSpaces] = useState([]),
+    [id, setId] = useState(),
+    [detail, setDetail] = useState(),
+    [users, setUsers] = useState([]),
+    [panel, setPanel] = useState(""),
+    [busy, setBusy] = useState(false),
+    [error, setError] = useState(""),
+    [mobile, setMobile] = useState(false),
+    [reply, setReply] = useState(null),
+    [question, setQuestion] = useState("");
+  const end = useRef(),
+    input = useRef();
+  const user = session?.user,
+    staff = user && user.role !== "student",
+    admin = user?.role === "admin",
+    w = spaces.find((s) => s.id === id),
+    base = "w/" + id;
+  async function run(fn) {
+    setError("");
+    setBusy(true);
+    try {
+      await fn();
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setBusy(false);
+      setReply(null);
+    }
+  }
+  async function refresh(next = id) {
+    const list = await api("workspaces");
+    const current = list.find((s) => s.id === next) || list[0];
+    const state = current ? await api("w/" + current.id) : null;
+    setSpaces(list);
+    setId(current?.id);
+    setDetail(state);
+    if (current?.id !== id) setQuestion("");
+  }
+  async function init() {
+    const state = await api("session");
+    setSession(state);
+    if (state.user) {
+      await refresh();
+      if (state.user.role !== "student") setUsers(await api("users"));
+    }
+  }
+  useEffect(() => {
+    run(init);
+  }, []);
+  useEffect(() => {
+    end.current?.scrollIntoView({ block: "end" });
+  }, [detail, reply]);
+  function show(name) {
+    setMobile(false);
+    setError("");
+    setPanel(name);
+  }
+  useEffect(() => {
+    const escape = (e) => {
+      if (e.key === "Escape" && !busy) {
+        setPanel("");
+        setMobile(false);
+      }
+    };
+    window.addEventListener("keydown", escape);
+    return () => window.removeEventListener("keydown", escape);
+  }, [busy]);
+  const submit = (fn) => (e) => {
+    e.preventDefault();
+    if (busy) return;
+    const values = Object.fromEntries(new FormData(e.currentTarget));
+    run(() => fn(values));
+  };
+  const notice = error && (
+    <p role="alert" className="notice">
+      {error}
+    </p>
+  );
+  if (!session)
+    return <div className="center">{notice || "Opening Study…"}</div>;
+  if (!user)
+    return (
+      <div className="center">
+        <form
+          className="card"
+          onSubmit={submit(async (data) => {
+            await api("login", { ...data, setup: session.setup });
+            await init();
+          })}
+        >
+          <Brand />
+          <h1>{session.setup ? "Create an administrator" : "Welcome back"}</h1>
+          <p>
+            {session.setup
+              ? "Set up the first account on this computer."
+              : "Sign in to your workspaces."}
+          </p>
+          {credentials(session.setup)}
+          {notice}
+          <button className="primary" disabled={busy}>
+            {session.setup ? "Create account" : "Sign in"}
+            <ArrowRight />
+          </button>
+        </form>
+      </div>
+    );
+  async function ask() {
+    if (!question.trim() || busy) return;
+    const q = question;
+    setReply({ q, answer: "" });
+    let answer = "";
+    const sources = await api(
+      base + "/chat",
+      { q, provider: w.provider },
+      "POST",
+      (text) => {
+        answer += text;
+        setReply({ q, answer });
+      },
+    );
+    setDetail({
+      ...detail,
+      history: [...detail.history, { q, answer, sources }],
+    });
+    setQuestion("");
+    setTimeout(() => input.current?.focus(), 50);
+  }
+  const newButton = staff && (
+    <button
+      className="btn"
+      disabled={busy}
+      onClick={() => show("New workspace")}
+    >
+      <Plus />
+      New workspace
+    </button>
+  );
+  return (
+    <div className="layout">
+      {mobile && <div className="scrim" onClick={() => setMobile(false)} />}
+      <nav className={mobile ? "open" : ""}>
+        <Brand />
+        {newButton}
+        <div className="eyebrow">Workspaces</div>
+        <div className="grow overflow-auto">
+          {spaces.map((s) => (
+            <button
+              key={s.id}
+              className={"row " + (s.id === id ? "selected" : "")}
+              disabled={busy}
+              onClick={() =>
+                run(async () => {
+                  await refresh(s.id);
+                  show("");
+                })
+              }
+            >
+              <Stack />
+              <span className="truncate">{s.name}</span>
+            </button>
+          ))}
+        </div>
+        {admin && (
+          <button className="row" disabled={busy} onClick={() => show("Users")}>
+            <UsersThree />
+            Users & roles
+          </button>
+        )}
+        <footer>
+          <b>{user.name[0].toUpperCase()}</b>
+          <div className="grow truncate">
+            {user.name}
+            <small>{user.role}</small>
+          </div>
+          <button
+            aria-label="Sign out"
+            title="Sign out"
+            disabled={busy}
+            onClick={() =>
+              run(async () => {
+                await api("logout", {});
+                location.reload();
+              })
+            }
+          >
+            <SignOut />
+          </button>
+        </footer>
+      </nav>
+      <main>
+        <header>
+          <button
+            className="hamb"
+            aria-label="Menu"
+            onClick={() => setMobile(true)}
+          >
+            <List />
+          </button>
+          <strong className="grow truncate">{w?.name || "Workspaces"}</strong>
+          {w && (
+            <>
+              <button
+                disabled={busy}
+                className="btn"
+                onClick={() => show("Documents")}
+              >
+                <FileText />
+                Files · {detail.docs.length}
+              </button>
+              {w.manage && (
+                <>
+                  <button
+                    className="btn"
+                    aria-label="Members"
+                    disabled={busy}
+                    onClick={() => show("Members")}
+                  >
+                    <UsersThree />
+                  </button>
+                  <button
+                    className="btn"
+                    aria-label="Settings"
+                    disabled={busy}
+                    onClick={() => show("Settings")}
+                  >
+                    <SlidersHorizontal />
+                  </button>
+                </>
+              )}
+            </>
+          )}
+        </header>
+        {!panel && notice}
+        {!w ? (
+          <section className="welcome">
+            <Stack />
+            <h1>
+              {staff ? "Create your first workspace" : "No workspaces yet"}
+            </h1>
+            <p>
+              {staff
+                ? "Group your reading and conversations by subject."
+                : "Ask a teacher to add you to a workspace."}
+            </p>
+            {newButton}
+          </section>
+        ) : (
+          <ChatSidebarProvider key={id + "-" + !!detail.history.length}>
+            <div className="chat">
+              <section className="column">
+                <div className="scroll">
+                  <div className="thread">
+                    {!detail.history.length && !reply && (
+                      <div className="welcome">
+                        <ChatsCircle weight="duotone" />
+                        <h1>
+                          {detail.docs.length
+                            ? "What would you like to explore?"
+                            : "Start with your reading"}
+                        </h1>
+                        <p>
+                          {detail.docs.length
+                            ? "Ask about a topic, then open Sources to check the original passages."
+                            : w.manage
+                              ? "Upload a document to find and cite passages in this workspace."
+                              : "Your teacher can add documents here."}
+                        </p>
+                        {w.manage && !detail.docs.length && (
+                          <button
+                            className="primary"
+                            onClick={() => show("Documents")}
+                          >
+                            <UploadSimple />
+                            Add documents
+                          </button>
+                        )}
+                      </div>
+                    )}
+                    {[...detail.history, ...(reply ? [reply] : [])].map(
+                      ({ q, answer, sources }, i) => (
+                        <article key={i}>
+                          <div className="bubble">{q}</div>
+                          <div className="by">
+                            <Books weight="duotone" />
+                            Study
+                          </div>
+                          <div className="answer">{answer || "Thinking…"}</div>
+                          {sources?.length > 0 && (
+                            <div className="refs">
+                              <Citations sources={sources} />
+                              <span>
+                                {sources
+                                  .map(
+                                    (s, i) =>
+                                      "[" +
+                                      (i + 1) +
+                                      "] " +
+                                      s.title +
+                                      (s.page ? " · p. " + s.page : ""),
+                                  )
+                                  .join("   ")}
+                              </span>
+                            </div>
+                          )}
+                        </article>
+                      ),
+                    )}
+                    <div ref={end} />
+                  </div>
+                </div>
+                <div className="compose">
+                  <div className="box">
+                    <textarea
+                      ref={input}
+                      aria-label="Question"
+                      rows={2}
+                      maxLength={3000}
+                      placeholder={
+                        w.provider === "search"
+                          ? "Search your documents…"
+                          : "Ask a question…"
+                      }
+                      value={question}
+                      disabled={busy}
+                      onChange={(e) => setQuestion(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (
+                          e.key === "Enter" &&
+                          !e.shiftKey &&
+                          !e.nativeEvent.isComposing
+                        ) {
+                          e.preventDefault();
+                          run(ask);
+                        }
+                      }}
+                    />
+                    <div className="line">
+                      <button
+                        disabled={!w.manage || busy}
+                        onClick={() => show("Settings")}
+                      >
+                        {providers[w.provider]} {w.model}
+                      </button>
+                      <button
+                        className="primary"
+                        aria-label="Send"
+                        disabled={busy || !question.trim()}
+                        onClick={() => run(ask)}
+                      >
+                        <PaperPlaneRight weight="fill" />
+                      </button>
+                    </div>
+                  </div>
+                  <div className="line foot">
+                    <span>
+                      {w.provider === "search"
+                        ? "Keyword matches · No AI model"
+                        : w.provider !== "ollama"
+                          ? "Cloud · Questions, excerpts and recent chat go to "+ providers[w.provider]
+                          : "Local model · Verify the cited passages"}
+                    </span>
+                    <button
+                      disabled={busy}
+                      onClick={() =>
+                        confirm("Clear your chat history?") &&
+                        run(async () => {
+                          await api(base + "/chat", undefined, "DELETE");
+                          await refresh();
+                        })
+                      }
+                    >
+                      Clear chat
+                    </button>
+                  </div>
+                </div>
+              </section>
+              <SourcesSidebar />
+            </div>
+          </ChatSidebarProvider>
+        )}
+      </main>
+      {panel && (
+        <div
+          className="overlay"
+          onMouseDown={(e) => {
+            if (e.target === e.currentTarget && !busy) show("");
+          }}
+        >
+          <section className="card" role="dialog" aria-label={panel}>
+            <div className="line">
+              <h2>{panel}</h2>
+              <button
+                disabled={busy}
+                aria-label="Close"
+                onClick={() => show("")}
+              >
+                <X />
+              </button>
+            </div>
+            {notice}
+            <fieldset disabled={busy}>
+              {panel === "New workspace" && (
+                <form
+                  onSubmit={submit(async (data) => {
+                    const s = await api("workspaces", data);
+                    await refresh(s.id);
+                    show("");
+                  })}
+                >
+                  <label>
+                    Workspace name
+                    <input
+                      name="name"
+                      required
+                      autoFocus
+                      maxLength={80}
+                      placeholder="e.g. Year 10 Physics"
+                    />
+                  </label>
+                  <button className="primary">Create workspace</button>
+                </form>
+              )}
+              {panel === "Users" && (
+                <>
+                  <form
+                    onSubmit={submit(async (data) => {
+                      await api("users", data);
+                      setUsers(await api("users"));
+                      show("");
+                    })}
+                  >
+                    {credentials(true)}
+                    <label>Role{roles()}</label>
+                    <button className="primary">Add user</button>
+                  </form>
+                  {users
+                    .filter((u) => u.id !== user.id)
+                    .map((u) => (
+                      <div key={u.id} className="line item">
+                        {u.name}
+                        {roles(u.role, (e) => {
+                          const role = e.target.value;
+                          e.target.value = u.role;
+                          run(async () => {
+                            await api("users/" + u.id + "/role", { role });
+                            setUsers(await api("users"));
+                            show("");
+                          });
+                        })}
+                      </div>
+                    ))}
+                </>
+              )}
+              {panel === "Members" && (
+                <>
+                  <p>Administrators and the owner always have access.</p>
+                  {users
+                    .filter((u) => u.id !== w.owner && u.role !== "admin")
+                    .map((u) => (
+                      <label className="line item" key={u.id}>
+                        {u.name} · {u.role}
+                        <input
+                          type="checkbox"
+                          checked={detail.members.includes(u.id)}
+                          onChange={(e) =>
+                            run(async () => {
+                              await api(base + "/member", {
+                                id: u.id,
+                                enabled: e.target.checked,
+                              });
+                              await refresh();
+                            })
+                          }
+                        />
+                      </label>
+                    ))}
+                </>
+              )}
+              {panel === "Documents" && (
+                <>
+                  {w.manage && (
+                    <label className="upload">
+                      <UploadSimple />
+                      {busy ? "Processing…" : "Upload a document"}
+                      <small>TXT, MD, DOCX or text PDF · Up to 8 MB</small>
+                      <input
+                        type="file"
+                        accept=".txt,.md,.docx,.pdf"
+                        onChange={(e) => {
+                          const f = e.target.files[0];
+                          e.target.value = "";
+                          if (f)
+                            run(async () => {
+                              await api(
+                                base +
+                                  "/upload?name=" +
+                                  encodeURIComponent(f.name),
+                                f,
+                              );
+                              await refresh();
+                            });
+                        }}
+                      />
+                    </label>
+                  )}
+                  {!detail.docs.length && <p>No files yet.</p>}
+                  {detail.docs.map((d) => (
+                    <div className="line item" key={d.id}>
+                      <FileText />
+                      <span className="grow">{d.name}</span>
+                      {w.manage && (
+                        <button
+                          aria-label="Delete file"
+                          onClick={() =>
+                            confirm(
+                              "Remove this file from search? Previous chat excerpts will remain.",
+                            ) &&
+                            run(async () => {
+                              await api(
+                                base + "/docs/" + d.id,
+                                undefined,
+                                "DELETE",
+                              );
+                              await refresh();
+                            })
+                          }
+                        >
+                          <Trash />
+                        </button>
+                      )}
+                    </div>
+                  ))}
+                </>
+              )}
+              {panel === "Settings" && (
+                <Settings
+                  w={w}
+                  submit={submit}
+                  save={async (data) => {
+                    await api(base + "/settings", data);
+                    await refresh();
+                    show("");
+                  }}
+                  remove={() =>
+                    confirm(
+                      "Delete workspace, files and chats for everyone?",
+                    ) &&
+                    run(async () => {
+                      await api(base, undefined, "DELETE");
+                      await refresh();
+                      show("");
+                    })
+                  }
+                />
+              )}
+            </fieldset>
+          </section>
+        </div>
+      )}
+    </div>
+  );
+}
+function Settings({ w, submit, save, remove }) {
+  const [provider, set] = useState(w.provider);
+  return (
+    <form
+      onSubmit={submit((data) =>
+        save({ ...data, temperature: Number(data.temperature) }),
+      )}
+    >
+      <label>
+        Workspace name
+        <input required name="name" defaultValue={w.name} />
+      </label>
+      <label>
+        Response mode
+        <select
+          name="provider"
+          value={provider}
+          onChange={(e) => set(e.target.value)}
+        >
+          {Object.entries(providers).map(([k, v]) => (
+            <option key={k} value={k}>
+              {v}
+            </option>
+          ))}
+        </select>
+      </label>
+      {provider === "search" ? (
+        <p>Find exact passages locally using keywords. No API key required.</p>
+      ) : (
+        <>
+          <label>
+            Model name
+            <input
+              key={provider}
+              name="model"
+              required
+              defaultValue={w.provider === provider ? w.model : ""}
+              placeholder={
+                provider === "ollama"
+                  ? "Installed Ollama model"
+                  : "OpenAI chat model"
+              }
+            />
+          </label>
+          <p>
+            {provider === "ollama"
+              ? "Uses Ollama on this computer at port 11434 by default."
+              : "Cloud mode sends recent conversation, questions and retrieved text to " + providers[provider] + ". Requires the API key on the server."}
+          </p>
+        </>
+      )}
+      <label>
+        Temperature
+        <input
+          type="number"
+          name="temperature"
+          min="0"
+          max="1"
+          step="0.1"
+          defaultValue={w.temperature}
+        />
+      </label>
+      <div className="line">
+        <button type="button" className="danger" onClick={remove}>
+          Delete workspace
+        </button>
+        <button className="primary">Save settings</button>
+      </div>
+    </form>
+  );
+}
