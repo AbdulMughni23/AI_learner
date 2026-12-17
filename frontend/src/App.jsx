@@ -78,7 +78,8 @@ export default function App() {
     [error, setError] = useState(""),
     [mobile, setMobile] = useState(false),
     [reply, setReply] = useState(null),
-    [question, setQuestion] = useState("");
+    [question, setQuestion] = useState(""),
+    [quiz, setQuiz] = useState(null);
   const end = useRef(),
     input = useRef();
   const user = session?.user,
@@ -278,8 +279,20 @@ export default function App() {
                 <FileText />
                 Files · {detail.docs.length}
               </button>
-              {w.manage && (
+              {w.manage && (  
                 <>
+                  <button
+                    className="btn"
+                    disabled={busy}
+                    onClick={() =>
+                      run(async () => {
+                        setQuiz(await api(base + "/quiz", undefined, "POST"));
+                        show("Quiz");
+                      })
+                    }
+                  >
+                    Quiz
+                  </button>
                   <button
                     className="btn"
                     aria-label="Members"
@@ -602,6 +615,17 @@ export default function App() {
                     </div>
                   ))}
                 </>
+              )}
+              {panel === "Quiz" && quiz && (
+                <ol>
+                  {quiz.questions.map((q, i) => (
+                    <li key={i}>
+                      {q.question}
+                      <br />
+                      <small>{q.source}</small>
+                    </li>
+                  ))}
+                </ol>
               )}
               {panel === "Settings" && (
                 <Settings

@@ -230,6 +230,25 @@ app.delete("/api/w/:id/chat", (req, res) => {
   run("DELETE FROM chats WHERE w=? AND u=?", req.workspace.id, req.user.id);
   res.json({ ok: true });
 });
+app.post("/api/w/:id/quiz", async (req, res) => {
+  manage(req); // teachers and admins only, for now
+  const chunks = all(
+    "SELECT docs.name AS title, text FROM chunks JOIN docs ON docs.id=chunks.doc WHERE docs.w=? LIMIT 3",
+    req.workspace.id,
+  );
+  check(chunks.length, "Upload a document first.", 422);
+  const r = await fetch(
+    (process.env.STUDY_URL || "http://127.0.0.1:8001") + "/quiz",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chunks }),
+      signal: AbortSignal.timeout(60000),
+    },
+  ).catch(() => null);
+  check(r?.ok, "Study service unavailable.", 502);
+  res.json(await r.json());
+});
 app.use(express.static(path.resolve(__dirname, "../frontend/dist")));
 app.use((e, req, res, next) => {
   if (res.headersSent) return next(e);
