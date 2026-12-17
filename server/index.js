@@ -230,25 +230,59 @@ app.delete("/api/w/:id/chat", (req, res) => {
   run("DELETE FROM chats WHERE w=? AND u=?", req.workspace.id, req.user.id);
   res.json({ ok: true });
 });
-app.post("/api/w/:id/quiz", async (req, res) => {
-  manage(req); // teachers and admins only, for now
-  const chunks = all(
-    "SELECT docs.name AS title, text FROM chunks JOIN docs ON docs.id=chunks.doc WHERE docs.w=? LIMIT 3",
-    req.workspace.id,
-  );
-  check(chunks.length, "Upload a document first.", 422);
+
+
+async function study(route, body) {
   const r = await fetch(
-    (process.env.STUDY_URL || "http://127.0.0.1:8001") + "/quiz",
+    (process.env.STUDY_URL || "http://127.0.0.1:8001") + route,
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chunks }),
-      signal: AbortSignal.timeout(60000),
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(120000),
     },
   ).catch(() => null);
-  check(r?.ok, "Study service unavailable.", 502);
-  res.json(await r.json());
+  check(r?.ok, "Study service could not make the question. Try again.", 502);
+  return r.json();
+}
+app.post("/api/w/:id/quiz", async (req, res) => {
+  manage(req);
+  const count = Math.max(1, Math.min(Number(req.body?.count) || 3, 10));
+  const avoid = (Array.isArray(req.body?.avoid) ? req.body.avoid : [])
+    .slice(0, 30)
+    .map((q) => String(q).slice(0, 500));
+  const chunks = all(
+    "SELECT chunks.rowid AS id, docs.name AS title, text FROM chunks JOIN docs ON docs.id=chunks.doc WHERE docs.w=? ORDER BY random() LIMIT 8",
+    req.workspace.id,
+  );
+  check(chunks.length, "Upload a document first.", 422);
+  res.json(await study("/quiz", { chunks, count, avoid }));
 });
+app.post("/api/w/:id/quiz/edit", async (req, res) => {
+  manage(req);
+  const q = req.body?.question || {};
+  // The passage must belong to THIS workspace
+  const chunk = get(
+    "SELECT chunks.rowid AS id, docs.name AS title, text FROM chunks JOIN docs ON docs.id=chunks.doc WHERE chunks.rowid=? AND docs.w=?",
+    Number(q.chunk),
+    req.workspace.id,
+  );
+  check(chunk, "Source passage not found.", 404);
+  res.json(
+    await study("/quiz/edit", {
+      chunk,
+      question: {
+        question: String(q.question || "").slice(0, 1000),
+        options: (Array.isArray(q.options) ? q.options : []).slice(0, 4).map((o) => String(o).slice(0, 300)),
+        answer: String(q.answer || "").slice(0, 300),
+      },
+      instruction: clean(req.body?.instruction, 500),
+    }),
+  );
+});
+
+
+
 app.use(express.static(path.resolve(__dirname, "../frontend/dist")));
 app.use((e, req, res, next) => {
   if (res.headersSent) return next(e);

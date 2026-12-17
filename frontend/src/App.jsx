@@ -79,7 +79,10 @@ export default function App() {
     [mobile, setMobile] = useState(false),
     [reply, setReply] = useState(null),
     [question, setQuestion] = useState(""),
-    [quiz, setQuiz] = useState(null);
+    [quiz, setQuiz] = useState([]),
+    [count, setCount] = useState(5),
+    [editing, setEditing] = useState(-1),
+    [instruction, setInstruction] = useState("");
   const end = useRef(),
     input = useRef();
   const user = session?.user,
@@ -122,11 +125,15 @@ export default function App() {
   useEffect(() => {
     end.current?.scrollIntoView({ block: "end" });
   }, [detail, reply]);
+  
   function show(name) {
     setMobile(false);
     setError("");
     setPanel(name);
   }
+  const update = (i, q) =>
+    setQuiz((list) => list.map((x, k) => (k === i ? q : x)));
+  
   useEffect(() => {
     const escape = (e) => {
       if (e.key === "Escape" && !busy) {
@@ -284,12 +291,7 @@ export default function App() {
                   <button
                     className="btn"
                     disabled={busy}
-                    onClick={() =>
-                      run(async () => {
-                        setQuiz(await api(base + "/quiz", undefined, "POST"));
-                        show("Quiz");
-                      })
-                    }
+                    onClick={() => show("Quiz")}
                   >
                     Quiz
                   </button>
@@ -616,24 +618,138 @@ export default function App() {
                   ))}
                 </>
               )}
-              {panel === "Quiz" && quiz && (
-                <ol>
-                  {quiz.questions.map((q, i) => (
-                    <li key={i}>
-                      <strong>{q.question}</strong>
-                      <ul>
-                        {(q.options || []).map((o, j) => (
-                          <li key={j}>
-                            {o === q.answer ? "✔ " : ""}
-                            {o}
-                          </li>
-                        ))}
-                      </ul>
-                      <small>{q.source}</small>
-                    </li>
-                  ))}
-                </ol>
+
+              
+              {panel === "Quiz" && (
+                <>
+                  <div className="line">
+                    <input
+                      type="number"
+                      min="1"
+                      max="10"
+                      value={count}
+                      aria-label="Number of questions"
+                      onChange={(e) => setCount(Number(e.target.value))}
+                    />
+                    <button
+                      className="primary"
+                      onClick={() =>
+                        run(async () => {
+                          const d = await api(base + "/quiz", { count });
+                          setQuiz(d.questions);
+                          setEditing(-1);
+                        })
+                      }
+                    >
+                      Generate
+                    </button>
+                    {quiz.length > 0 && (
+                      <button
+                        onClick={() =>
+                          run(async () => {
+                            const d = await api(base + "/quiz", {
+                              count,
+                              avoid: quiz.map((x) => x.question),
+                            });
+                            setQuiz([...quiz, ...d.questions]);
+                          })
+                        }
+                      >
+                        Add {count} more
+                      </button>
+                    )}
+                  </div>
+                  <ol>
+                    {quiz.map((q, i) => (
+                      <li key={i}>
+                        {editing === i ? (
+                          <div>
+                            <textarea
+                              value={q.question}
+                              aria-label="Question"
+                              onChange={(e) => update(i, { ...q, question: e.target.value })}
+                            />
+                            {q.options.map((o, j) => (
+                              <div className="line" key={j}>
+                                <input
+                                  type="radio"
+                                  name={"answer" + i}
+                                  aria-label="Correct answer"
+                                  checked={o === q.answer}
+                                  onChange={() => update(i, { ...q, answer: o })}
+                                />
+                                <input
+                                  value={o}
+                                  aria-label={"Option " + (j + 1)}
+                                  onChange={(e) =>
+                                    update(i, {
+                                      ...q,
+                                      options: q.options.map((x, k) => (k === j ? e.target.value : x)),
+                                      answer: o === q.answer ? e.target.value : q.answer,
+                                    })
+                                  }
+                                />
+                              </div>
+                            ))}
+                            <div className="line">
+                              <input
+                                placeholder="Or tell the AI what to change, e.g. use simpler numbers"
+                                value={instruction}
+                                onChange={(e) => setInstruction(e.target.value)}
+                              />
+                              <button
+                                disabled={!instruction.trim()}
+                                onClick={() =>
+                                  run(async () => {
+                                    const d = await api(base + "/quiz/edit", { question: q, instruction });
+                                    update(i, d.questions[0]);
+                                    setInstruction("");
+                                  })
+                                }
+                              >
+                                Apply
+                              </button>
+                            </div>
+                            <button className="primary" onClick={() => setEditing(-1)}>
+                              Done
+                            </button>
+                          </div>
+                        ) : (
+                          <>
+                            <strong>{q.question}</strong>
+                            <ul>
+                              {q.options.map((o, j) => (
+                                <li key={j}>
+                                  {o === q.answer ? "✔ " : ""}
+                                  {o}
+                                </li>
+                              ))}
+                            </ul>
+                            <small>{q.source}</small>{" "}
+                            <button onClick={() => { setInstruction(""); setEditing(i); }}>Edit</button>{" "}
+                            <button
+                              onClick={() =>
+                                run(async () => {
+                                  const d = await api(base + "/quiz", {
+                                    count: 1,
+                                    avoid: quiz.map((x) => x.question),
+                                  });
+                                  update(i, d.questions[0]);
+                                })
+                              }
+                            >
+                              Retry
+                            </button>
+                          </>
+                        )}
+                      </li>
+                    ))}
+                  </ol>
+                </>
               )}
+
+
+
               {panel === "Settings" && (
                 <Settings
                   w={w}
