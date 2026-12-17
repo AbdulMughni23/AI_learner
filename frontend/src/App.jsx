@@ -620,8 +620,15 @@ export default function App() {
                 <ol>
                   {quiz.questions.map((q, i) => (
                     <li key={i}>
-                      {q.question}
-                      <br />
+                      <strong>{q.question}</strong>
+                      <ul>
+                        {(q.options || []).map((o, j) => (
+                          <li key={j}>
+                            {o === q.answer ? "✔ " : ""}
+                            {o}
+                          </li>
+                        ))}
+                      </ul>
                       <small>{q.source}</small>
                     </li>
                   ))}
