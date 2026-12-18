@@ -336,6 +336,34 @@ app.delete("/api/w/:id/quizzes/:quiz", (req, res) => {
   res.json({ ok: true });
 });
 
+app.post("/api/w/:id/quizzes/:quiz/attempt", (req, res) => {
+  // Only approved quizzes in THIS workspace can be answered
+  const quiz = get(
+    "SELECT questions FROM quizzes WHERE id=? AND w=? AND approved=1",
+    req.params.quiz,
+    req.workspace.id,
+  );
+  check(quiz, "Quiz not available.", 404);
+  const qs = JSON.parse(quiz.questions);
+  const given = Array.isArray(req.body?.answers) ? req.body.answers : [];
+  check(
+    given.length === qs.length && given.every((a) => typeof a === "string" && a),
+    "Answer every question.",
+  );
+  const results = qs.map((q, i) => ({ correct: given[i] === q.answer, answer: q.answer }));
+  const score = results.filter((r) => r.correct).length;
+  run(
+    "INSERT INTO attempts(quiz,u,answers,score,total,created) VALUES(?,?,?,?,?,?)",
+    req.params.quiz,
+    req.user.id,
+    JSON.stringify(given.map((a) => a.slice(0, 300))),
+    score,
+    qs.length,
+    Date.now(),
+  );
+  // Answers are revealed only after submitting
+  res.json({ score, total: qs.length, results });
+});
 
 
 app.use(express.static(path.resolve(__dirname, "../frontend/dist")));

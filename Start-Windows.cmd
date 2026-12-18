@@ -14,4 +14,5 @@ if not exist node_modules\.package-lock.json (
  )
 )
 call npm start
+powershell -NoProfile -Command "Get-NetTCPConnection -LocalPort 3001 -State Listen -ErrorAction SilentlyContinue | ForEach-Object { $p = Get-Process -Id $_.OwningProcess -ErrorAction SilentlyContinue; if ($p.ProcessName -eq 'node') { Stop-Process -Id $p.Id -Force; Write-Host 'Stopped old server'; Start-Sleep -Seconds 2 } }"
 pause

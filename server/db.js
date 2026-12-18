@@ -25,6 +25,11 @@ db.exec(`CREATE TABLE IF NOT EXISTS quizzes(
   w INTEGER REFERENCES workspaces ON DELETE CASCADE,
   title TEXT, questions TEXT, approved INTEGER DEFAULT 0,
   author INTEGER REFERENCES users)`);
+db.exec(`CREATE TABLE IF NOT EXISTS attempts(
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  quiz INTEGER REFERENCES quizzes ON DELETE CASCADE,
+  u INTEGER REFERENCES users ON DELETE CASCADE,
+  answers TEXT, score INTEGER, total INTEGER, created INTEGER)`);
 const run = (sql, ...args) => db.prepare(sql).run(...args);
 const get = (sql, ...args) => db.prepare(sql).get(...args);
 const all = (sql, ...args) => db.prepare(sql).all(...args);
