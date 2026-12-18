@@ -20,6 +20,11 @@ for (const sql of [
   "ALTER TABLE docs ADD COLUMN importance INTEGER DEFAULT 3",
   "ALTER TABLE docs ADD COLUMN kind TEXT DEFAULT 'persistent'",
 ]) try { db.exec(sql); } catch {}
+db.exec(`CREATE TABLE IF NOT EXISTS quizzes(
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  w INTEGER REFERENCES workspaces ON DELETE CASCADE,
+  title TEXT, questions TEXT, approved INTEGER DEFAULT 0,
+  author INTEGER REFERENCES users)`);
 const run = (sql, ...args) => db.prepare(sql).run(...args);
 const get = (sql, ...args) => db.prepare(sql).get(...args);
 const all = (sql, ...args) => db.prepare(sql).all(...args);

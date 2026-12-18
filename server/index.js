@@ -281,6 +281,61 @@ app.post("/api/w/:id/quiz/edit", async (req, res) => {
   );
 });
 
+function checkQuestions(qs) {
+  check(Array.isArray(qs) && qs.length > 0 && qs.length <= 50, "Add at least one question.");
+  return qs.map((q, i) => {
+    const question = String(q.question || "").trim();
+    const options = (Array.isArray(q.options) ? q.options : []).map((o) => String(o).trim());
+    const answer = String(q.answer || "").trim();
+    check(question && question.length <= 1000, `Question ${i + 1} is empty or too long.`);
+    check(
+      options.length === 4 && new Set(options).size === 4 && options.every((o) => o && o.length <= 300),
+      `Question ${i + 1} needs 4 different options.`,
+    );
+    check(options.includes(answer), `Question ${i + 1}: pick the correct answer.`);
+    return { question, options, answer, source: String(q.source || "").slice(0, 180), chunk: Number(q.chunk) || 0 };
+  });
+}
+app.get("/api/w/:id/quizzes", (req, res) => {
+  const rows = all(
+    "SELECT id,title,questions,approved FROM quizzes WHERE w=? " +
+      (req.manage ? "" : "AND approved=1 ") + "ORDER BY id DESC",
+    req.workspace.id,
+  );
+  res.json(
+    rows.map((r) => {
+      const qs = JSON.parse(r.questions);
+      // Students never receive answers or sources
+      return { ...r, questions: req.manage ? qs : qs.map(({ question, options }) => ({ question, options })) };
+    }),
+  );
+});
+app.post("/api/w/:id/quizzes", (req, res) => {
+  manage(req);
+  const title = clean(req.body?.title, 120);
+  const questions = JSON.stringify(checkQuestions(req.body?.questions));
+  const approved = req.body?.approved ? 1 : 0;
+  const id = Number(req.body?.id);
+  if (id) {
+    const r = run(
+      "UPDATE quizzes SET title=?,questions=?,approved=? WHERE id=? AND w=?",
+      title, questions, approved, id, req.workspace.id,
+    );
+    check(r.changes, "Quiz not found.", 404);
+    return res.json({ id });
+  }
+  const r = run(
+    "INSERT INTO quizzes(w,title,questions,approved,author) VALUES(?,?,?,?,?)",
+    req.workspace.id, title, questions, approved, req.user.id,
+  );
+  res.json({ id: Number(r.lastInsertRowid) });
+});
+app.delete("/api/w/:id/quizzes/:quiz", (req, res) => {
+  manage(req);
+  run("DELETE FROM quizzes WHERE id=? AND w=?", req.params.quiz, req.workspace.id);
+  res.json({ ok: true });
+});
+
 
 
 app.use(express.static(path.resolve(__dirname, "../frontend/dist")));

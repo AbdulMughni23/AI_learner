@@ -82,7 +82,11 @@ export default function App() {
     [quiz, setQuiz] = useState([]),
     [count, setCount] = useState(5),
     [editing, setEditing] = useState(-1),
-    [instruction, setInstruction] = useState("");
+    [instruction, setInstruction] = useState(""),
+    [quizId, setQuizId] = useState(0),
+    [title, setTitle] = useState(""),
+    [saved, setSaved] = useState([]);
+    
   const end = useRef(),
     input = useRef();
   const user = session?.user,
@@ -134,6 +138,13 @@ export default function App() {
   const update = (i, q) =>
     setQuiz((list) => list.map((x, k) => (k === i ? q : x)));
   
+  const saveQuiz = (approved) =>
+  run(async () => {
+    const d = await api(base + "/quizzes", { id: quizId, title, questions: quiz, approved });
+    setQuizId(d.id);
+    setSaved(await api(base + "/quizzes"));
+  });
+
   useEffect(() => {
     const escape = (e) => {
       if (e.key === "Escape" && !busy) {
@@ -291,7 +302,12 @@ export default function App() {
                   <button
                     className="btn"
                     disabled={busy}
-                    onClick={() => show("Quiz")}
+                    onClick={() =>
+                        run(async () => {
+                          setSaved(await api(base + "/quizzes"));
+                          show("Quiz");
+                        })
+                      }
                   >
                     Quiz
                   </button>
@@ -622,6 +638,37 @@ export default function App() {
               
               {panel === "Quiz" && (
                 <>
+                {saved.length > 0 && (
+                  <ul>
+                    {saved.map((s) => (
+                      <li key={s.id}>
+                        <strong>{s.title}</strong> · {s.approved ? "Approved" : "Draft"} · {s.questions.length} questions{" "}
+                        <button
+                          onClick={() => {
+                            setQuiz(s.questions);
+                            setQuizId(s.id);
+                            setTitle(s.title);
+                            setEditing(-1);
+                          }}
+                        >
+                          Open
+                        </button>{" "}
+                        <button
+                          onClick={() =>
+                            confirm("Delete this quiz?") &&
+                            run(async () => {
+                              await api(base + "/quizzes/" + s.id, undefined, "DELETE");
+                              if (quizId === s.id) { setQuizId(0); setQuiz([]); }
+                              setSaved(await api(base + "/quizzes"));
+                            })
+                          }
+                        >
+                          Delete
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
                   <div className="line">
                     <input
                       type="number"
@@ -638,6 +685,8 @@ export default function App() {
                           const d = await api(base + "/quiz", { count });
                           setQuiz(d.questions);
                           setEditing(-1);
+                          setQuizId(0);
+                          setTitle("");
                         })
                       }
                     >
@@ -745,6 +794,19 @@ export default function App() {
                       </li>
                     ))}
                   </ol>
+                  {quiz.length > 0 && (
+                    <div className="line">
+                      <input
+                        placeholder="Quiz title"
+                        value={title}
+                        onChange={(e) => setTitle(e.target.value)}
+                      />
+                      <button onClick={() => saveQuiz(false)}>Save draft</button>
+                      <button className="primary" onClick={() => saveQuiz(true)}>
+                        Approve
+                      </button>
+                    </div>
+                  )}
                 </>
               )}
 
