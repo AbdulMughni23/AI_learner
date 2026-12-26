@@ -1,3 +1,5 @@
 {
-  "generator": "nvidia/nemotron-3.5-super-vl:free"
+  "generator": "nvidia/nemotron-3.5-super-vl:free",
+  "checker": "nvidia/nemotron-3.5-super-vl:free",
+  "structure": "nvidia/nemotron-3.5-super-vl:free"
 }
