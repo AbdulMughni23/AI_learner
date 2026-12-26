@@ -29,19 +29,20 @@ def clean_text(t):
     return re.sub(r"\s+", " ", t).strip()
 
 
-# 1. Everything in reading order (same as before)
+# 1. Everything in reading order, each remembering its Docling reference
 SKIP = {DocItemLabel.CAPTION, DocItemLabel.PAGE_HEADER, DocItemLabel.PAGE_FOOTER}
 items = []
 for item, _ in doc.iterate_items():
     page = item.prov[0].page_no if item.prov else 0
+    ref = item.self_ref
     if item.label in (DocItemLabel.TITLE, DocItemLabel.SECTION_HEADER):
-        items.append({"kind": "heading", "text": clean_heading(item.text), "page": page})
+        items.append({"kind": "heading", "text": clean_heading(item.text), "page": page, "ref": ref})
     elif item.label in (DocItemLabel.PICTURE, DocItemLabel.TABLE):
-        items.append({"kind": item.label.value, "text": clean_text(item.caption_text(doc)), "page": page})
+        items.append({"kind": item.label.value, "text": clean_text(item.caption_text(doc)), "page": page, "ref": ref})
     elif item.label == DocItemLabel.FORMULA:
-        items.append({"kind": "formula", "text": item.text, "page": page})
+        items.append({"kind": "formula", "text": item.text, "page": page, "ref": ref})
     elif item.label not in SKIP and getattr(item, "text", "").strip():
-        items.append({"kind": "text", "text": clean_text(item.text), "page": page})
+        items.append({"kind": "text", "text": clean_text(item.text), "page": page, "ref": ref})
 
 # 2. Headings with the first line of text under each, for context
 heads = []
@@ -142,23 +143,34 @@ def check(data):
     return problems, got
 
 
-# 3. Ask, check, retry (max 3)
-messages = [{"role": "system", "content": PROMPT}, {"role": "user", "content": listing}]
-start = time.time()
-for attempt in range(1, 4):
-    text = ask(messages)
-    try:
-        problems, got = check(json.loads(text[text.index("{"): text.rindex("}") + 1]))
-    except Exception:
-        problems, got = ["reply was not valid JSON"], {}
-    if not problems:
-        break
-    print(f"Attempt {attempt} failed:", problems)
-    messages += [{"role": "assistant", "content": text},
-                 {"role": "user", "content": "Fix these problems and reply with the full JSON only: " + "; ".join(problems)}]
-else:
+# 3. Ask, check, retry (max 3), or reuse the saved answer if the headings haven't changed
+def decide():
+    messages = [{"role": "system", "content": PROMPT}, {"role": "user", "content": listing}]
+    start = time.time()
+    for attempt in range(1, 4):
+        text = ask(messages)
+        try:
+            problems, got = check(json.loads(text[text.index("{"): text.rindex("}") + 1]))
+        except Exception:
+            problems, got = ["reply was not valid JSON"], {}
+        if not problems:
+            print(f"Structure decided in {time.time() - start:.0f} s (attempt {attempt})\n")
+            return got
+        print(f"Attempt {attempt} failed:", problems)
+        messages += [{"role": "assistant", "content": text},
+                     {"role": "user", "content": "Fix these problems and reply with the full JSON only: " + "; ".join(problems)}]
     raise SystemExit("Could not get a valid structure after 3 tries")
-print(f"Structure decided in {time.time() - start:.0f} s (attempt {attempt})\n")
+
+
+CACHE = HERE / "parse_out" / "structure.json"
+titles = [h["text"] for h in heads]
+saved = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
+if saved.get("titles") == titles:
+    got = {int(k): v for k, v in saved["got"].items()}
+    print("Using saved structure (no AI call)\n")
+else:
+    got = decide()
+    CACHE.write_text(json.dumps({"titles": titles, "got": got}, indent=1, ensure_ascii=False), encoding="utf-8")
 
 # 4. Build the tree and attach content
 tree, current, box = [], None, None
@@ -179,7 +191,7 @@ for x in items:
             if e["box"] in ("term", "investigation_title"):
                 if current is None:
                     current = new_node(1, "(before first heading)", x["page"])
-                current["blocks"].append({"kind": "text", "text": x["text"], "page": x["page"], "box": box})
+                current["blocks"].append({"kind": "text", "text": x["text"], "page": x["page"], "box": box, "ref": x["ref"]})
             else:
                 box = e["box"]
             continue

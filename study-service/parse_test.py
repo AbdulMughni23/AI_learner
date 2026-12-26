@@ -1,3 +1,7 @@
+import os
+os.environ["DISABLE_KERNEL_MAPPING"] = "1"  # no Triton on Windows/RTX 2060
+os.environ["DISABLE_TELEMETRY"] = "yes"     # don't send usage stats to Hugging Face
+
 import sys, time
 from pathlib import Path
 
@@ -6,6 +10,25 @@ from docling.datamodel.base_models import InputFormat
 from docling.datamodel.pipeline_options import PdfPipelineOptions
 from docling.document_converter import DocumentConverter, PdfFormatOption
 from docling_core.types.doc import DocItemLabel, ImageRefMode
+from docling.datamodel.settings import settings
+settings.perf.elements_batch_size = 2  # formulas 2 at a time, to fit in 6 GB
+
+import torch
+
+
+def local_formulas_ok():
+    if not torch.cuda.is_available():
+        return False
+    free, _ = torch.cuda.mem_get_info()
+    real_bf16 = torch.cuda.is_bf16_supported(including_emulation=False)
+    return real_bf16 and free > 5 * 1024**3  # needs real bf16 and 5 GB free
+
+
+FORMULA_MODE = os.environ.get("FORMULA_MODE", "auto")  # auto | local | cloud
+use_local = FORMULA_MODE == "local" or (FORMULA_MODE == "auto" and local_formulas_ok())
+print("Formula conversion:", "local (Docling)" if use_local else "cloud (separate step)")
+
+
 
 pdf, first, last = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
 out = Path(__file__).parent / "parse_out"
@@ -14,7 +37,7 @@ out.mkdir(exist_ok=True)
 opts = PdfPipelineOptions()
 opts.do_ocr = True                   # read text inside images too
 opts.do_table_structure = True
-opts.do_formula_enrichment = False   # formulas -> LaTeX
+opts.do_formula_enrichment = use_local   # formulas -> LaTeX
 opts.generate_picture_images = True  # keep cropped figures
 opts.images_scale = 2.0              # sharper figure crops
 opts.accelerator_options = AcceleratorOptions(device=AcceleratorDevice.CUDA)
