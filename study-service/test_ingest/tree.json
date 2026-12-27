@@ -1,0 +1,4303 @@
+[
+ {
+  "level": 2,
+  "title": "Deep space collision",
+  "page": 14,
+  "blocks": [
+   {
+    "kind": "picture",
+    "text": "fig D The comet Tempel 1 was hit by NASA's Deep Impact probe.",
+    "page": 14,
+    "ref": "#/pictures/0",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "On 4 July 2005, NASA's Deep Impact mission succeeded in crashing a spacecraft into a comet called Tempel 1 (fig D). For that mission, the impactor spacecraft had a mass of 370 kg compared with the comet's mass of 7.2 × 1013 kg, so there would have been an insignificant change in the comet's trajectory. Deep Impact was purely intended to study the comet's composition. However, there is an asteroid named Apophis which has a small chance of colliding with Earth in 2035, 2036, or maybe 2037, and there have been some calls for a mission to crash a spacecraft into Apophis in order to deviate it out of harm's way. The mass of this asteroid is 6.1 × 1010 kg and it is travelling at 12.6 km s−1. It has been claimed that a collision by a 4000 kg impactor craft travelling at 6 km s-¹ could alter the path of this asteroid enough to ensure it would not hit Earth. If this impactor collided with Apophis at right angles, we can calculate the change in angle of the asteroid (fig E).",
+    "page": 14,
+    "ref": "#/texts/4",
+    "box": null
+   },
+   {
+    "kind": "picture",
+    "text": "",
+    "page": 14,
+    "ref": "#/pictures/1",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "u",
+    "page": 14,
+    "ref": "#/texts/12",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Before collision:",
+    "page": 14,
+    "ref": "#/texts/14",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 14,
+    "ref": "#/texts/15",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "The momentum of the combined object after the impactor embeds in the asteroid is the vector sum of the two initial momenta, which are at right angles to each other.",
+    "page": 14,
+    "ref": "#/texts/17",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "After collision:",
+    "page": 14,
+    "ref": "#/texts/18",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 14,
+    "ref": "#/texts/19",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "There is no significant change in the magnitude of the asteroid's velocity - what about its direction?",
+    "page": 14,
+    "ref": "#/texts/20",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Angle of momentum after:",
+    "page": 14,
+    "ref": "#/texts/21",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 14,
+    "ref": "#/texts/22",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Although less than two microdegrees sounds like an insignificantly small angle, this would represent a change in position of nearly 30 km as Apophis crosses the Earth's orbit from one side of the Sun to the other. This might be just enough to avert a collision with Earth that would have a hundred times more energy than all the explosives used in the Second World War.",
+    "page": 14,
+    "ref": "#/texts/23",
+    "box": null
+   },
+   {
+    "kind": "picture",
+    "text": "fig G Video analysis of collisions in 2D.",
+    "page": 14,
+    "ref": "#/pictures/2",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "You can investigate two-dimensional collisions in the school laboratory. We saw in Book 1, Section 2.1.2 that by analysing video footage of an object's movement, frame by frame, we can calculate any changes in velocity. With measurement scales in two dimensions, the components of velocity in each dimension can be isolated. Thus, separate calculations can be made in each dimension, in order to verify the conservation of momentum in 2D. Make sure you have a good understanding of this practical as your understanding of the experimental method may be assessed in your examinations.",
+    "page": 14,
+    "ref": "#/texts/28",
+    "box": null
+   },
+   {
+    "kind": "picture",
+    "text": "",
+    "page": 15,
+    "ref": "#/pictures/3",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(a) What is the impulse needed to stop a car that has a momentum of 22 000 kg m s-1?",
+    "page": 15,
+    "ref": "#/texts/33",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(b) If the car brakes could apply a force of 6800 N, how long would it take to bring the car to a stop?",
+    "page": 15,
+    "ref": "#/texts/34",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "2 In a pool shot, the cue ball has a mass of 0.17 kg. It travels at 6.00 m s-1 and hits the stationary black ball in the middle of one end of the table. The black ball, also of mass 0.17 kg, travels away at 45° and 4.24 m s-1, ending up in the corner pocket.",
+    "page": 15,
+    "ref": "#/texts/35",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(a) By resolving the components of the black ball's momentum find out what happens to the cue ball.",
+    "page": 15,
+    "ref": "#/texts/36",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(b) Is this an elastic or inelastic collision?",
+    "page": 15,
+    "ref": "#/texts/37",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "3 Calculate how fast the impactor spacecraft in fig E would have to be travelling if it is to alter the Apophis asteroid's trajectory by one degree. Comment on the answer.",
+    "page": 15,
+    "ref": "#/texts/42",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "4 For the experimental set up shown in fig G, suggest two improvements that could be made in order to improve the accuracy of the resolved vectors that would be observable on the video stills.",
+    "page": 15,
+    "ref": "#/texts/43",
+    "box": null
+   },
+   {
+    "kind": "picture",
+    "text": "figH2D momentum calculations can be very important in winning at pool.",
+    "page": 15,
+    "ref": "#/pictures/4",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "The impulse is force acting for a certain time causing a change in an object's momentum. impulse = F × ∆t",
+    "page": 15,
+    "ref": "#/texts/45",
+    "box": "key_definitions"
+   },
+   {
+    "kind": "picture",
+    "text": "",
+    "page": 16,
+    "ref": "#/pictures/5",
+    "box": "key_definitions"
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "ENDOFTHEWORLD?",
+  "page": 16,
+  "blocks": [
+   {
+    "kind": "picture",
+    "text": "",
+    "page": 16,
+    "ref": "#/pictures/6",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "The 1998 science fiction movie, Armageddon, starring Bruce Willis, was releasedwithin two months of the movie Deep Impact starring Robert Duvall, also science fiction.",
+    "page": 16,
+    "ref": "#/texts/50",
+    "box": null
+   },
+   {
+    "kind": "picture",
+    "text": "fig A Armageddon, starring Bruce Willis, was a box office rival to Deep Impact with Robert Duvall.",
+    "page": 16,
+    "ref": "#/pictures/7",
+    "box": null
+   },
+   {
+    "kind": "picture",
+    "text": "",
+    "page": 16,
+    "ref": "#/pictures/8",
+    "box": null
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Armageddon",
+  "page": 16,
+  "blocks": [
+   {
+    "kind": "text",
+    "text": "A huge comet is headed for Earth. As it does not consist of one big piece, but of a cloud of rather small pieces plus a main rock the size of Texas, little impacts are recorded long before the big one is scheduled for collision with Earth. Harry S. Stamper and his team of misfit drillers are selected to land on the main comet as they are the only ones who can work the special drill Harry developed. Their mission is to drill 800 ft into the comet to place a nuclear explosive device. The explosion of the bomb will break the comet in two, and the two pieces will pass Earth on both sides. This task has to be accomplished before a certain 'dead line', or the comet parts will not fly by, but hit Earth.",
+    "page": 16,
+    "ref": "#/texts/58",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Extract from the IMDb website, a user posted plot summary by Julian Reischl.",
+    "page": 16,
+    "ref": "#/texts/59",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Where else will I encounter these themes?",
+    "page": 16,
+    "ref": "#/texts/60",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Book 1",
+    "page": 16,
+    "ref": "#/texts/61",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "6.1",
+    "page": 16,
+    "ref": "#/texts/62",
+    "box": null
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Deep Impact",
+  "page": 16,
+  "blocks": [
+   {
+    "kind": "text",
+    "text": "Leo Biederman (Elijah Wood) discovers a new comet at his school astronomy club. When the discovery is submitted to an astronomer, he races to warn people about it, but is killed in a car crash. A reporter, Jenny Lerner (Tea Leoni) is investigating an affair by a member of the government. He mysteriously resigned, claiming he wanted to spend time with his family. Jenny confronts him and discovers the secret of the comet - it is on a collision course with the Earth. She is summoned to see President Tom Beck, by black SUVs crashing into her car. The President (Morgan Freeman) asks her to keep the prospect of this Extinction Level Event a secret. Jenny insists that it must be made public, and she forces a press conference. There is confusion in Leo's family, and home town, as the President claims he was the discovering astronomer and that he died a year earlier. President Beck explains that there is now a mission called Messiah to intercept the comet and destroy it. The alternative, should the mission fail, is for a selection of one million people to be made, who will take cover underground and continue humanity in the future. People over 50 years old will be excluded from the lottery for a place in the caves. Jenny has a number of family and personal travails to deal with alongside her reporting of the Messiah mission. As the astronauts, led by Captain Tanner (Robert Duvall) say farewells to their families and set off, many people wonder if the mission will succeed, and what their futures may hold.",
+    "page": 16,
+    "ref": "#/texts/64",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "From the notes of an anonymous movie reviewer.",
+    "page": 16,
+    "ref": "#/texts/65",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Let us start by considering the nature of the writing in the two plot summaries.",
+    "page": 17,
+    "ref": "#/texts/71",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "1. The extracts were written by members of the public.",
+    "page": 17,
+    "ref": "#/texts/72",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "a. Discuss the tone, level of vocabulary and level of scientific detail that has been used –",
+    "page": 17,
+    "ref": "#/texts/73",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "who is the intended audience?",
+    "page": 17,
+    "ref": "#/texts/74",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "b. Discuss any differences in narrative approach between the two movies that are",
+    "page": 17,
+    "ref": "#/texts/75",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "evident from the information given in each plot summary.",
+    "page": 17,
+    "ref": "#/texts/76",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "2. Explain which of the two movies sounds the most appealing to you as a viewer, including",
+    "page": 17,
+    "ref": "#/texts/77",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "above.",
+    "page": 17,
+    "ref": "#/texts/78",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "what aspects of the movie appeal most to you, based solely on the plot summaries",
+    "page": 17,
+    "ref": "#/texts/79",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Now wewill look at the physics in detail. Some of these questions will link to topics elsewhere in this",
+    "page": 17,
+    "ref": "#/texts/80",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "book, soyou may need to combine concepts from different areas of physics to work out the answers.",
+    "page": 17,
+    "ref": "#/texts/81",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "3. a. Explain the physics behind the plan in Armageddon to ensure the main rock does not",
+    "page": 17,
+    "ref": "#/texts/82",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "collide with Earth.",
+    "page": 17,
+    "ref": "#/texts/83",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "b. In Armaggedon, explain the existence of the 'dead line' after which parts of the comet",
+    "page": 17,
+    "ref": "#/texts/84",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "would still hit the Earth even if it were broken up by the explosion.",
+    "page": 17,
+    "ref": "#/texts/85",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "4. Texas is roughly 1000 km across. Armageddon's comet was depicted with an asteroid-like",
+    "page": 17,
+    "ref": "#/texts/86",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "structure of iron and rock. The overall density of such asteroids is about 2000 kg m⁻³.",
+    "page": 17,
+    "ref": "#/texts/87",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "a. Calculate the depth that the nuclear bomb is to be placed in this comet as a",
+    "page": 17,
+    "ref": "#/texts/88",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "percentage of its size. Comment on the plan to break up the comet this way. (1 foot =",
+    "page": 17,
+    "ref": "#/texts/89",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "30 cm)",
+    "page": 17,
+    "ref": "#/texts/90",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "b. Estimate the volume of the comet in Armageddon, and in this way calculate your",
+    "page": 17,
+    "ref": "#/texts/91",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "estimate for the comet's mass.",
+    "page": 17,
+    "ref": "#/texts/92",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "c. The movie claims this comet is travelling at 10 000 m s-1 and the bomb must split the",
+    "page": 17,
+    "ref": "#/texts/93",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "comet no less than four hours before impact. The Earth's radius is 6400 km. Calculate the",
+    "page": 17,
+    "ref": "#/texts/94",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "force that the nuclear explosion, lasting for 2 seconds, would need to apply to send the",
+    "page": 17,
+    "ref": "#/texts/95",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "two parts off course enough to save the Earth.",
+    "page": 17,
+    "ref": "#/texts/96",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "5. An Extinction Level Event (Deep Impact plot summary) is one in which a significant",
+    "page": 17,
+    "ref": "#/texts/97",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "quantity and diversity of the life on Earth becomes extinct. There have been several such",
+    "page": 17,
+    "ref": "#/texts/98",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "events in history. Comets are typically tens of kilometres in diameter. Whilst a comet",
+    "page": 17,
+    "ref": "#/texts/99",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "impact of this size would cause great destruction locally, it could not directly kill a",
+    "page": 17,
+    "ref": "#/texts/100",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "significant amount of the life on Earth. Do some research and explain how a comet",
+    "page": 17,
+    "ref": "#/texts/101",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "impact could lead to an Extinction Level Event.",
+    "page": 17,
+    "ref": "#/texts/102",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Activity",
+    "page": 17,
+    "ref": "#/texts/103",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Write a plot summary for a movie you have seen which has a significant scientific or technological",
+    "page": 17,
+    "ref": "#/texts/104",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "own summary.",
+    "page": 17,
+    "ref": "#/texts/105",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "element to the plot or setting. Use the extracts to guide you in terms of the structure and length of your",
+    "page": 17,
+    "ref": "#/texts/106",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "8.2",
+    "page": 17,
+    "ref": "#/texts/107",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "8.3",
+    "page": 17,
+    "ref": "#/texts/108",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "9.1",
+    "page": 17,
+    "ref": "#/texts/109",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "10.1",
+    "page": 17,
+    "ref": "#/texts/110",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "11.1",
+    "page": 17,
+    "ref": "#/texts/111",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Consider whether the",
+    "page": 17,
+    "ref": "#/texts/112",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "focuses on technology and",
+    "page": 17,
+    "ref": "#/texts/113",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "storytelling in the movies",
+    "page": 17,
+    "ref": "#/texts/114",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "scientific points, human",
+    "page": 17,
+    "ref": "#/texts/115",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "events or high stakes plot",
+    "page": 17,
+    "ref": "#/texts/116",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "relationships, everyday",
+    "page": 17,
+    "ref": "#/texts/117",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "points, everyday people or",
+    "page": 17,
+    "ref": "#/texts/118",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "high level leaders.",
+    "page": 17,
+    "ref": "#/texts/119",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Think about what would",
+    "page": 17,
+    "ref": "#/texts/120",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "the broken pieces after",
+    "page": 17,
+    "ref": "#/texts/121",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "determine the motion of",
+    "page": 17,
+    "ref": "#/texts/122",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "the explosion - consider",
+    "page": 17,
+    "ref": "#/texts/123",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "conservation of momentum.",
+    "page": 17,
+    "ref": "#/texts/124",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "It is important to make",
+    "page": 17,
+    "ref": "#/texts/125",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "aspects of the movie,",
+    "page": 17,
+    "ref": "#/texts/126",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "sure that you include all",
+    "page": 17,
+    "ref": "#/texts/127",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "not just the plot, the",
+    "page": 17,
+    "ref": "#/texts/128",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "At the same time, make",
+    "page": 17,
+    "ref": "#/texts/129",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "characters, or the setting.",
+    "page": 17,
+    "ref": "#/texts/130",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "sure that your writing is",
+    "page": 17,
+    "ref": "#/texts/131",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "as concise as possible.",
+    "page": 17,
+    "ref": "#/texts/132",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "13.1",
+    "page": 17,
+    "ref": "#/texts/133",
+    "box": null
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Exam-style questions",
+  "page": 18,
+  "blocks": [
+   {
+    "kind": "text",
+    "text": "[Note: In questions marked with an asterisk (*), marks will be awarded for your ability to structure your answer logically showing how the points that you make are related or follow on from each other.]",
+    "page": 18,
+    "ref": "#/texts/138",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "1 An inelastic collision:",
+    "page": 18,
+    "ref": "#/texts/139",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Aconserves momentum but not kinetic energy",
+    "page": 18,
+    "ref": "#/texts/140",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "B conserves momentum and kinetic energy",
+    "page": 18,
+    "ref": "#/texts/141",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Cneed not conserve energy",
+    "page": 18,
+    "ref": "#/texts/142",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Dneed not conserve momentum.",
+    "page": 18,
+    "ref": "#/texts/143",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "[1]",
+    "page": 18,
+    "ref": "#/texts/144",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "[Total: 1]",
+    "page": 18,
+    "ref": "#/texts/145",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "2A tennis ball travelling with the momentum of 4.2 kg m s-1 is hit by a tennis racquet. The force of 56 N from the racquet causes the tennis ball to travel back in the opposite direction with 5.8 kg m s-1. How long is the ball in contact with the racquet?",
+    "page": 18,
+    "ref": "#/texts/146",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "A0.029 s",
+    "page": 18,
+    "ref": "#/texts/147",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "B0.10s",
+    "page": 18,
+    "ref": "#/texts/148",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "C0.18s",
+    "page": 18,
+    "ref": "#/texts/149",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "D 5.6s",
+    "page": 18,
+    "ref": "#/texts/150",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "[Total: 1]",
+    "page": 18,
+    "ref": "#/texts/151",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "3In order to calculate the kinetic energy of a non-relativistic particle, we would need to know its:",
+    "page": 18,
+    "ref": "#/texts/152",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Amass only",
+    "page": 18,
+    "ref": "#/texts/153",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "B mass and momentum",
+    "page": 18,
+    "ref": "#/texts/154",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Cacceleration and momentum",
+    "page": 18,
+    "ref": "#/texts/155",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Dvelocity and acceleration.",
+    "page": 18,
+    "ref": "#/texts/156",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "[1]",
+    "page": 18,
+    "ref": "#/texts/157",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "[1]",
+    "page": 18,
+    "ref": "#/texts/158",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "[Total: 1]",
+    "page": 18,
+    "ref": "#/texts/159",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "4A spacecraft called Deep Space 1, mass 486 kg, uses an 'ion-drive' engine. This type of engine is designed to be used in deep space.",
+    "page": 18,
+    "ref": "#/texts/160",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "The following statement appeared in a website.",
+    "page": 18,
+    "ref": "#/texts/161",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "The ion propulsion system on Deep Space 1 expels 0.13 kg of xenon propellant each day. The xenon ions are expelled from the spacecraft at a speed of 30 km s-1. The speed of the spacecraft is predicted to initially increase by about 8 m s−1 each day.",
+    "page": 18,
+    "ref": "#/texts/162",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Use a calculation to comment on the prediction made in this statement. [4]",
+    "page": 18,
+    "ref": "#/texts/163",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "[Total: 4]",
+    "page": 18,
+    "ref": "#/texts/164",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "5 (a) Explain what is meant by the principle of conservation of momentum.",
+    "page": 18,
+    "ref": "#/texts/165",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(b) The picture shows a toy car initially at rest with a piece of modelling clay attached to it.",
+    "page": 18,
+    "ref": "#/texts/166",
+    "box": null
+   },
+   {
+    "kind": "picture",
+    "text": "",
+    "page": 18,
+    "ref": "#/pictures/9",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "A student carries out an experiment to find the speed of a pellet fired from an air rifle. The pellet is fired horizontally into the modelling clay. The pellet remains in the modelling clay as the car moves forward.The motion of the car is filmed for analysis.",
+    "page": 18,
+    "ref": "#/texts/167",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "The car travels a distance of 69 cm before coming to rest after a time of 1.3 s.",
+    "page": 18,
+    "ref": "#/texts/168",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(i) Show that the speed of the car immediately after being struck by the pellet was about 1 m s-1.",
+    "page": 18,
+    "ref": "#/texts/169",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(ii) State an assumption you made in order to apply the equation you used. [1]",
+    "page": 18,
+    "ref": "#/texts/170",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "with the car is about 120 m s−1 mass of car and modelling clay = 97.31 g",
+    "page": 18,
+    "ref": "#/texts/171",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "[2]",
+    "page": 18,
+    "ref": "#/texts/172",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(iii) Show that the speed of the pellet just before it collides",
+    "page": 18,
+    "ref": "#/texts/173",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "mass of pellet = 0.84 g [3]",
+    "page": 18,
+    "ref": "#/texts/174",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(c) The modelling clay is removed and is replaced by a metal plate of the same mass. The metal plate is fixed to the back of the car. The experiment is repeated but this time the pellet bounces backwards.",
+    "page": 18,
+    "ref": "#/texts/175",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "*(i) Explain why the speed of the toy car will now be greater than in the original experiment.",
+    "page": 18,
+    "ref": "#/texts/176",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(ii) The film of this experiment shows that the pellet bounces back at an angle of 72° to the horizontal. Explain why the car would move even faster if the pellet bounced directly backwards at the same speed.",
+    "page": 18,
+    "ref": "#/texts/177",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "[3]",
+    "page": 18,
+    "ref": "#/texts/178",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "[1]",
+    "page": 18,
+    "ref": "#/texts/179",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "[2]",
+    "page": 18,
+    "ref": "#/texts/180",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(d) The student tests the result of the first experiment by firing a pellet into a pendulum with a bob made of modelling clay. They calculate the energy transferred.",
+    "page": 19,
+    "ref": "#/texts/184",
+    "box": null
+   },
+   {
+    "kind": "picture",
+    "text": "",
+    "page": 19,
+    "ref": "#/pictures/10",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "The student's data and calculations are shown:",
+    "page": 19,
+    "ref": "#/texts/187",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "mass of pellet = 0.84 g",
+    "page": 19,
+    "ref": "#/texts/189",
+    "box": "other_box"
+   },
+   {
+    "kind": "text",
+    "text": "mass of pendulum and pellet = 71.6 g",
+    "page": 19,
+    "ref": "#/texts/190",
+    "box": "other_box"
+   },
+   {
+    "kind": "text",
+    "text": "change in vertical height of pendulum = 22.6 cm",
+    "page": 19,
+    "ref": "#/texts/191",
+    "box": "other_box"
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Calculations:",
+  "page": 19,
+  "blocks": [
+   {
+    "kind": "text",
+    "text": "change in gravitational potential energy of pendulum and pellet",
+    "page": 19,
+    "ref": "#/texts/193",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 19,
+    "ref": "#/texts/194",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "therefore kinetic energy of pendulum and pellet immediately after collision = 0.16 J",
+    "page": 19,
+    "ref": "#/texts/195",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "therefore kinetic energy of pellet immediately before collision = 0.16J",
+    "page": 19,
+    "ref": "#/texts/196",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "therefore speed of pellet before collision = 19.5 m s-1",
+    "page": 19,
+    "ref": "#/texts/197",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "There are no mathematical errors but the student's answer for the speed is too small.",
+    "page": 19,
+    "ref": "#/texts/198",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Explain which of the statements in the calculations are correct and which are not.",
+    "page": 19,
+    "ref": "#/texts/199",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "[Total: 16]",
+    "page": 19,
+    "ref": "#/texts/200",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "[4]",
+    "page": 19,
+    "ref": "#/texts/201",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "6James Chadwick is credited with 'discovering'the neutron in 1932.",
+    "page": 19,
+    "ref": "#/texts/202",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Beryllium was bombarded with alpha particles, knocking neutrons out of the beryllium atoms. Chadwick placed various targets between the beryllium and a detector. Hydrogen and nitrogen atoms were knocked out of the targets by the neutrons and the kinetic energies of these atoms were measured by the detector.",
+    "page": 19,
+    "ref": "#/texts/203",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(a) The maximum energy of a nitrogen atom was found to be 1.2 MeV.",
+    "page": 19,
+    "ref": "#/texts/204",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Show that the maximum velocity of the atom is about 4× 10⁶m s−1.",
+    "page": 19,
+    "ref": "#/texts/205",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "mass of nitrogen atom = 14u, where u = 1.66 × 10−27kg[3]",
+    "page": 19,
+    "ref": "#/texts/206",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(b) The mass of a neutron is Nu (where N is the relative mass of the neutron) and its initial velocity is x. The nitrogen atom, mass 14u, is initially stationary and is then knocked out of the target with a velocity, y, by a collision with a neutron.",
+    "page": 19,
+    "ref": "#/texts/207",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "→ x",
+    "page": 19,
+    "ref": "#/texts/208",
+    "box": null
+   },
+   {
+    "kind": "picture",
+    "text": "",
+    "page": 19,
+    "ref": "#/pictures/11",
+    "box": null
+   },
+   {
+    "kind": "picture",
+    "text": "",
+    "page": 19,
+    "ref": "#/pictures/12",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(i) Show that the velocity, z, of the neutron after the collision can be written as",
+    "page": 19,
+    "ref": "#/texts/214",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 19,
+    "ref": "#/texts/215",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(ii) The collision between this neutron and the nitrogen atom is elastic. What is meant by an elastic collision?",
+    "page": 19,
+    "ref": "#/texts/216",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(iii) Explain why the kinetic energy Ek of the nitrogen atom is given by",
+    "page": 19,
+    "ref": "#/texts/217",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "[1]",
+    "page": 19,
+    "ref": "#/texts/218",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 19,
+    "ref": "#/texts/219",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(c) The two equations in (b) can be combined and z can be eliminated to give",
+    "page": 19,
+    "ref": "#/texts/220",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 19,
+    "ref": "#/texts/221",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(i) The maximum velocity of hydrogen atoms knocked out by neutrons in the same experiment was 3.0 × 107 m s−1. The mass of a hydrogen atom is 1u. Show that the relative mass N of the neutron is 1. [3]",
+    "page": 19,
+    "ref": "#/texts/222",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(ii) This equation can not be applied to all collisions in this experiment. Explain why.",
+    "page": 19,
+    "ref": "#/texts/223",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "[1]",
+    "page": 19,
+    "ref": "#/texts/224",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "[Total: 13]",
+    "page": 19,
+    "ref": "#/texts/225",
+    "box": null
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "TOPIC 6 Further mechanics",
+  "page": 20,
+  "blocks": []
+ },
+ {
+  "level": 3,
+  "title": "CHAPTER 6.2 Circular motion",
+  "page": 20,
+  "blocks": []
+ },
+ {
+  "level": 3,
+  "title": "Introduction",
+  "page": 20,
+  "blocks": [
+   {
+    "kind": "picture",
+    "text": "",
+    "page": 20,
+    "ref": "#/pictures/13",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "What is it that makes the swing carousel an exhilarating fairground ride? How do the engineers that build it have WP confidence that it will be safe in operation? The motion of objects in circles is very common in everyday life. We see the Moon orbiting the Earth, and the Earth orbiting the Sun, whilst the Earth itself is making us rotate in a circle every day. The mathematics of the forces governing this motion are essentially simple, but the application to a particular real-life situation, like the amount of tension in the chains of the swing carousel pictured here, can often leave people confused.",
+    "page": 20,
+    "ref": "#/texts/230",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "In this chapter, we will learn how simple trigonometry and basic mechanics can generate the mathematics we need to be able to analyse and predict the circular motions of many things, from subatomic particles being accelerated in the Large Hadron Collider, to the routing of a spacecraft travelling to Mars. Indeed, very simple circular motion calculations on entire galaxies led scientists to the realisation that there must be as-yet-undetected dark matter throughout the Universe.",
+    "page": 20,
+    "ref": "#/texts/231",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Use of trigonometric functions (e.g. in deriving the equations for centripetal acceleration)",
+    "page": 20,
+    "ref": "#/texts/233",
+    "box": "other_box"
+   },
+   {
+    "kind": "text",
+    "text": "Use of an appropriate number of significant figures (e.g. calculating angular velocities of planets)",
+    "page": 20,
+    "ref": "#/texts/234",
+    "box": "other_box"
+   },
+   {
+    "kind": "text",
+    "text": "Use of small angle approximations (e.g. in deriving the equations for centripetal acceleration)",
+    "page": 20,
+    "ref": "#/texts/235",
+    "box": "other_box"
+   },
+   {
+    "kind": "text",
+    "text": "Changing the subject of an equation (e.g. finding the time period of orbits from a known angular velocity)",
+    "page": 20,
+    "ref": "#/texts/236",
+    "box": "other_box"
+   },
+   {
+    "kind": "text",
+    "text": "Translating information between numerical and graphical forms (e.g. finding the square of the angular velocity to plot a graph)",
+    "page": 20,
+    "ref": "#/texts/237",
+    "box": "other_box"
+   },
+   {
+    "kind": "text",
+    "text": "Determining the slope of a linear graph (e.g. finding the gradient of the line in a centripetal force experiment analysis)",
+    "page": 20,
+    "ref": "#/texts/238",
+    "box": "other_box"
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "What have I studied before?",
+  "page": 21,
+  "blocks": [
+   {
+    "kind": "text",
+    "text": "Speed and acceleration",
+    "page": 21,
+    "ref": "#/texts/241",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "How to add vectors",
+    "page": 21,
+    "ref": "#/texts/242",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "How to resolve vectors",
+    "page": 21,
+    "ref": "#/texts/243",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Newton's laws of motion",
+    "page": 21,
+    "ref": "#/texts/244",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "The radian",
+    "page": 21,
+    "ref": "#/texts/245",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Tension forces",
+    "page": 21,
+    "ref": "#/texts/246",
+    "box": null
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "What will I study later?",
+  "page": 21,
+  "blocks": [
+   {
+    "kind": "text",
+    "text": "The circular motion of charged particles in magnetic fields",
+    "page": 21,
+    "ref": "#/texts/248",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Particle accelerators",
+    "page": 21,
+    "ref": "#/texts/249",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Particle detectors",
+    "page": 21,
+    "ref": "#/texts/250",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "The Large Hadron Collider",
+    "page": 21,
+    "ref": "#/texts/251",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Gravitational fields and orbital motion",
+    "page": 21,
+    "ref": "#/texts/252",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Simple harmonic motion",
+    "page": 21,
+    "ref": "#/texts/253",
+    "box": null
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "What will I study in this chapter?",
+  "page": 21,
+  "blocks": [
+   {
+    "kind": "text",
+    "text": "How to use both radians and degrees in angle measurements",
+    "page": 21,
+    "ref": "#/texts/255",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "The concept of angular velocity, and how to calculate it",
+    "page": 21,
+    "ref": "#/texts/256",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Centripetal acceleration and how to derive its equations",
+    "page": 21,
+    "ref": "#/texts/257",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "The need for a centripetal force to enable circular motion",
+    "page": 21,
+    "ref": "#/texts/258",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Calculations of centripetal force",
+    "page": 21,
+    "ref": "#/texts/259",
+    "box": null
+   },
+   {
+    "kind": "picture",
+    "text": "",
+    "page": 22,
+    "ref": "#/pictures/14",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "express angular displacement in radians and in degrees, and convert between these units",
+    "page": 22,
+    "ref": "#/texts/265",
+    "box": "objectives"
+   },
+   {
+    "kind": "text",
+    "text": "define angular velocity, and make calculations using it",
+    "page": 22,
+    "ref": "#/texts/266",
+    "box": "objectives"
+   },
+   {
+    "kind": "text",
+    "text": "define centripetal acceleration, and derive and use the equations for it",
+    "page": 22,
+    "ref": "#/texts/267",
+    "box": "objectives"
+   },
+   {
+    "kind": "text",
+    "text": "travels around the circumference (also in metres) would be equal to the angle swept out in radians.",
+    "page": 22,
+    "ref": "#/texts/268",
+    "box": "objectives"
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 22,
+    "ref": "#/texts/269",
+    "box": "objectives"
+   },
+   {
+    "kind": "text",
+    "text": "So, for a complete circle, in which the circumference is equal to 2πr, the angle swept out would be:",
+    "page": 22,
+    "ref": "#/texts/270",
+    "box": "objectives"
+   },
+   {
+    "kind": "text",
+    "text": "In our study of wave phase in Book 1, Section 5.2.1, we learned how angles can be measured in radians as well as in degrees, and how to convert between these two units. In this section, we will see how that can be taken further to measure movements around a circle.",
+    "page": 22,
+    "ref": "#/texts/271",
+    "box": "objectives"
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Going round in circles",
+  "page": 22,
+  "blocks": [
+   {
+    "kind": "text",
+    "text": "For an object moving in a circle, we often need to measure where it is around that circle. For example, to consider the relative positions of planets in their orbits at a particular moment, we need to be able to state where each one is (ignoring, for the sake of this example, the fact that planetary orbits are not perfect circles!).",
+    "page": 22,
+    "ref": "#/texts/273",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Angles measured in degrees are used extensively in navigation in order to locate places and discuss the difference between moving from one starting point to two possible destinations. This is measuring angular displacement on the surface of the Earth. Each degree is subdivided into 60 'minutes' and each of those minutes intc, ds.",
+    "page": 22,
+    "ref": "#/texts/274",
+    "box": null
+   },
+   {
+    "kind": "picture",
+    "text": "fig AMeasuring angles in degrees.",
+    "page": 22,
+    "ref": "#/pictures/15",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "When we are measuring rotation, we often use the alternative unit to measure angles – the radian. This is defined by the nature of a circle itself. Imagine an object moves around part of the circumference of a circle. The angle through which it moves, measured in radians, is defined as the distance it travels, divided by its distance from the centre of the circle (the radius). If the radius of the circle were one metre, then the distance the object",
+    "page": 22,
+    "ref": "#/texts/276",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 22,
+    "ref": "#/texts/277",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "This means that the angle will be 1 radian (rad) if the distance moved around the circle is the same as the radius; just over 1 of 6 the distance around the circumference.",
+    "page": 22,
+    "ref": "#/texts/278",
+    "box": null
+   },
+   {
+    "kind": "picture",
+    "text": "fig BMeasuring angles in radians.",
+    "page": 22,
+    "ref": "#/pictures/16",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Angular displacement is the vector measurement of the angle through which something has moved. The standard convention is that anticlockwise rotation is a positive number and clockwise rotation is a negative number.",
+    "page": 22,
+    "ref": "#/texts/289",
+    "box": null
+   },
+   {
+    "kind": "table",
+    "text": "table AAngles measuredin degrees and radians.",
+    "page": 22,
+    "ref": "#/tables/0",
+    "box": null
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Military angles",
+  "page": 23,
+  "blocks": [
+   {
+    "kind": "text",
+    "text": "The British Army uses a system for angle measurement in which a complete circle is divided into 6400 'mils'. This is an abbreviation for milliradian. They have rounded the numbers for easy use though, as strictly speaking there should be 6283 milliradians in a complete circle. The idea is that at 1 kilometre distance, an angle of 1 mil would represent a distance of 1 metre. So, when aiming artillery fire, a horizontal adjustment of 1 mil in angle of fire should move to a target 1 metre sideways for every kilometre distance away.",
+    "page": 23,
+    "ref": "#/texts/296",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "s = rθ . for 1 mil angle at 1 km distance: s = 1000 × 0.001 = 1 m",
+    "page": 23,
+    "ref": "#/texts/297",
+    "box": null
+   },
+   {
+    "kind": "picture",
+    "text": "figC Measuring angles in mils.",
+    "page": 23,
+    "ref": "#/pictures/17",
+    "box": null
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Angular velocity",
+  "page": 23,
+  "blocks": [
+   {
+    "kind": "text",
+    "text": "An object moving in a circle sweeps out a certain angle in a certain time, depending upon how fast it is moving. The rate at which the angular displacement changes is called the angular velocity, ω. So, angular velocity is measured in rad s−1, and is defined mathematically by: An object moving in a circle sweeps out a certain angle in a certain time, depending upon how fast it is moving. The rate at which the angular displacement changes is called the angular velocity, ω. So, angular velocity is measured in rad s−1, and is defined mathematically by:",
+    "page": 23,
+    "ref": "#/texts/301",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 23,
+    "ref": "#/texts/302",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "If the object completes a full circle (2π radians) in a time period, T then the angular yelocity is givon bw If the object completes a full circle (2π radians) in a time period, T, then the angular velocity is given by:",
+    "page": 23,
+    "ref": "#/texts/303",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 23,
+    "ref": "#/texts/304",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 23,
+    "ref": "#/texts/305",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "The frequency of rotation is the reciprocal of the time period. f= T 1",
+    "page": 23,
+    "ref": "#/texts/306",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "ω = 2πf",
+    "page": 23,
+    "ref": "#/texts/307",
+    "box": null
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Instantaneous velocity",
+  "page": 23,
+  "blocks": [
+   {
+    "kind": "text",
+    "text": "Rather than thinking about the angular movement, let us consider the actual velocity through space of the moving object",
+    "page": 23,
+    "ref": "#/texts/309",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(sometimes called the 'instantaneous velocity'). We know that sit ν= and from the definition of the angle in radians θ = so that s = rθ.",
+    "page": 23,
+    "ref": "#/texts/310",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 23,
+    "ref": "#/texts/311",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "In fig D we can see a geostationary satellite orbiting the Earth. What is its angular velocity?",
+    "page": 23,
+    "ref": "#/texts/313",
+    "box": "worked_example"
+   },
+   {
+    "kind": "text",
+    "text": "In order to find the angular velocity, remember that it completes an orbit at the same rate as the Earth revolves, so one full circle every 24 hours.",
+    "page": 23,
+    "ref": "#/texts/314",
+    "box": "worked_example"
+   },
+   {
+    "kind": "picture",
+    "text": "fig D How quickly does a satellite rotate through a certain angle? fig D How quickly does a satellite rotate through a certain angle?",
+    "page": 23,
+    "ref": "#/pictures/18",
+    "box": "worked_example"
+   },
+   {
+    "kind": "text",
+    "text": "If the radius of the Earth is 6400 km and the satellite in fig D is in orbit 35 600 km above the Earth's surface, what is the velocity of the satellite? If the radius of the Earth is 6400 km and the satellite in fig D is in orbit 35 600 km above the Earth's surface, what is the velocity of the satellite?",
+    "page": 23,
+    "ref": "#/texts/317",
+    "box": "worked_example"
+   },
+   {
+    "kind": "text",
+    "text": "From before, ω = 7.27 × 10-⁵ rad s-1 ν = rω = (6400 + 35 600)×10³× 7.27× 10-5 ν = 3050 m s-1 From before, ω = 7.27 × 10-⁵ rad s-1 ν = rω = (6400 + 35 600)×10³× 7.27× 10-5 ν = 3050 m s-1",
+    "page": 23,
+    "ref": "#/texts/318",
+    "box": "worked_example"
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Centripetal acceleration",
+  "page": 23,
+  "blocks": [
+   {
+    "kind": "text",
+    "text": "Velocity is a vector, and so it is correctly described by quoting both its magnitude and direction. An acceleration can change either of these, or both. An object moving in a circle may travel at a constant speed (and a constant angular velocity) but the direction it is moving in must constantly change. This means it is constantly accelerating. As this acceleration represents the changes in direction around the circle, it is called the centripetal acceleration, a. In order to determine how to calculate the centripetal acceleration, we must consider how quickly the direction, and therefore the velocity, is changing.",
+    "page": 23,
+    "ref": "#/texts/320",
+    "box": null
+   },
+   {
+    "kind": "picture",
+    "text": "fig E Vector components of velocity leads us to the centripetal acceleration equation.",
+    "page": 24,
+    "ref": "#/pictures/19",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "At the arbitrary positions of the rotating object, A and, at a time t later, B, we consider the components of the object's velocity, in the x and y directions.",
+    "page": 24,
+    "ref": "#/texts/339",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "As A and B are equal distances above and below point C, the vertical velocity component, vy, is the same in both cases:",
+    "page": 24,
+    "ref": "#/texts/340",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "The centripetal acceleration in this case is just the horizontal acceleration, as we considered the object in a position along a horizontal radius. Following a similar derivation at any point around the circle will always have identical components of velocity that are perpendicular to the radius on either side of the point being considered. Thus, the centripetal acceleration is always directed towards the centre of the circle.",
+    "page": 24,
+    "ref": "#/texts/341",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "What is the centripetal acceleration of the satellite in fig D?",
+    "page": 24,
+    "ref": "#/texts/343",
+    "box": "other_box"
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 24,
+    "ref": "#/texts/344",
+    "box": "other_box"
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 24,
+    "ref": "#/texts/345",
+    "box": "other_box"
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Questions",
+  "page": 24,
+  "blocks": [
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 24,
+    "ref": "#/texts/347",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "So the vertical acceleration is zero:",
+    "page": 24,
+    "ref": "#/texts/348",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 24,
+    "ref": "#/texts/349",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Horizontally, the magnitude of the velocity is equal at both points, but in opposite directions:",
+    "page": 24,
+    "ref": "#/texts/350",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 24,
+    "ref": "#/texts/351",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "So, the acceleration is just the horizontal acceleration, calculated as change in velocity divided by time:",
+    "page": 24,
+    "ref": "#/texts/352",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 24,
+    "ref": "#/texts/353",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "From the definition of angular velocity above:",
+    "page": 24,
+    "ref": "#/texts/354",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 24,
+    "ref": "#/texts/355",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 24,
+    "ref": "#/texts/356",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Here, the angle moved in time t is labelled as 2θ, so:",
+    "page": 24,
+    "ref": "#/texts/357",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 24,
+    "ref": "#/texts/358",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 24,
+    "ref": "#/texts/359",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "This must be true for all values of θ, and as we want to find the instantaneous acceleration at any point on the circumference, we must consider the general answer as we reduce θ to zero. In the limit, as θ tends to zero:",
+    "page": 24,
+    "ref": "#/texts/360",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 24,
+    "ref": "#/texts/361",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 24,
+    "ref": "#/texts/362",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "From the definition of the instantaneous velocity above:",
+    "page": 24,
+    "ref": "#/texts/363",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 24,
+    "ref": "#/texts/364",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "centripetal acceleration a = rω2",
+    "page": 24,
+    "ref": "#/texts/365",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "1",
+    "page": 24,
+    "ref": "#/texts/366",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Convert:",
+    "page": 24,
+    "ref": "#/texts/367",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(a)4π radians into degrees",
+    "page": 24,
+    "ref": "#/texts/368",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(b) 36° into radians.",
+    "page": 24,
+    "ref": "#/texts/369",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "2 What is the angular velocity of an athletics hammer if the athlete spins at a rate of three revolutions per second?",
+    "page": 24,
+    "ref": "#/texts/370",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "3 Vinyl records are played at one of three speeds. Calculate the angular velocity of each:",
+    "page": 24,
+    "ref": "#/texts/371",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(a)(i) 33 revolutions per minute",
+    "page": 24,
+    "ref": "#/texts/372",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(ii) 45 revolutions per minute",
+    "page": 24,
+    "ref": "#/texts/373",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(iii) 78 revolutions per minute.",
+    "page": 24,
+    "ref": "#/texts/374",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(b) Vinyl records played at the speeds in part (a) (i) are usually 12 inches (or 30 cm) in diameter. What would be the centripetal acceleration of a point on the outside circumference of a record such as this?",
+    "page": 24,
+    "ref": "#/texts/375",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "4 A man standing on the Equator will be moving due to the rotation of the Earth.",
+    "page": 24,
+    "ref": "#/texts/376",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(a) What is his angular velocity?",
+    "page": 24,
+    "ref": "#/texts/377",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(b) What is his instantaneous velocity?",
+    "page": 24,
+    "ref": "#/texts/378",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(c) What is his centripetal acceleration?",
+    "page": 24,
+    "ref": "#/texts/379",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "5 What is the percentage error in the British Army measurement system that uses 6400 mils for a complete circle?",
+    "page": 24,
+    "ref": "#/texts/380",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "A radian is a unit of angle measurement, equivalent to 57.3 degrees.",
+    "page": 24,
+    "ref": "#/texts/382",
+    "box": "key_definitions"
+   },
+   {
+    "kind": "text",
+    "text": "Angular displacement is the vector measurement of the angle through which something has moved.",
+    "page": 24,
+    "ref": "#/texts/383",
+    "box": "key_definitions"
+   },
+   {
+    "kind": "text",
+    "text": "Angular velocity ω is the rate at which the angular displacement changes, unit, radians per second.",
+    "page": 24,
+    "ref": "#/texts/384",
+    "box": "key_definitions"
+   },
+   {
+    "kind": "text",
+    "text": "Centripetal acceleration, a is the acceleration towards the centre of a circle that corresponds to the changes in direction to maintain an object's motion around that circle.",
+    "page": 24,
+    "ref": "#/texts/385",
+    "box": "key_definitions"
+   },
+   {
+    "kind": "text",
+    "text": "6.2",
+    "page": 25,
+    "ref": "#/texts/387",
+    "box": "key_definitions"
+   },
+   {
+    "kind": "picture",
+    "text": "",
+    "page": 25,
+    "ref": "#/pictures/20",
+    "box": "key_definitions"
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Centripetal force",
+  "page": 25,
+  "blocks": [
+   {
+    "kind": "text",
+    "text": "By the end of this section, you should be able to...",
+    "page": 25,
+    "ref": "#/texts/390",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "explain that a centripetal force is required to produce and maintain circular motion",
+    "page": 25,
+    "ref": "#/texts/391",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "use the equations for centripetal force",
+    "page": 25,
+    "ref": "#/texts/392",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "In Section 6.2.1 we saw how an object moving in a circle must be constantly accelerating towards the centre of the circle in order to maintain its motion around the circle.",
+    "page": 25,
+    "ref": "#/texts/393",
+    "box": null
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Why circular motion?",
+  "page": 25,
+  "blocks": [
+   {
+    "kind": "text",
+    "text": "When a hammer thrower whirls an athletics hammer around in a circle, the hammer has an angular velocity. Yet when the thrower lets the hammer go, it will fly off, following a straight line which is the direction in which it was moving at the instant of release. This direction is always along the edge of the circle (a tangent) at the point when it was released.",
+    "page": 25,
+    "ref": "#/texts/395",
+    "box": null
+   },
+   {
+    "kind": "picture",
+    "text": "fig A The instantaneous velocity of an object moving in a circle is tangential to the circle. When there is no resultant force, velocity will be constant, so it moves in a straight line.",
+    "page": 25,
+    "ref": "#/pictures/21",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "As the hammer is whirled at a constant speed, the magnitude of the velocity is always the same. However, the direction of the velocity is constantly changing. This means that the vector of velocity is constantly changing, and a change in velocity is an acceleration. Newton's first law tells us that acceleration will only happen if there is a resultant force. The hammer is constantly being pulled towards the centre of the circle. In this example, the force providing this pull is the tension in the string (or chain). For any object moving in a circle, there must be a resultant force to cause this acceleration, and it is called the centripetal force.",
+    "page": 25,
+    "ref": "#/texts/399",
+    "box": null
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Centripetal force",
+  "page": 25,
+  "blocks": [
+   {
+    "kind": "picture",
+    "text": "fig B Astronauts are subject to extreme acceleration forces. These forces are simulated in training by the centripetal force in a giant centrifuge.",
+    "page": 25,
+    "ref": "#/pictures/22",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "There is no special centripetal force, any resultant force that makes an object move in a circle is labelled as the centripetal force for that object and circle. For example, a satellite will move in a circular orbit around the Earth because its weight acts towards the centre of the Earth. The weight is the only force acting, so could be referred to as the centripetal force.",
+    "page": 25,
+    "ref": "#/texts/403",
+    "box": "learning_tip"
+   },
+   {
+    "kind": "text",
+    "text": "The mathematical formula for the centripetal force on an object moving in a circle can be found from Newton's second law, and the equation we already have for the centripetal acceleration:",
+    "page": 26,
+    "ref": "#/texts/407",
+    "box": "learning_tip"
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 26,
+    "ref": "#/texts/408",
+    "box": "learning_tip"
+   },
+   {
+    "kind": "text",
+    "text": "Noting that v = rω, there is an alternative equation for centripetal force in terms of angular velocity:",
+    "page": 26,
+    "ref": "#/texts/409",
+    "box": "learning_tip"
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 26,
+    "ref": "#/texts/410",
+    "box": "learning_tip"
+   },
+   {
+    "kind": "text",
+    "text": "The resultant centripetal force needed will be larger if:",
+    "page": 26,
+    "ref": "#/texts/411",
+    "box": "learning_tip"
+   },
+   {
+    "kind": "text",
+    "text": "the rotating object has more mass",
+    "page": 26,
+    "ref": "#/texts/412",
+    "box": "learning_tip"
+   },
+   {
+    "kind": "text",
+    "text": "the object rotates faster",
+    "page": 26,
+    "ref": "#/texts/413",
+    "box": "learning_tip"
+   },
+   {
+    "kind": "text",
+    "text": "the object is further away from the centre of the circle.",
+    "page": 26,
+    "ref": "#/texts/414",
+    "box": "learning_tip"
+   },
+   {
+    "kind": "text",
+    "text": "Estimate the centripetal force on an astronaut in the astronaut training centrifuge (see fig B) if his capsule rotated once every 2 seconds.",
+    "page": 26,
+    "ref": "#/texts/416",
+    "box": "worked_example"
+   },
+   {
+    "kind": "text",
+    "text": "Estimate of radius of revolution: r = 6 m.",
+    "page": 26,
+    "ref": "#/texts/417",
+    "box": "worked_example"
+   },
+   {
+    "kind": "text",
+    "text": "Estimate of astronaut's mass: m = 80 kg.",
+    "page": 26,
+    "ref": "#/texts/418",
+    "box": "worked_example"
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 26,
+    "ref": "#/texts/419",
+    "box": "worked_example"
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 26,
+    "ref": "#/texts/420",
+    "box": "worked_example"
+   },
+   {
+    "kind": "text",
+    "text": "This is about 6 times his weight.",
+    "page": 26,
+    "ref": "#/texts/421",
+    "box": "worked_example"
+   },
+   {
+    "kind": "text",
+    "text": "If the operator of the centrifuge were to increase its rate of rotation to once every second, what would the astronaut's angular velocity, centripetal force and acceleration now be?",
+    "page": 26,
+    "ref": "#/texts/422",
+    "box": "worked_example"
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 26,
+    "ref": "#/texts/423",
+    "box": "worked_example"
+   },
+   {
+    "kind": "text",
+    "text": "This is about 24 times the acceleration due to gravity and would most likely be fatal if maintained for more than a few seconds.",
+    "page": 26,
+    "ref": "#/texts/424",
+    "box": "worked_example"
+   },
+   {
+    "kind": "text",
+    "text": "Circular motion equations summary:",
+    "page": 26,
+    "ref": "#/texts/426",
+    "box": "learning_tip"
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 26,
+    "ref": "#/texts/427",
+    "box": "learning_tip"
+   },
+   {
+    "kind": "text",
+    "text": "r",
+    "page": 26,
+    "ref": "#/texts/428",
+    "box": "learning_tip"
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Investigation",
+  "page": 27,
+  "blocks": []
+ },
+ {
+  "level": 3,
+  "title": "Investigating centripetal force",
+  "page": 27,
+  "blocks": [
+   {
+    "kind": "picture",
+    "text": "fig C Verifying the centripetal force equation. Eye protection should be worn during this investigation.",
+    "page": 27,
+    "ref": "#/pictures/23",
+    "box": null
+   },
+   {
+    "kind": "picture",
+    "text": "figD Experimental detail for centripetal force experiment.",
+    "page": 27,
+    "ref": "#/pictures/24",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "You can investigate the centripetal force equation by spinning a rubber bung on a string around in a circle. The tension in the string, which is the centripetal force, will be provided by the hanging masses at the bottom of the vertical string and thus will be known. Spin the rubber bung around in a circle at a speed that keeps a paperclip marker in a constant position near the handle. The paperclip marker allows you to maintain a fixed length of string (radius) which you can measure. You will also need to measure the mass of the rubber bung. Your partner can then time ten revolutions in order to give you the angular velocity. Take angular velocity measurements for different forces (different numbers of hanging masses).",
+    "page": 27,
+    "ref": "#/texts/445",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 27,
+    "ref": "#/texts/446",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "1 A graph of ω² plotted against F should give a straight best-fit line. The gradient of this line will be mr",
+    "page": 27,
+    "ref": "#/texts/447",
+    "box": null
+   },
+   {
+    "kind": "picture",
+    "text": "",
+    "page": 27,
+    "ref": "#/pictures/25",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "A roller coaster has a complete (circular) loop with a radius of 20 m. A 65 kg woman rides the roller coaster and the car travels once round the loop in 4.5 seconds. What centripetal force does the woman experience?",
+    "page": 27,
+    "ref": "#/texts/449",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "2 A man with a mass of 75 kg standing on the Equator is moving because of the rotation of the Earth.",
+    "page": 27,
+    "ref": "#/texts/450",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(a)What centripetal force is required to keep him movingin this circle?",
+    "page": 27,
+    "ref": "#/texts/451",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(b) How does this compare with his weight?",
+    "page": 27,
+    "ref": "#/texts/452",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(c) How would the reaction force with the ground be different if he went to the South Pole? (Assume the Earth is a perfect sphere.)",
+    "page": 27,
+    "ref": "#/texts/453",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Centripetal force is the resultant force towards the centre of the circle to maintain an object's circular motion.",
+    "page": 27,
+    "ref": "#/texts/455",
+    "box": "key_definitions"
+   },
+   {
+    "kind": "picture",
+    "text": "",
+    "page": 27,
+    "ref": "#/pictures/26",
+    "box": "key_definitions"
+   },
+   {
+    "kind": "picture",
+    "text": "",
+    "page": 27,
+    "ref": "#/pictures/27",
+    "box": "key_definitions"
+   },
+   {
+    "kind": "picture",
+    "text": "",
+    "page": 28,
+    "ref": "#/pictures/28",
+    "box": "key_definitions"
+   },
+   {
+    "kind": "picture",
+    "text": "",
+    "page": 28,
+    "ref": "#/pictures/29",
+    "box": "key_definitions"
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "ARTIFICIAL GRAVITY",
+  "page": 28,
+  "blocks": [
+   {
+    "kind": "picture",
+    "text": "",
+    "page": 28,
+    "ref": "#/pictures/30",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Astronauts on long-term space missions would benefit from the generation of artificial gravity within their ships. Common designs for this involve rotating the spaceship, but this movement can lead to motion sickness.",
+    "page": 28,
+    "ref": "#/texts/461",
+    "box": null
+   },
+   {
+    "kind": "picture",
+    "text": "figAThis is how artificial gravity is generated in a spacecraft.",
+    "page": 28,
+    "ref": "#/pictures/31",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Artificial gravity, as it is usually conceived, is the inertial reaction to the centripetal acceleration that acts on a body in circular motion. Artificialgravity environments are often characterized in terms of four parameters:",
+    "page": 28,
+    "ref": "#/texts/474",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "radius from the centre of rotation (in metres)",
+    "page": 28,
+    "ref": "#/texts/475",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "angular velocity or 'spin rate' (usually quoted in revolutions per minute)",
+    "page": 28,
+    "ref": "#/texts/476",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "tangential velocity or 'rim speed' (in metres per second)",
+    "page": 28,
+    "ref": "#/texts/477",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "centripetal acceleration or 'gravity level' (in multiples of the Earth's surface gravity).",
+    "page": 28,
+    "ref": "#/texts/478",
+    "box": null
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Comfort criteria",
+  "page": 28,
+  "blocks": [
+   {
+    "kind": "text",
+    "text": "Deliberate architectural design for the unusual conditions of artificial gravity ought to aid adaptation and improve the habitability of the environment (Hall).",
+    "page": 28,
+    "ref": "#/texts/480",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Here is a summary of five research articles which consider the parameters leading to rotational discomfort:",
+    "page": 28,
+    "ref": "#/texts/481",
+    "box": null
+   },
+   {
+    "kind": "table",
+    "text": "",
+    "page": 28,
+    "ref": "#/tables/1",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Where else will I encounter these themes?",
+    "page": 28,
+    "ref": "#/texts/482",
+    "box": null
+   },
+   {
+    "kind": "picture",
+    "text": "",
+    "page": 28,
+    "ref": "#/pictures/32",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Radius Because centripetal acceleration – the nominal artificial gravity - is directly proportional to radius, inhabitants will experience a head-tofoot 'gravity gradient'. To minimize the gradient, maximize the radius.",
+    "page": 28,
+    "ref": "#/texts/483",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Angular velocity The cross-coupling of normal head rotations with the habitat rotation can lead to dizziness and motion sickness. To minimize this cross-coupling, minimize the habitat's angular velocity.",
+    "page": 28,
+    "ref": "#/texts/484",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Graybiel conducted a series of experiments in a 15-foot-diameter 'slow rotation room'and observed:",
+    "page": 28,
+    "ref": "#/texts/485",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "In brief, at 1.0 rpm even highly susceptible subjects were symptomfree, or nearly so. At 3.0 rpm subjects experienced symptoms but were not significantly handicapped. At 5.4 rpm, only subjects with low susceptibility performed well and by the second day were almost free from symptoms. At 10 rpm, however, adaptation presented a challenging but interesting problem. Even pilots without a history of air sickness did not fully adapt in a period of twelve days.",
+    "page": 28,
+    "ref": "#/texts/486",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "On the other hand, Lackner and DiZio found that:",
+    "page": 28,
+    "ref": "#/texts/487",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Sensory-motor adaptation to 10 rpm can be achieved relatively easily and quickly if subjects make the same movement repeatedly. This repetition allows the nervous system to gauge how the Coriolis forces generated by movements in a rotating reference frame are deflecting movement paths and endpoints, and to institute corrective adaptations.",
+    "page": 28,
+    "ref": "#/texts/488",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Tangential velocity When people or objects move within a rotating habitat, they're subjected to Coriolis accelerations that distort the apparent gravity. For relative motion in the plane of rotation, the ratio of Coriolis to centripetal acceleration is twice the ratio of the relative velocity to the habitat's tangential velocity. To minimize this ratio, maximize the habitat's tangential velocity.",
+    "page": 28,
+    "ref": "#/texts/489",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Centripetal acceleration The centripetal acceleration must have some minimum value to offer any practical advantage over weightlessness. One common criterion is to provide adequate floor traction. The minimum required to preserve health remains unknown.",
+    "page": 28,
+    "ref": "#/texts/490",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "From a webpage to calculate artificial gravity, maintained by Ted Hall: Hall, Theodore W. (2012). 'SpinCalc: An Artificial-Gravity Calculator in JavaScript'; www.artificial-gravity.com/sw/SpinCalc/SpinCalc.htm (as at 24 October 2014).",
+    "page": 28,
+    "ref": "#/texts/491",
+    "box": null
+   },
+   {
+    "kind": "picture",
+    "text": "",
+    "page": 29,
+    "ref": "#/pictures/33",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "8.3",
+    "page": 29,
+    "ref": "#/texts/543",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "9.1",
+    "page": 29,
+    "ref": "#/texts/544",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "13.1",
+    "page": 29,
+    "ref": "#/texts/545",
+    "box": null
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Exam-style questions",
+  "page": 30,
+  "blocks": [
+   {
+    "kind": "text",
+    "text": "[Note: In questions marked with an asterisk (*), marks will be awarded for your ability to structure your answer logically showing how the points that you make are related or follow on from each other.]",
+    "page": 30,
+    "ref": "#/texts/553",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "1Which of the following is not a correct unit for angular velocity?",
+    "page": 30,
+    "ref": "#/texts/554",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "A radmin−1",
+    "page": 30,
+    "ref": "#/texts/555",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "B degrees per minute",
+    "page": 30,
+    "ref": "#/texts/556",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "C rads",
+    "page": 30,
+    "ref": "#/texts/557",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "D °s−1",
+    "page": 30,
+    "ref": "#/texts/558",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "[1]",
+    "page": 30,
+    "ref": "#/texts/559",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "[Total: 1]",
+    "page": 30,
+    "ref": "#/texts/560",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "2Considering the centripetal force to make a car drive around a roundabout, it is more likely to skid outwards if:",
+    "page": 30,
+    "ref": "#/texts/561",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Ait has fewer passengers",
+    "page": 30,
+    "ref": "#/texts/562",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Bit has worn tyres",
+    "page": 30,
+    "ref": "#/texts/563",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "C it travels more slowly",
+    "page": 30,
+    "ref": "#/texts/564",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Dit drives around further from the centre of the roundabout.",
+    "page": 30,
+    "ref": "#/texts/565",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(a) Calculate the average force used to accelerate a fully loaded train along the horizontal track.",
+    "page": 30,
+    "ref": "#/texts/566",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Total mass of fully loaded train = 12 000 kg",
+    "page": 30,
+    "ref": "#/texts/567",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "[2]",
+    "page": 30,
+    "ref": "#/texts/568",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(b) Point X is just before the train leaves the horizontal track and moves into the first bend. Complete the free-body diagram below to show the two forces acting on a rider in the train at this point. [3]",
+    "page": 30,
+    "ref": "#/texts/569",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(c) The mass of the rider is m and g is the acceleration of free fall. Just after point X, the reaction force of the train on the rider is 4 mg and can be assumed to be vertical.",
+    "page": 30,
+    "ref": "#/texts/570",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "This is referred to as a g-force of 4 g. Show that the radius of curvature of the track at this point is about 100 m. [3]",
+    "page": 30,
+    "ref": "#/texts/571",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(d) Show that the speed of the train as it reaches the top of the vertical tower is about 20 m s-1. Assume that resistance forces are negligible.",
+    "page": 30,
+    "ref": "#/texts/572",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "The height of the vertical tower is 139 m. [2]",
+    "page": 30,
+    "ref": "#/texts/573",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(e) Riders will feel momentarily weightless if the vertical reaction force becomes zero.",
+    "page": 30,
+    "ref": "#/texts/574",
+    "box": null
+   },
+   {
+    "kind": "picture",
+    "text": "",
+    "page": 30,
+    "ref": "#/pictures/34",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "[1]",
+    "page": 30,
+    "ref": "#/texts/575",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "[Total: 1]",
+    "page": 30,
+    "ref": "#/texts/576",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "3A particle moves in a circle, completing14.5 complete revolutions in one minute. What is its angular velocity?",
+    "page": 30,
+    "ref": "#/texts/577",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "A0.24rads−1",
+    "page": 30,
+    "ref": "#/texts/578",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "B 1.52 rad s−1",
+    "page": 30,
+    "ref": "#/texts/579",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "C 14.5 rad s−1",
+    "page": 30,
+    "ref": "#/texts/580",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "The track is designed so that this happens at point Y.",
+    "page": 30,
+    "ref": "#/texts/581",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "D 87 rad s−-1",
+    "page": 30,
+    "ref": "#/texts/582",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Calculate the radius of the track at point Y.",
+    "page": 30,
+    "ref": "#/texts/583",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "[1]",
+    "page": 30,
+    "ref": "#/texts/584",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "[Total: 1]",
+    "page": 30,
+    "ref": "#/texts/585",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "4Kingda Ka was the highest roller coaster in the world in 2007. A train is initially propelled along a horizontal track by a hydraulic system. It reaches a speed of 57 m s-1 from rest in 3.5 s. It then climbs a vertical tower before falling back towards the ground.",
+    "page": 30,
+    "ref": "#/texts/586",
+    "box": null
+   },
+   {
+    "kind": "picture",
+    "text": "",
+    "page": 30,
+    "ref": "#/pictures/35",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "[2]",
+    "page": 30,
+    "ref": "#/texts/591",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "[Total: 12]",
+    "page": 30,
+    "ref": "#/texts/592",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "5 Astronauts can be weakened by the long-term effects of microgravity. To keep in shape it has been suggested that they can do some exercise using a Space Cycle: a horizontal beam from which an exercise bike and a cage are suspended. One astronaut sits on the exercise bike and pedals, which causes the whole Space Cycle to rotate around a pole. Another astronaut standing in the cage experiences artificial gravity. When rotated at 20 revolutions per minute, this is of similar strength to the gravitational field on Earth.",
+    "page": 30,
+    "ref": "#/texts/593",
+    "box": null
+   },
+   {
+    "kind": "picture",
+    "text": "",
+    "page": 31,
+    "ref": "#/pictures/36",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(a) Calculate the angular velocity, in rad s-1, corresponding to 20 revolutions per minute. [2]",
+    "page": 31,
+    "ref": "#/texts/601",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(b) Use the diagram to estimate the radius of the path followed by the cage's platform and in this way calculate the platform's acceleration. [3]",
+    "page": 31,
+    "ref": "#/texts/602",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "[Total: 5]",
+    "page": 31,
+    "ref": "#/texts/603",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "6The London Eye consists of a large vertical circle with 32 equally-spaced passenger cabins attached to it. The wheel rotates so that each cabin has a constant speed of 0.26 m s-1 and moves around a circle of radius 61 m.",
+    "page": 31,
+    "ref": "#/texts/604",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(a) Calculate the time taken for each cabin to make one complete revolution.",
+    "page": 31,
+    "ref": "#/texts/605",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(b) Calculate the centripetal force acting on each cabin. Mass of cabin = 9.7 × 10³ kg",
+    "page": 31,
+    "ref": "#/texts/606",
+    "box": null
+   },
+   {
+    "kind": "picture",
+    "text": "",
+    "page": 31,
+    "ref": "#/pictures/37",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "[2]",
+    "page": 31,
+    "ref": "#/texts/607",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "[2]",
+    "page": 31,
+    "ref": "#/texts/608",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(c) (i) The diagram shows just the circle and the cabins. Draw arrows to show the direction of the centripetal force acting on a person in a cabin when the person is at each of positions A, B and C. [1]",
+    "page": 31,
+    "ref": "#/texts/609",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "*(ii)As the person in a cabin moves around the circle, the normal contact force between the person and the cabin varies.",
+    "page": 31,
+    "ref": "#/texts/610",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "State the position at which this force will be a maximum and the position at which it will be a minimum. Explain your answers.",
+    "page": 31,
+    "ref": "#/texts/611",
+    "box": null
+   },
+   {
+    "kind": "picture",
+    "text": "",
+    "page": 31,
+    "ref": "#/pictures/38",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "[Total: 9]",
+    "page": 31,
+    "ref": "#/texts/612",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "[4]",
+    "page": 31,
+    "ref": "#/texts/613",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "7 Describe an experiment you could carry out in a school laboratory to verify the equation for the centripetal force:",
+    "page": 31,
+    "ref": "#/texts/614",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 31,
+    "ref": "#/texts/615",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Include details of the measurements to be made, and the precautions that would minimise experimental errors. Also include explanations of the analysis of the experimental results that would confirm the verification. [6]",
+    "page": 31,
+    "ref": "#/texts/616",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "[Total: 6]",
+    "page": 31,
+    "ref": "#/texts/617",
+    "box": null
+   }
+  ]
+ },
+ {
+  "level": 2,
+  "title": "TOPIC 7 Electric and magnetic fields",
+  "page": 32,
+  "blocks": [
+   {
+    "kind": "text",
+    "text": "CHAPTER 7.1",
+    "page": 32,
+    "ref": "#/texts/620",
+    "box": null
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Electric fields",
+  "page": 32,
+  "blocks": []
+ },
+ {
+  "level": 3,
+  "title": "Introduction",
+  "page": 32,
+  "blocks": [
+   {
+    "kind": "picture",
+    "text": "",
+    "page": 32,
+    "ref": "#/pictures/39",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "The usual explanation for the spiky hair caused by touching a Van de Graaff generator is that the excess charges it puts WP on the body all repel each other, so each hair feels a force pushing it away from the others and from the head. Whilst this is true, it is a bit of an over-simplification. The hair shows us the existence of an electric field emanating from the person's head, with the hair trying to follow the electric field lines. Gravity also affects the hair, so there is a resultant force effect. If your school has a Van de Graaff generator, you could try setting up an experiment where the person in contact with it is in different positions (i.e. lying down on a wooden bench, bending over at the waist etc.), so that the electrical and gravitational forces are not working against each other quite so much!",
+    "page": 32,
+    "ref": "#/texts/623",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "In this chapter, we will see the difference between uniform and radial fields, and learn how to calculate the strength of both types of electric field. We will also explore the concept of electric potential, which relates to the storage and delivery of electrical energy.",
+    "page": 32,
+    "ref": "#/texts/624",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Recognising and use of appropriate units in calculations (e.g. comparing N C-1 and V m-1)",
+    "page": 32,
+    "ref": "#/texts/626",
+    "box": "other_box"
+   },
+   {
+    "kind": "text",
+    "text": "Use of trigonometric functions (e.g. in verifying Coulomb's law from angled strings)",
+    "page": 32,
+    "ref": "#/texts/627",
+    "box": "other_box"
+   },
+   {
+    "kind": "text",
+    "text": "Identifying uncertainties in measurements (e.g. the error in the conclusions from Millikan's oil drop experiment)",
+    "page": 32,
+    "ref": "#/texts/628",
+    "box": "other_box"
+   },
+   {
+    "kind": "text",
+    "text": "Solving quadratic equations (e.g. in calculations of radial electric field strength)",
+    "page": 32,
+    "ref": "#/texts/629",
+    "box": "other_box"
+   },
+   {
+    "kind": "text",
+    "text": "Changing the subject of an equation (e.g. finding the separation of two charges from Coulomb's law)",
+    "page": 32,
+    "ref": "#/texts/630",
+    "box": "other_box"
+   },
+   {
+    "kind": "text",
+    "text": "Plotting two variables from experimental data (e.g. from a Coulomb's law experiment)",
+    "page": 32,
+    "ref": "#/texts/631",
+    "box": "other_box"
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "What have I studied before?",
+  "page": 33,
+  "blocks": [
+   {
+    "kind": "text",
+    "text": "Electric charges and their movement",
+    "page": 33,
+    "ref": "#/texts/634",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Potential difference",
+    "page": 33,
+    "ref": "#/texts/635",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Electrical energy",
+    "page": 33,
+    "ref": "#/texts/636",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Gravitational potential energy",
+    "page": 33,
+    "ref": "#/texts/637",
+    "box": null
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "What will I study later?",
+  "page": 33,
+  "blocks": [
+   {
+    "kind": "text",
+    "text": "Charging and discharging capacitors",
+    "page": 33,
+    "ref": "#/texts/639",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Generating electricity",
+    "page": 33,
+    "ref": "#/texts/640",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Alternating current and voltage",
+    "page": 33,
+    "ref": "#/texts/641",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Alpha particle scattering by nuclear electric fields",
+    "page": 33,
+    "ref": "#/texts/642",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Accelerating subatomic particles using electric fields",
+    "page": 33,
+    "ref": "#/texts/643",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Comparisons with gravitational fields",
+    "page": 33,
+    "ref": "#/texts/644",
+    "box": null
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "What will I study in this chapter?",
+  "page": 33,
+  "blocks": [
+   {
+    "kind": "text",
+    "text": "Electric fields causing forces on charges",
+    "page": 33,
+    "ref": "#/texts/646",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Coulomb's law and how to calculate the forces caused by electric fields",
+    "page": 33,
+    "ref": "#/texts/647",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Uniform electric fields expressed in terms of voltages",
+    "page": 33,
+    "ref": "#/texts/648",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Radial electric fields generated by point charges or charged spheres",
+    "page": 33,
+    "ref": "#/texts/649",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "How to calculate field strength and electric potential",
+    "page": 33,
+    "ref": "#/texts/650",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "How to draw electric fields, including lines of equipotential",
+    "page": 33,
+    "ref": "#/texts/651",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Electric fields in combination",
+    "page": 33,
+    "ref": "#/texts/652",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Millikan's oil drop experiment to find the charge on an electron",
+    "page": 33,
+    "ref": "#/texts/653",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "By the end of this section, you should be able to... By the end of this section, you should be able to...",
+    "page": 34,
+    "ref": "#/texts/658",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "define an electric field define an electric field",
+    "page": 34,
+    "ref": "#/texts/659",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "use the equation E = F for electric field strength Q F use the equation E = for electric field strength Q",
+    "page": 34,
+    "ref": "#/texts/660",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "describe the concept of a uniform electric field describe the concept of a uniform electric field",
+    "page": 34,
+    "ref": "#/texts/661",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "V use the equation E = for uniform electric field strength d between parallel plates V use the equation E = for uniform electric field strength d between parallel plates",
+    "page": 34,
+    "ref": "#/texts/662",
+    "box": null
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Pushing charges",
+  "page": 34,
+  "blocks": [
+   {
+    "kind": "text",
+    "text": "Many machines function through the use of fast-moving charged particles. For example, in a hospital X-ray machine high speed electrons are crashed into a metal target in order to produce the X-rays. So how do we cause the electrons to move at high speed? A region of space that will cause charged particles to accelerate is said to have an electric field.",
+    "page": 34,
+    "ref": "#/texts/664",
+    "box": null
+   },
+   {
+    "kind": "picture",
+    "text": "fig A An electric field accelerates electrons in an X-ray machine.",
+    "page": 34,
+    "ref": "#/pictures/40",
+    "box": null
+   },
+   {
+    "kind": "picture",
+    "text": "fig BAn X-ray machine.",
+    "page": 34,
+    "ref": "#/pictures/41",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "A T L b p t S A charged particle will feel a force when it is in an electric field. To visualise the forces caused by the field, we draw electric field lines which show the direction a positively charged particle will be pushed by the force the field produces. As with magnetic field patterns - indeed as with all field patterns - the closer together the lines are, the stronger the field is. A stronger field causes stronger forces.",
+    "page": 34,
+    "ref": "#/texts/675",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "T s The force, F, that a charged particle will feel is the electric field strength (E) multiplied by the amount of charge in coulombs (Q), as given by the equation:",
+    "page": 34,
+    "ref": "#/texts/676",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 34,
+    "ref": "#/texts/677",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "From this force equation, we can also see how quickly a charge would accelerate. Newton's second law is that F= ma, so we can equate the two equations:",
+    "page": 34,
+    "ref": "#/texts/678",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 34,
+    "ref": "#/texts/679",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 34,
+    "ref": "#/texts/680",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(a) What force will an electron feel when it is in an X-ray machine's electric field which has a strength of 4.5 × 10⁵ V m-1?",
+    "page": 34,
+    "ref": "#/texts/682",
+    "box": "worked_example"
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 34,
+    "ref": "#/texts/683",
+    "box": "worked_example"
+   },
+   {
+    "kind": "text",
+    "text": "The minus sign indicates that the electron will feel a force trying to accelerate it towards the more positive end of the field. This is the opposite direction to the conventional field direction which, like electric current, goes from positive to negative.",
+    "page": 34,
+    "ref": "#/texts/684",
+    "box": "worked_example"
+   },
+   {
+    "kind": "text",
+    "text": "(b) How fast will the electron be travelling if this field accelerates it from rest and it is within the field for a distance of 10 cm?",
+    "page": 34,
+    "ref": "#/texts/685",
+    "box": "worked_example"
+   },
+   {
+    "kind": "text",
+    "text": "The kinematics equations of motion have v² = u² + 2as. 'From rest' means that u = 0, so:",
+    "page": 34,
+    "ref": "#/texts/686",
+    "box": "worked_example"
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 34,
+    "ref": "#/texts/687",
+    "box": "worked_example"
+   },
+   {
+    "kind": "text",
+    "text": "Again, the minus sign indicates that the motion is in the opposite direction to the electric field, i.e. towards the more positive end of it. Relativistic effects are ignored in this example.",
+    "page": 34,
+    "ref": "#/texts/688",
+    "box": "worked_example"
+   },
+   {
+    "kind": "text",
+    "text": "In the worked example above, the kinetic energy gained by the electron was provided in a transfer from electrical potential energy that it had because of its location within the electric field. Every location within a field gives a charged particle a certain electric potential energy per unit of charge. This is called electric Ep potential, V =",
+    "page": 34,
+    "ref": "#/texts/690",
+    "box": "worked_example"
+   },
+   {
+    "kind": "text",
+    "text": "This is similar to the relationship between force and field strength: field strength Q F is the force felt by a charged particle per unit of charge, expressed by the equation E = The .0",
+    "page": 35,
+    "ref": "#/texts/694",
+    "box": "worked_example"
+   },
+   {
+    "kind": "text",
+    "text": "difference between that and a new location that the electron might move to is called the potential difference through which the electron moves. You may remember (Book 1, Section 3.1.2) that we previously defined potential difference for a device in an electrical circuit as the energy transferred per coulomb of charge passing through the device. In an electric field, we can follow exactly the same idea in order to find out how much kinetic energy a charged particle will gain by moving within the field. This is given by the equation:",
+    "page": 35,
+    "ref": "#/texts/695",
+    "box": "worked_example"
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 35,
+    "ref": "#/texts/696",
+    "box": "worked_example"
+   },
+   {
+    "kind": "text",
+    "text": "(a) What is the kinetic energy of the electron in part (b) of the previous worked example above?",
+    "page": 35,
+    "ref": "#/texts/698",
+    "box": "worked_example"
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 35,
+    "ref": "#/texts/699",
+    "box": "worked_example"
+   },
+   {
+    "kind": "text",
+    "text": "(b) What is the kinetic energy gained by an electron as it is accelerated through a potential difference of 45 kV?",
+    "page": 35,
+    "ref": "#/texts/700",
+    "box": "worked_example"
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 35,
+    "ref": "#/texts/701",
+    "box": "worked_example"
+   },
+   {
+    "kind": "text",
+    "text": "These two answers are the same because they are actually calculations of the same thing, looked at from different perspectives.",
+    "page": 35,
+    "ref": "#/texts/702",
+    "box": "worked_example"
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Uniform fields",
+  "page": 35,
+  "blocks": [
+   {
+    "kind": "picture",
+    "text": "figC The blue arrows show the direction of the uniform electric field produced between parallel plates that have a potential difference between them. The dashed lines indicate the equipotential lines along which the potential is constant.",
+    "page": 35,
+    "ref": "#/pictures/42",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "An electric field exists between any objects which are at different electrical potentials. Thus, if we connect parallel metal plates to a power supply, we can set up a potential difference, and therefore an electric field, between them. This is shown in fig C. The field is uniform if its field lines are parallel across the whole field.",
+    "page": 35,
+    "ref": "#/texts/709",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "The strength of a uniform electric field is a measure of how rapidly it changes the potential over distance. The equation which describes this divides the potential difference, V, by the distance over which the potential difference exists, d:",
+    "page": 35,
+    "ref": "#/texts/710",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 35,
+    "ref": "#/texts/711",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "In the X-ray machine shown in fig A, there is a potential difference of 45 000 V between a cathode and an anode, which are 10 cm apart. What is the electrical field strength between the plates?",
+    "page": 35,
+    "ref": "#/texts/713",
+    "box": "other_box"
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 35,
+    "ref": "#/texts/714",
+    "box": "other_box"
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 35,
+    "ref": "#/texts/715",
+    "box": "other_box"
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 35,
+    "ref": "#/texts/716",
+    "box": "other_box"
+   },
+   {
+    "kind": "text",
+    "text": "Uniform electric field strength can be defined in two ways:",
+    "page": 36,
+    "ref": "#/texts/721",
+    "box": "learning_tip"
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 36,
+    "ref": "#/texts/722",
+    "box": "learning_tip"
+   },
+   {
+    "kind": "text",
+    "text": "V E =",
+    "page": 36,
+    "ref": "#/texts/723",
+    "box": "learning_tip"
+   },
+   {
+    "kind": "text",
+    "text": "d",
+    "page": 36,
+    "ref": "#/texts/724",
+    "box": "learning_tip"
+   },
+   {
+    "kind": "text",
+    "text": "This gives rise to two equally valid SI units for electric field strength: NC-1 and Vm-1.",
+    "page": 36,
+    "ref": "#/texts/725",
+    "box": "learning_tip"
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Investigation",
+  "page": 36,
+  "blocks": [
+   {
+    "kind": "text",
+    "text": "Investigating electric fields",
+    "page": 36,
+    "ref": "#/texts/727",
+    "box": null
+   },
+   {
+    "kind": "picture",
+    "text": "",
+    "page": 36,
+    "ref": "#/pictures/43",
+    "box": null
+   },
+   {
+    "kind": "picture",
+    "text": "figD Finding electric field lines in the lab.",
+    "page": 36,
+    "ref": "#/pictures/44",
+    "box": null
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Investigation",
+  "page": 36,
+  "blocks": [
+   {
+    "kind": "text",
+    "text": "Investigating equipotentials Investigating equipotentials",
+    "page": 36,
+    "ref": "#/texts/734",
+    "box": null
+   },
+   {
+    "kind": "picture",
+    "text": "fig E Apparatus for investigating equipotentials. fig E Apparatus for investigating equipotentials.",
+    "page": 36,
+    "ref": "#/pictures/45",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "You can investigate how electrical potential varies across an electric field by measuring the voltage between zero and the point within the field that you are interested in. A simple experiment using conducting paper and a low voltage power supply to set up an electric field will allow you to map out equipotentials, and this will enable you to produce a picture of the electric field. Again, you can try it with differently shaped electrodes in order to see how they change the field shape. You can investigate how electrical potential varies across an electric field by measuring the voltage between zero and the point within the field that you are interested in. A simple experiment using conducting paper and a low voltage power supply to set up an electric field will allow you to map out equipotentials, and this will enable you to produce a picture of the electric field. Again, you can try it with differently shaped electrodes in order to see how they change the field shape.",
+    "page": 36,
+    "ref": "#/texts/736",
+    "box": null
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Questions",
+  "page": 36,
+  "blocks": [
+   {
+    "kind": "text",
+    "text": "What is the force on an electron in an electric field of 300 V m-1?",
+    "page": 36,
+    "ref": "#/texts/738",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Make sure you know how to use an EHT power supply safely before conducting this experiment. Only use an EHT power supply provided by the technicians.",
+    "page": 36,
+    "ref": "#/texts/739",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "You can investigate the shapes of electric fields using an EHT power supply to provide a potential difference, and castor oil with floating semolina to show the field lines. The semolina becomes slightly charged, and the charges on the semolina grains cause them to line up, thereby showing the lines of action of the forces produced by the field. Try it with different shaped electrodes to see uniform and nonuniform fields.",
+    "page": 36,
+    "ref": "#/texts/740",
+    "box": null
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Equipotentials",
+  "page": 36,
+  "blocks": [
+   {
+    "kind": "text",
+    "text": "As we move through an electric field, the electrical potential",
+    "page": 36,
+    "ref": "#/texts/742",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "2 What is the strength of an electric field that will put a force of 1.28 × 10-15N on a proton?",
+    "page": 36,
+    "ref": "#/texts/743",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "3 How much acceleration will an alpha particle undergo whilst in an electric field of 10 kV m-1?",
+    "page": 36,
+    "ref": "#/texts/744",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "4 In the electron beam of a cathode ray oscilloscope, electrons are accelerated through a potential difference of 3000 V, which is set up between parallelplate electrodes that are 3 cm apart.",
+    "page": 36,
+    "ref": "#/texts/745",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(a) Calculate the electric field strength between these electrodes, assuming it is a uniform field.",
+    "page": 36,
+    "ref": "#/texts/746",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(b) How much faster will the electrons be moving when they emerge from this field?",
+    "page": 36,
+    "ref": "#/texts/747",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(c) Draw a diagram to illustrate the field produced by these plates.",
+    "page": 36,
+    "ref": "#/texts/748",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "changes from place to place. Those locations that all have the same potential can be connected by lines called equipotentials. These are very much like the contours on a map, which are lines of equal height, and thus indicate lines of gravitational equipotential. The field will always be perpendicular to the equipotential lines, as a field is defined as a region which changes the potential. How close the equipotentials are indicates the strength of the electric field, as this shows how rapidly the electric potential is changing.",
+    "page": 36,
+    "ref": "#/texts/749",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Field lines can never cross each other. Equipotentials can never cross either.",
+    "page": 36,
+    "ref": "#/texts/751",
+    "box": "learning_tip"
+   },
+   {
+    "kind": "text",
+    "text": "(d) Explain how the field's effects would be different if a proton were placed in it.",
+    "page": 36,
+    "ref": "#/texts/752",
+    "box": "learning_tip"
+   },
+   {
+    "kind": "text",
+    "text": "An electric field is a region of space that will cause charged particles to experience a force.",
+    "page": 36,
+    "ref": "#/texts/754",
+    "box": "key_definitions"
+   },
+   {
+    "kind": "text",
+    "text": "Electric field lines are imaginary visualisations of the region of influence of an electric field.",
+    "page": 36,
+    "ref": "#/texts/755",
+    "box": "key_definitions"
+   },
+   {
+    "kind": "text",
+    "text": "Electric field strength is the force-to-charge ratio for a charged particle experiencing a force due to an electric field.",
+    "page": 36,
+    "ref": "#/texts/756",
+    "box": "key_definitions"
+   },
+   {
+    "kind": "text",
+    "text": "Potential is a measure of possible field energy in a given location within that field. Electric potential is the energy per unit charge at that location.",
+    "page": 36,
+    "ref": "#/texts/757",
+    "box": "key_definitions"
+   },
+   {
+    "kind": "text",
+    "text": "Potential difference is the change in potential between two locations in a given field.",
+    "page": 36,
+    "ref": "#/texts/758",
+    "box": "key_definitions"
+   },
+   {
+    "kind": "text",
+    "text": "Equipotentials are positions within a field with zero potential difference between them.",
+    "page": 36,
+    "ref": "#/texts/759",
+    "box": "key_definitions"
+   },
+   {
+    "kind": "picture",
+    "text": "",
+    "page": 36,
+    "ref": "#/pictures/46",
+    "box": "key_definitions"
+   },
+   {
+    "kind": "text",
+    "text": "7.1",
+    "page": 37,
+    "ref": "#/texts/763",
+    "box": "key_definitions"
+   },
+   {
+    "kind": "picture",
+    "text": "",
+    "page": 37,
+    "ref": "#/pictures/47",
+    "box": "key_definitions"
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Millikan's oil drop experiment",
+  "page": 37,
+  "blocks": [
+   {
+    "kind": "picture",
+    "text": "",
+    "page": 37,
+    "ref": "#/pictures/48",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "describe the experimental set-up which Robert Millikan used to determine the charge on an electron",
+    "page": 37,
+    "ref": "#/texts/768",
+    "box": "objectives"
+   },
+   {
+    "kind": "text",
+    "text": "explain how different areas of physics can be brought together in one experiment to solve a problem",
+    "page": 37,
+    "ref": "#/texts/769",
+    "box": "objectives"
+   },
+   {
+    "kind": "text",
+    "text": "In experiments to determine the nature of fundamental particles, scientists can use a mass spectrometer (see Section 7.3.3) to find the ratio of charge/mass for particles. This is a fundamental property of a charged particle and identifies it uniquely, but until the determination of the value of the charge on an electron, it was impossible to break down the ratio and find the mass of that particle. In 1909, Robert Millikan developed an experiment which determined the charge on a single electron.",
+    "page": 37,
+    "ref": "#/texts/770",
+    "box": "objectives"
+   },
+   {
+    "kind": "text",
+    "text": "Although Millikan had a variety of extra bits and pieces to make his experiment function successfully, the basic essence of the experiment is very simple. A charged droplet of oil has its weight balanced by the force from a uniform electric field. (He also undertook a variation in which there is no field and the terminal velocity is measured, and then one in which the field provides a stronger force than gravity and the terminal velocity upwards is measured.) When oil is squirted into the upper chamber from the vaporiser, friction gives the droplets an electrostatic charge. This will be some (unknown) multiple of the charge on an electron, because electrons have been added or removed due to friction. As the drops fall under gravity, some will go through the anode and enter the uniform field created between the charged plates. If the field is switched off, they will continue to fall at their terminal velocity.",
+    "page": 37,
+    "ref": "#/texts/771",
+    "box": "objectives"
+   },
+   {
+    "kind": "picture",
+    "text": "figBSchematic of Millikan's oil drop chamber.",
+    "page": 37,
+    "ref": "#/pictures/49",
+    "box": "objectives"
+   },
+   {
+    "kind": "text",
+    "text": "The content in this section has been included to illustrate how different areas of physics can be brought together in one experiment to solve a problem. It is not required by the specification.",
+    "page": 37,
+    "ref": "#/texts/782",
+    "box": "learning_tip"
+   },
+   {
+    "kind": "picture",
+    "text": "fig AMillikan's oil drop apparatus for finding the charge on an electron. The chamber shown was suspended in a trough of motor oil to reduce heat transfer within it, and thus reduce any problems of convection currents affecting falling oil droplets within the chamber.",
+    "page": 37,
+    "ref": "#/pictures/50",
+    "box": "learning_tip"
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Stokes' law",
+  "page": 38,
+  "blocks": [
+   {
+    "kind": "text",
+    "text": "Sir George Gabriel Stokes investigated fluid dynamics and derived an equation for the viscous drag (F) on a small sphere moving through a fluid at low speeds:",
+    "page": 38,
+    "ref": "#/texts/789",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 38,
+    "ref": "#/texts/790",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "where r is the radius of sphere, v is the velocity of sphere, and η is the coefficient of viscosity of the fluid.",
+    "page": 38,
+    "ref": "#/texts/791",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "For Millikan's oil drops, the density of air in the chamber is so low that its upthrust is generally insignificant (although it would have to be considered if we wanted to do really accurate calculations). Under terminal velocity, the weight equals the viscous drag force:",
+    "page": 38,
+    "ref": "#/texts/792",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 38,
+    "ref": "#/texts/793",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "where η is the viscosity of air, and ris the radius of the drop.",
+    "page": 38,
+    "ref": "#/texts/794",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "When held stationary by switching on the electric field and adjusting the potential, V, until the drop stands still:",
+    "page": 38,
+    "ref": "#/texts/795",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 38,
+    "ref": "#/texts/796",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "By eliminating the weight from the two situations, this means that:",
+    "page": 38,
+    "ref": "#/texts/797",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 38,
+    "ref": "#/texts/798",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 38,
+    "ref": "#/texts/799",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Millikan could not measure r directly, so he had to eliminate it from the equations. Further development of Stokes' law tells us that a small drop falling at a low terminal velocity will follow the equation:",
+    "page": 38,
+    "ref": "#/texts/800",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 38,
+    "ref": "#/texts/801",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "which, if we again ignore the low density of air, rearranges to:",
+    "page": 38,
+    "ref": "#/texts/802",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 38,
+    "ref": "#/texts/803",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Overall then:",
+    "page": 38,
+    "ref": "#/texts/804",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 38,
+    "ref": "#/texts/805",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Millikan did the experiment several hundred times, including repeated measurements on each drop, over and over again letting it fall, halting it with an electric field, and then lifting it up again with a stronger field, before letting it fall again. From this data, he found that the charges on the droplets were always a multiple of 1.59 × 10-19C, which is less than 1% away from the currently accepted value of 1.602 × 10-19C. For this (and work on the photoelectric effect) Millikan was awarded the 1923 Nobel Prize for Physics.",
+    "page": 38,
+    "ref": "#/texts/806",
+    "box": null
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Questions",
+  "page": 38,
+  "blocks": [
+   {
+    "kind": "text",
+    "text": "Fig Cshows a positively charged oil drop held at rest between two parallel conducting plates, A and B.",
+    "page": 38,
+    "ref": "#/texts/808",
+    "box": null
+   },
+   {
+    "kind": "picture",
+    "text": "",
+    "page": 38,
+    "ref": "#/pictures/51",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "(a) The oil drop has a mass of 9.79 × 10-15 kg. The potential difference between the plates is 5000 V and plate B is at a potential of 0 V. Is plate A positive or negative?",
+    "page": 38,
+    "ref": "#/texts/814",
+    "box": "other_box"
+   },
+   {
+    "kind": "text",
+    "text": "(b) Draw a labelled free-body force diagram which shows the forces acting on the drop.",
+    "page": 38,
+    "ref": "#/texts/815",
+    "box": "other_box"
+   },
+   {
+    "kind": "text",
+    "text": "(c) Calculate the electric field strength between the plates.",
+    "page": 38,
+    "ref": "#/texts/816",
+    "box": "other_box"
+   },
+   {
+    "kind": "text",
+    "text": "(d) Calculate the magnitude of the charge Q on the drop.",
+    "page": 38,
+    "ref": "#/texts/817",
+    "box": "other_box"
+   },
+   {
+    "kind": "text",
+    "text": "(e) How many electrons would have to be removed from a neutral oil drop for it to acquire this charge?",
+    "page": 38,
+    "ref": "#/texts/818",
+    "box": "other_box"
+   },
+   {
+    "kind": "picture",
+    "text": "",
+    "page": 39,
+    "ref": "#/pictures/52",
+    "box": "other_box"
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Radial electric fields",
+  "page": 39,
+  "blocks": [
+   {
+    "kind": "text",
+    "text": "define radial electric fields",
+    "page": 39,
+    "ref": "#/texts/824",
+    "box": "objectives"
+   },
+   {
+    "kind": "text",
+    "text": "draw and interpret diagrams of electric fields",
+    "page": 39,
+    "ref": "#/texts/825",
+    "box": "objectives"
+   },
+   {
+    "kind": "text",
+    "text": "describe the relationship between electric field strength and electric potential",
+    "page": 39,
+    "ref": "#/texts/826",
+    "box": "objectives"
+   },
+   {
+    "kind": "text",
+    "text": "use the equations relating to field strength and potential for radial electric fields",
+    "page": 39,
+    "ref": "#/texts/827",
+    "box": "objectives"
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Radial fields",
+  "page": 39,
+  "blocks": [
+   {
+    "kind": "picture",
+    "text": "fig A The radial electric field around a proton (or any positively charged sphere).",
+    "page": 39,
+    "ref": "#/pictures/53",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "In the region around a positively charged sphere, or point charge such as a proton, the electric field will act outwards in all directions away from the centre of the sphere, as shown in fig A. You will see that the arrows in fig A get further apart as you move further away from the sphere, indicating that the field strength reduces as you move away from the centre. This means that the distance between equipotentials also increases as you move further away. The field is the means by which the potential changes, so if it is weaker, the potential changes less quickly.",
+    "page": 39,
+    "ref": "#/texts/831",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Within a charged sphere, there is no electric field, as a charged particle would feel no resultant force on it. The overall effect of all the charges on the sphere cancel out within the sphere itself. Distance measurements for use in calculations should always be considered from the centre of a charged sphere.",
+    "page": 39,
+    "ref": "#/texts/832",
+    "box": null
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Radial electric field strength",
+  "page": 39,
+  "blocks": [
+   {
+    "kind": "text",
+    "text": "We have seen that a radial field has its field lines spreading further apart simply due to geometry. This means that the equation for the field strength of a radial electric field must incorporate this weakening of the field with distance from the charge. The expression for radial field strength at a distance r from a charge Q is:",
+    "page": 39,
+    "ref": "#/texts/834",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 39,
+    "ref": "#/texts/835",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "Strictly speaking, this is only correct for a field that is produced in a vacuum, as the value ε0 - the permittivity of free space - is a constant which relates to the ability of the fabric of the universe to support electric fields. Its value is ε0 = 8.85 × 10−12 F m−1. Other substances, for example water, may be better or worse at supporting electric fields, so an extra factor (the relative permittivity, εr) would appear in the equation to account for this. Air is considered to be near enough a vacuum that we use the equation given above for electric fields in air.",
+    "page": 39,
+    "ref": "#/texts/836",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "What is the electric field strength at a distance of 1 angstrom (1 × 10-10 m) from a proton?",
+    "page": 39,
+    "ref": "#/texts/838",
+    "box": "worked_example"
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 39,
+    "ref": "#/texts/839",
+    "box": "worked_example"
+   }
+  ]
+ },
+ {
+  "level": 3,
+  "title": "Potential in a radial electric field",
+  "page": 39,
+  "blocks": [
+   {
+    "kind": "text",
+    "text": "Electric field strength tells us how quickly the electric potential is changing. A stronger field will have the equipotentials closer together. This equation states that the electric field strength, E, is equal to the rate of change of potential, V, with distance, x.",
+    "page": 39,
+    "ref": "#/texts/841",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 39,
+    "ref": "#/texts/842",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "This leads to the expression for radial field potential at a distance r from a charge Q:",
+    "page": 39,
+    "ref": "#/texts/843",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 39,
+    "ref": "#/texts/844",
+    "box": null
+   },
+   {
+    "kind": "text",
+    "text": "You will see from the equation above that the position of zero potential can be considered to be at infinity.",
+    "page": 39,
+    "ref": "#/texts/845",
+    "box": null
+   },
+   {
+    "kind": "formula",
+    "text": "",
+    "page": 39,
+    "ref": "#/texts/847",
+    "box": "other_box"
+   }
+  ]
+ }
+]

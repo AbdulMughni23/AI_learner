@@ -1,0 +1,294 @@
+{
+ "batches": {
+  "42ff2d9bebbc3490715379b515269e9d7ae2fb31": {
+   "0": {
+    "id": 0,
+    "level": 2
+   },
+   "1": {
+    "id": 1,
+    "box": "key_definitions"
+   },
+   "2": {
+    "id": 2,
+    "level": 3
+   },
+   "3": {
+    "id": 3,
+    "level": 3
+   },
+   "4": {
+    "id": 4,
+    "level": 3
+   },
+   "5": {
+    "id": 5,
+    "level": 3
+   },
+   "6": {
+    "id": 6,
+    "box": "other_box"
+   },
+   "7": {
+    "id": 7,
+    "level": 3
+   },
+   "8": {
+    "id": 8,
+    "level": 2
+   },
+   "9": {
+    "id": 9,
+    "level": 3
+   },
+   "10": {
+    "id": 10,
+    "level": 3
+   },
+   "11": {
+    "id": 11,
+    "box": "other_box"
+   },
+   "12": {
+    "id": 12,
+    "level": 3
+   },
+   "13": {
+    "id": 13,
+    "level": 3
+   },
+   "14": {
+    "id": 14,
+    "level": 3
+   },
+   "15": {
+    "id": 15,
+    "box": "objectives"
+   },
+   "16": {
+    "id": 16,
+    "level": 3
+   },
+   "17": {
+    "id": 17,
+    "box": "learning_tip"
+   },
+   "18": {
+    "id": 18,
+    "level": 3
+   },
+   "19": {
+    "id": 19,
+    "level": 3
+   },
+   "20": {
+    "id": 20,
+    "level": 3
+   },
+   "21": {
+    "id": 21,
+    "box": "worked_example"
+   },
+   "22": {
+    "id": 22,
+    "level": 3
+   },
+   "23": {
+    "id": 23,
+    "box": "other_box"
+   },
+   "24": {
+    "id": 24,
+    "level": 3
+   },
+   "25": {
+    "id": 25,
+    "box": "key_definitions"
+   },
+   "26": {
+    "id": 26,
+    "level": 3
+   },
+   "27": {
+    "id": 27,
+    "level": 3
+   },
+   "28": {
+    "id": 28,
+    "level": 3
+   },
+   "29": {
+    "id": 29,
+    "box": "learning_tip"
+   },
+   "30": {
+    "id": 30,
+    "box": "worked_example"
+   },
+   "31": {
+    "id": 31,
+    "box": "learning_tip"
+   },
+   "32": {
+    "id": 32,
+    "level": 3
+   },
+   "33": {
+    "id": 33,
+    "level": 3
+   },
+   "34": {
+    "id": 34,
+    "box": "key_definitions"
+   },
+   "35": {
+    "id": 35,
+    "level": 3
+   },
+   "36": {
+    "id": 36,
+    "level": 3
+   },
+   "37": {
+    "id": 37,
+    "level": 3
+   },
+   "38": {
+    "id": 38,
+    "level": 2
+   },
+   "39": {
+    "id": 39,
+    "level": 3
+   },
+   "40": {
+    "id": 40,
+    "level": 3
+   },
+   "41": {
+    "id": 41,
+    "box": "other_box"
+   },
+   "42": {
+    "id": 42,
+    "level": 3
+   },
+   "43": {
+    "id": 43,
+    "level": 3
+   },
+   "44": {
+    "id": 44,
+    "level": 3
+   },
+   "45": {
+    "id": 45,
+    "level": 3
+   },
+   "46": {
+    "id": 46,
+    "box": "worked_example"
+   },
+   "47": {
+    "id": 47,
+    "box": "worked_example"
+   },
+   "48": {
+    "id": 48,
+    "box": "worked_example"
+   },
+   "49": {
+    "id": 49,
+    "level": 3
+   },
+   "50": {
+    "id": 50,
+    "box": "other_box"
+   },
+   "51": {
+    "id": 51,
+    "box": "learning_tip"
+   },
+   "52": {
+    "id": 52,
+    "level": 3
+   },
+   "53": {
+    "id": 53,
+    "level": 3
+   },
+   "54": {
+    "id": 54,
+    "level": 3
+   },
+   "55": {
+    "id": 55,
+    "level": 3
+   },
+   "56": {
+    "id": 56,
+    "box": "learning_tip"
+   },
+   "57": {
+    "id": 57,
+    "box": "key_definitions"
+   },
+   "58": {
+    "id": 58,
+    "level": 3
+   },
+   "59": {
+    "id": 59,
+    "box": "objectives"
+   },
+   "60": {
+    "id": 60,
+    "box": "learning_tip"
+   },
+   "61": {
+    "id": 61,
+    "box": "learning_tip"
+   },
+   "62": {
+    "id": 62,
+    "level": 3
+   },
+   "63": {
+    "id": 63,
+    "level": 3
+   },
+   "64": {
+    "id": 64,
+    "box": "other_box"
+   },
+   "65": {
+    "id": 65,
+    "level": 3
+   },
+   "66": {
+    "id": 66,
+    "box": "objectives"
+   },
+   "67": {
+    "id": 67,
+    "level": 3
+   },
+   "68": {
+    "id": 68,
+    "level": 3
+   },
+   "69": {
+    "id": 69,
+    "box": "worked_example"
+   },
+   "70": {
+    "id": 70,
+    "level": 3
+   },
+   "71": {
+    "id": 71,
+    "box": "other_box"
+   }
+  }
+ }
+}

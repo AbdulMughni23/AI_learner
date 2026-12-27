@@ -21,7 +21,7 @@ import { ChatSidebarProvider } from "./components/WorkspaceChat/ChatContainer/Ch
 import SourcesSidebar from "./components/WorkspaceChat/ChatContainer/SourcesSidebar";
 import Citations from "./components/WorkspaceChat/ChatContainer/ChatHistory/Citation";
 const providers = {
-  search: "Document search",
+  
   ollama: "Ollama",
   openai: "OpenAI",
   openrouter: "OpenRouter",
@@ -942,7 +942,7 @@ export default function App() {
   );
 }
 function Settings({ w, submit, save, remove }) {
-  const [provider, set] = useState(w.provider);
+    const [provider, set] = useState(w.provider === "search" ? "openrouter" : w.provider);
   return (
     <form
       onSubmit={submit((data) =>
@@ -981,7 +981,7 @@ function Settings({ w, submit, save, remove }) {
               placeholder={
                 provider === "ollama"
                   ? "Installed Ollama model"
-                  : "OpenAI chat model"
+                  : provider === "openrouter" ? "OpenRouter model, e.g. nvidia/nemotron-3.5-super-vl:free" : "OpenAI chat model"
               }
             />
           </label>

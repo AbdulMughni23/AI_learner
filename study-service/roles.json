@@ -3,5 +3,8 @@
   "checker": "nvidia/nemotron-3.5-super-vl:free",
   "structure": "nvidia/nemotron-3.5-super-vl:free",
   "formula": "nvidia/nemotron-3.5-super-vl:free",
-  "formula_local": "glm-ocr:q8_0"
+  "formula_local": "glm-ocr:q8_0",
+  "structure_local": "qwen3.5:4b",
+  "generator_local": "qwen3.5:4b",
+  "checker_local": "qwen3.5:4b"
 }

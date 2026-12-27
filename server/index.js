@@ -14,6 +14,9 @@ app.use((req, res, next) => {
     "Local access only.",
     403,
   );
+  
+  
+  
   if (req.get("Origin"))
     check(
       req.get("Origin") === "http://" + req.get("Host"),
@@ -119,6 +122,9 @@ app.post("/api/w/:id/settings", (req, res) => {
       temperature <= 1,
     "Check model settings.",
   );
+  
+  check(provider !== "openrouter" || String(model || "").trim(), "Enter an OpenRouter model name.");
+
   run(
     "UPDATE workspaces SET name=?,provider=?,model=?,temperature=? WHERE id=?",
     clean(name),
@@ -256,7 +262,7 @@ app.post("/api/w/:id/quiz", async (req, res) => {
     req.workspace.id,
   );
   check(chunks.length, "Upload a document first.", 422);
-  res.json(await study("/quiz", { chunks, count, avoid }));
+  res.json(await study("/quiz", { chunks, count, avoid, model: req.workspace.provider === "openrouter" ? req.workspace.model : "" }));
 });
 app.post("/api/w/:id/quiz/edit", async (req, res) => {
   manage(req);
@@ -271,6 +277,7 @@ app.post("/api/w/:id/quiz/edit", async (req, res) => {
   res.json(
     await study("/quiz/edit", {
       chunk,
+      model: req.workspace.provider === "openrouter" ? req.workspace.model : "",
       question: {
         question: String(q.question || "").slice(0, 1000),
         options: (Array.isArray(q.options) ? q.options : []).slice(0, 4).map((o) => String(o).slice(0, 300)),
@@ -368,6 +375,7 @@ app.post("/api/w/:id/quizzes/:quiz/attempt", (req, res) => {
 
 app.use(express.static(path.resolve(__dirname, "../frontend/dist")));
 app.use((e, req, res, next) => {
+  if (!e.codeHTTP) console.error("SERVER ERROR:", e);
   if (res.headersSent) return next(e);
   res
     .status(e.codeHTTP || e.status || 500)

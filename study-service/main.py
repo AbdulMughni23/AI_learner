@@ -22,28 +22,28 @@ class Chunk(BaseModel):
 
 
 class QuizRequest(BaseModel):
+    model: str = ""
     chunks: list[Chunk]
     count: int = 3
     avoid: list[str] = []
 
 
 class EditRequest(BaseModel):
+    model: str = ""
     chunk: Chunk
     question: dict
     instruction: str
 
 
-async def ask(role, messages):
-    async with httpx.AsyncClient(timeout=90) as client:
-        r = await client.post(
-            "https://openrouter.ai/api/v1/chat/completions",
-            headers={"Authorization": "Bearer " + os.environ["OPENROUTER_API_KEY"]},
-            json={"model": ROLES[role], "messages": messages, "temperature": 0.3},
-        )
-        if r.status_code != 200:
-            print("OpenRouter error", r.status_code, r.text)
-            raise HTTPException(502, "Model unavailable")
-        return r.json()["choices"][0]["message"]["content"]
+import asyncio
+from ingest.common import ask_openrouter  # cloud call + local fallback
+
+
+async def ask(role, messages, model=""):
+    text = await asyncio.to_thread(ask_openrouter, role, messages, 90, True, model or None)
+    if not text:
+        raise HTTPException(502, "Model unavailable (cloud and local)")
+    return text
 
 
 def passages(chunks):
@@ -73,9 +73,9 @@ def check_quiz(data, n, count):
     return problems
 
 
-async def generate(chunks, messages, count):
+async def generate(chunks, messages, count, model=""):
     for attempt in range(1, 4):
-        text = await ask("generator", messages)
+        text = await ask("generator", messages, model)
         try:
             data = json.loads(text[text.index("{"): text.rindex("}") + 1])
             problems = check_quiz(data, len(chunks), count)
@@ -110,7 +110,7 @@ async def quiz(req: QuizRequest):
             f"resemble these existing questions:\n{avoid}\n"
             f"Reply with JSON only, no other text: {FORMAT} where source is the passage number."},
         {"role": "user", "content": passages(req.chunks)},
-    ], count)
+    ], count, req.model)
 
 
 @app.post("/quiz/edit")

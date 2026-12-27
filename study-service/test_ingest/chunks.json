@@ -1,0 +1,1256 @@
+[
+ {
+  "id": 0,
+  "path": [
+   "Deep space collision"
+  ],
+  "section": "Deep space collision",
+  "box": null,
+  "page": 14,
+  "text": "Deep space collision\n\n[FIG-14-D: fig D The comet Tempel 1 was hit by NASA's Deep Impact probe.]\n\nOn 4 July 2005, NASA's Deep Impact mission succeeded in crashing a spacecraft into a comet called Tempel 1 (fig D). For that mission, the impactor spacecraft had a mass of 370 kg compared with the comet's mass of 7.2 × 1013 kg, so there would have been an insignificant change in the comet's trajectory. Deep Impact was purely intended to study the comet's composition. However, there is an asteroid named Apophis which has a small chance of colliding with Earth in 2035, 2036, or maybe 2037, and there have been some calls for a mission to crash a spacecraft into Apophis in order to deviate it out of harm's way. The mass of this asteroid is 6.1 × 1010 kg and it is travelling at 12.6 km s−1. It has been claimed that a collision by a 4000 kg impactor craft travelling at 6 km s-¹ could alter the path of this asteroid enough to ensure it would not hit Earth. If this impactor collided with Apophis at right angles, we can calculate the change in angle of the asteroid (fig E).\n\n[FIG-14-X: figure]\n\nu\n\nBefore collision:\n\n$$\\begin{array}{l} \\boldsymbol{p}_{\\mathrm{ast}} = m_{\\mathrm{ast}} \\boldsymbol{u}_{\\mathrm{ast}} = 6.1 \\times 10^{10} \\times 12.6 \\times 10^{3} = 7.69 \\times 10^{14} \\mathrm{kgms}^{- 1} \\\\ \\boldsymbol{p}_{\\mathrm{imp}} = m_{\\mathrm{imp}} \\boldsymbol{u}_{\\mathrm{imp}} = 4 \\times 10^{3} \\times 6 \\times 10^{3} = 2.4 \\times 10^{7} \\mathrm{kgms}^{- 1} \\\\ \\mathrm{totalmomentum} \\boldsymbol{p} \\mathrm{afterimpact} \\quad \\boldsymbol{p}_{\\mathrm{imp}} = 2.4 \\times 10^{7} \\mathrm{kgms}^{- 1} \\\\ \\boldsymbol{p}_{\\mathrm{ast}} = 7.69 \\times 10^{14} \\mathrm{kgms}^{- 1} \\\\ \\end{array}$$\n\nThe momentum of the combined object after the impactor embeds in the asteroid is the vector sum of the two initial momenta, which are at right angles to each other.\n\nAfter collision:\n\n$$\\begin{array}{l} \\boldsymbol{p}_{\\mathrm{after}} = \\sqrt{\\left(\\boldsymbol{p}_{\\mathrm{ast}}^{2} + \\boldsymbol{p}_{\\mathrm{imp}}^{2}\\right)} = \\sqrt{\\left((7.69 \\times 10^{14})^{2} + (2.4 \\times 10^{7})^{2}\\right)} \\\\ = 7.69 \\times 10^{14} \\mathrm{kg} \\mathrm{ms}^{- 1} \\\\ \\boldsymbol{v}_{\\mathrm{after}} = \\frac{\\boldsymbol{p}_{\\mathrm{after}}}{m_{\\mathrm{total}}} = \\frac{7.69 \\times 10^{14}}{\\left(6.1 \\times 10^{10} + 4 \\times 10^{3}\\right)} \\\\ = 12.6 \\mathrm{kms}^{- 1} (3 \\mathrm{signicantfigures}) \\\\ \\end{array}$$",
+  "figures": [
+   "FIG-14-D",
+   "FIG-14-X"
+  ],
+  "mentions": [],
+  "words": 339
+ },
+ {
+  "id": 1,
+  "path": [
+   "Deep space collision"
+  ],
+  "section": "Deep space collision",
+  "box": null,
+  "page": 14,
+  "text": "Deep space collision\n\nThere is no significant change in the magnitude of the asteroid's velocity - what about its direction?\n\nAngle of momentum after:\n\n$$\\alpha = \\tan^{- 1} \\left(\\frac{2.4 \\times 10^{7}}{7.69 \\times 10^{14}}\\right) = 1.79 \\times 10^{- 6} \\circ$$\n\nAlthough less than two microdegrees sounds like an insignificantly small angle, this would represent a change in position of nearly 30 km as Apophis crosses the Earth's orbit from one side of the Sun to the other. This might be just enough to avert a collision with Earth that would have a hundred times more energy than all the explosives used in the Second World War.\n\n[FIG-14-G: fig G Video analysis of collisions in 2D.]\n\nYou can investigate two-dimensional collisions in the school laboratory. We saw in Book 1, Section 2.1.2 that by analysing video footage of an object's movement, frame by frame, we can calculate any changes in velocity. With measurement scales in two dimensions, the components of velocity in each dimension can be isolated. Thus, separate calculations can be made in each dimension, in order to verify the conservation of momentum in 2D. Make sure you have a good understanding of this practical as your understanding of the experimental method may be assessed in your examinations.\n\n[FIG-15-X: figure]\n\n(a) What is the impulse needed to stop a car that has a momentum of 22 000 kg m s-1?\n\n(b) If the car brakes could apply a force of 6800 N, how long would it take to bring the car to a stop?\n\n2 In a pool shot, the cue ball has a mass of 0.17 kg. It travels at 6.00 m s-1 and hits the stationary black ball in the middle of one end of the table. The black ball, also of mass 0.17 kg, travels away at 45° and 4.24 m s-1, ending up in the corner pocket.\n\n(a) By resolving the components of the black ball's momentum find out what happens to the cue ball.\n\n(b) Is this an elastic or inelastic collision?",
+  "figures": [
+   "FIG-14-G",
+   "FIG-15-X"
+  ],
+  "mentions": [],
+  "words": 333
+ },
+ {
+  "id": 2,
+  "path": [
+   "Deep space collision"
+  ],
+  "section": "Deep space collision",
+  "box": null,
+  "page": 15,
+  "text": "Deep space collision\n\n3 Calculate how fast the impactor spacecraft in fig E would have to be travelling if it is to alter the Apophis asteroid's trajectory by one degree. Comment on the answer.\n\n4 For the experimental set up shown in fig G, suggest two improvements that could be made in order to improve the accuracy of the resolved vectors that would be observable on the video stills.\n\n[FIG-15-H: fig H 2D momentum calculations can be very important in winning at pool.]",
+  "figures": [
+   "FIG-15-H"
+  ],
+  "mentions": [
+   "FIG-14-G"
+  ],
+  "words": 80
+ },
+ {
+  "id": 3,
+  "path": [
+   "Deep space collision"
+  ],
+  "section": "Deep space collision",
+  "box": "key_definitions",
+  "page": 15,
+  "text": "Deep space collision  [key_definitions]\n\nThe impulse is force acting for a certain time causing a change in an object's momentum. impulse = F × ∆t\n\n[FIG-16-X: figure]",
+  "figures": [
+   "FIG-16-X"
+  ],
+  "mentions": [],
+  "words": 23
+ },
+ {
+  "id": 4,
+  "path": [
+   "Deep space collision",
+   "ENDOFTHEWORLD?"
+  ],
+  "section": "ENDOFTHEWORLD?",
+  "box": null,
+  "page": 16,
+  "text": "Deep space collision › ENDOFTHEWORLD?\n\n[FIG-16-X2: figure]\n\nThe 1998 science fiction movie, Armageddon, starring Bruce Willis, was releasedwithin two months of the movie Deep Impact starring Robert Duvall, also science fiction.\n\n[FIG-16-A: fig A Armageddon, starring Bruce Willis, was a box office rival to Deep Impact with Robert Duvall.]\n\n[FIG-16-X3: figure]",
+  "figures": [
+   "FIG-16-X2",
+   "FIG-16-A",
+   "FIG-16-X3"
+  ],
+  "mentions": [],
+  "words": 46
+ },
+ {
+  "id": 5,
+  "path": [
+   "Deep space collision",
+   "ENDOFTHEWORLD?",
+   "Armageddon"
+  ],
+  "section": "Armageddon",
+  "box": null,
+  "page": 16,
+  "text": "Deep space collision › ENDOFTHEWORLD? › Armageddon\n\nA huge comet is headed for Earth. As it does not consist of one big piece, but of a cloud of rather small pieces plus a main rock the size of Texas, little impacts are recorded long before the big one is scheduled for collision with Earth. Harry S. Stamper and his team of misfit drillers are selected to land on the main comet as they are the only ones who can work the special drill Harry developed. Their mission is to drill 800 ft into the comet to place a nuclear explosive device. The explosion of the bomb will break the comet in two, and the two pieces will pass Earth on both sides. This task has to be accomplished before a certain 'dead line', or the comet parts will not fly by, but hit Earth.\n\nExtract from the IMDb website, a user posted plot summary by Julian Reischl.\n\nWhere else will I encounter these themes?\n\nBook 1\n\n6.1",
+  "figures": [],
+  "mentions": [],
+  "words": 160
+ },
+ {
+  "id": 6,
+  "path": [
+   "Deep space collision",
+   "ENDOFTHEWORLD?",
+   "Deep Impact"
+  ],
+  "section": "Deep Impact",
+  "box": null,
+  "page": 16,
+  "text": "Deep space collision › ENDOFTHEWORLD? › Deep Impact\n\nLeo Biederman (Elijah Wood) discovers a new comet at his school astronomy club. When the discovery is submitted to an astronomer, he races to warn people about it, but is killed in a car crash. A reporter, Jenny Lerner (Tea Leoni) is investigating an affair by a member of the government. He mysteriously resigned, claiming he wanted to spend time with his family. Jenny confronts him and discovers the secret of the comet - it is on a collision course with the Earth. She is summoned to see President Tom Beck, by black SUVs crashing into her car. The President (Morgan Freeman) asks her to keep the prospect of this Extinction Level Event a secret. Jenny insists that it must be made public, and she forces a press conference. There is confusion in Leo's family, and home town, as the President claims he was the discovering astronomer and that he died a year earlier. President Beck explains that there is now a mission called Messiah to intercept the comet and destroy it. The alternative, should the mission fail, is for a selection of one million people to be made, who will take cover underground and continue humanity in the future. People over 50 years old will be excluded from the lottery for a place in the caves. Jenny has a number of family and personal travails to deal with alongside her reporting of the Messiah mission. As the astronauts, led by Captain Tanner (Robert Duvall) say farewells to their families and set off, many people wonder if the mission will succeed, and what their futures may hold.\n\nFrom the notes of an anonymous movie reviewer.\n\nLet us start by considering the nature of the writing in the two plot summaries.\n\n1. The extracts were written by members of the public.\n\na. Discuss the tone, level of vocabulary and level of scientific detail that has been used –\n\nwho is the intended audience?\n\nb. Discuss any differences in narrative approach between the two movies that are\n\nevident from the information given in each plot summary.",
+  "figures": [],
+  "mentions": [],
+  "words": 344
+ },
+ {
+  "id": 7,
+  "path": [
+   "Deep space collision",
+   "ENDOFTHEWORLD?",
+   "Deep Impact"
+  ],
+  "section": "Deep Impact",
+  "box": null,
+  "page": 17,
+  "text": "Deep space collision › ENDOFTHEWORLD? › Deep Impact\n\n2. Explain which of the two movies sounds the most appealing to you as a viewer, including\n\nabove.\n\nwhat aspects of the movie appeal most to you, based solely on the plot summaries\n\nNow wewill look at the physics in detail. Some of these questions will link to topics elsewhere in this\n\nbook, soyou may need to combine concepts from different areas of physics to work out the answers.\n\n3. a. Explain the physics behind the plan in Armageddon to ensure the main rock does not\n\ncollide with Earth.\n\nb. In Armaggedon, explain the existence of the 'dead line' after which parts of the comet\n\nwould still hit the Earth even if it were broken up by the explosion.\n\n4. Texas is roughly 1000 km across. Armageddon's comet was depicted with an asteroid-like\n\nstructure of iron and rock. The overall density of such asteroids is about 2000 kg m⁻³.\n\na. Calculate the depth that the nuclear bomb is to be placed in this comet as a\n\npercentage of its size. Comment on the plan to break up the comet this way. (1 foot =\n\n30 cm)\n\nb. Estimate the volume of the comet in Armageddon, and in this way calculate your\n\nestimate for the comet's mass.\n\nc. The movie claims this comet is travelling at 10 000 m s-1 and the bomb must split the\n\ncomet no less than four hours before impact. The Earth's radius is 6400 km. Calculate the\n\nforce that the nuclear explosion, lasting for 2 seconds, would need to apply to send the\n\ntwo parts off course enough to save the Earth.\n\n5. An Extinction Level Event (Deep Impact plot summary) is one in which a significant\n\nquantity and diversity of the life on Earth becomes extinct. There have been several such\n\nevents in history. Comets are typically tens of kilometres in diameter. Whilst a comet\n\nimpact of this size would cause great destruction locally, it could not directly kill a\n\nsignificant amount of the life on Earth. Do some research and explain how a comet\n\nimpact could lead to an Extinction Level Event.\n\nActivity",
+  "figures": [],
+  "mentions": [],
+  "words": 349
+ },
+ {
+  "id": 8,
+  "path": [
+   "Deep space collision",
+   "ENDOFTHEWORLD?",
+   "Deep Impact"
+  ],
+  "section": "Deep Impact",
+  "box": null,
+  "page": 17,
+  "text": "Deep space collision › ENDOFTHEWORLD? › Deep Impact\n\nWrite a plot summary for a movie you have seen which has a significant scientific or technological\n\nown summary.\n\nelement to the plot or setting. Use the extracts to guide you in terms of the structure and length of your\n\n8.2\n\n8.3\n\n9.1\n\n10.1\n\n11.1\n\nConsider whether the\n\nfocuses on technology and\n\nstorytelling in the movies\n\nscientific points, human\n\nevents or high stakes plot\n\nrelationships, everyday\n\npoints, everyday people or\n\nhigh level leaders.\n\nThink about what would\n\nthe broken pieces after\n\ndetermine the motion of\n\nthe explosion - consider\n\nconservation of momentum.\n\nIt is important to make\n\naspects of the movie,\n\nsure that you include all\n\nnot just the plot, the\n\nAt the same time, make\n\ncharacters, or the setting.\n\nsure that your writing is\n\nas concise as possible.\n\n13.1",
+  "figures": [],
+  "mentions": [],
+  "words": 130
+ },
+ {
+  "id": 9,
+  "path": [
+   "Deep space collision",
+   "ENDOFTHEWORLD?",
+   "Exam-style questions"
+  ],
+  "section": "Exam-style questions",
+  "box": null,
+  "page": 18,
+  "text": "Deep space collision › ENDOFTHEWORLD? › Exam-style questions\n\n[Note: In questions marked with an asterisk (*), marks will be awarded for your ability to structure your answer logically showing how the points that you make are related or follow on from each other.]",
+  "figures": [],
+  "mentions": [],
+  "words": 35
+ },
+ {
+  "id": 10,
+  "path": [
+   "Deep space collision",
+   "ENDOFTHEWORLD?",
+   "Exam-style questions"
+  ],
+  "section": "Exam-style questions",
+  "box": null,
+  "page": 18,
+  "text": "Deep space collision › ENDOFTHEWORLD? › Exam-style questions\n\n1 An inelastic collision:\n\nAconserves momentum but not kinetic energy\n\nB conserves momentum and kinetic energy\n\nCneed not conserve energy\n\nDneed not conserve momentum.\n\n[1]\n\n[Total: 1]\n\n2A tennis ball travelling with the momentum of 4.2 kg m s-1 is hit by a tennis racquet. The force of 56 N from the racquet causes the tennis ball to travel back in the opposite direction with 5.8 kg m s-1. How long is the ball in contact with the racquet?\n\nA0.029 s\n\nB0.10s\n\nC0.18s\n\nD 5.6s\n\n[Total: 1]\n\n3In order to calculate the kinetic energy of a non-relativistic particle, we would need to know its:\n\nAmass only\n\nB mass and momentum\n\nCacceleration and momentum\n\nDvelocity and acceleration.\n\n[1]\n\n[1]\n\n[Total: 1]\n\n4A spacecraft called Deep Space 1, mass 486 kg, uses an 'ion-drive' engine. This type of engine is designed to be used in deep space.\n\nThe following statement appeared in a website.\n\nThe ion propulsion system on Deep Space 1 expels 0.13 kg of xenon propellant each day. The xenon ions are expelled from the spacecraft at a speed of 30 km s-1. The speed of the spacecraft is predicted to initially increase by about 8 m s−1 each day.\n\nUse a calculation to comment on the prediction made in this statement. [4]\n\n[Total: 4]",
+  "figures": [],
+  "mentions": [],
+  "words": 215
+ },
+ {
+  "id": 11,
+  "path": [
+   "Deep space collision",
+   "ENDOFTHEWORLD?",
+   "Exam-style questions"
+  ],
+  "section": "Exam-style questions",
+  "box": null,
+  "page": 18,
+  "text": "Deep space collision › ENDOFTHEWORLD? › Exam-style questions\n\n5 (a) Explain what is meant by the principle of conservation of momentum.\n\n(b) The picture shows a toy car initially at rest with a piece of modelling clay attached to it.\n\n[FIG-18-X: figure]\n\nA student carries out an experiment to find the speed of a pellet fired from an air rifle. The pellet is fired horizontally into the modelling clay. The pellet remains in the modelling clay as the car moves forward.The motion of the car is filmed for analysis.\n\nThe car travels a distance of 69 cm before coming to rest after a time of 1.3 s.\n\n(i) Show that the speed of the car immediately after being struck by the pellet was about 1 m s-1.\n\n(ii) State an assumption you made in order to apply the equation you used. [1]\n\nwith the car is about 120 m s−1 mass of car and modelling clay = 97.31 g\n\n[2]\n\n(iii) Show that the speed of the pellet just before it collides\n\nmass of pellet = 0.84 g [3]\n\n(c) The modelling clay is removed and is replaced by a metal plate of the same mass. The metal plate is fixed to the back of the car. The experiment is repeated but this time the pellet bounces backwards.\n\n*(i) Explain why the speed of the toy car will now be greater than in the original experiment.\n\n(ii) The film of this experiment shows that the pellet bounces back at an angle of 72° to the horizontal. Explain why the car would move even faster if the pellet bounced directly backwards at the same speed.\n\n[3]\n\n[1]\n\n[2]\n\n(d) The student tests the result of the first experiment by firing a pellet into a pendulum with a bob made of modelling clay. They calculate the energy transferred.\n\n[FIG-19-X: figure]\n\nThe student's data and calculations are shown:",
+  "figures": [
+   "FIG-18-X",
+   "FIG-19-X"
+  ],
+  "mentions": [],
+  "words": 307
+ },
+ {
+  "id": 12,
+  "path": [
+   "Deep space collision",
+   "ENDOFTHEWORLD?",
+   "Exam-style questions"
+  ],
+  "section": "Exam-style questions",
+  "box": "other_box",
+  "page": 19,
+  "text": "Deep space collision › ENDOFTHEWORLD? › Exam-style questions  [other_box]\n\nmass of pellet = 0.84 g\n\nmass of pendulum and pellet = 71.6 g\n\nchange in vertical height of pendulum = 22.6 cm",
+  "figures": [],
+  "mentions": [],
+  "words": 23
+ },
+ {
+  "id": 13,
+  "path": [
+   "Deep space collision",
+   "ENDOFTHEWORLD?",
+   "Calculations:"
+  ],
+  "section": "Calculations:",
+  "box": null,
+  "page": 19,
+  "text": "Deep space collision › ENDOFTHEWORLD? › Calculations:\n\nchange in gravitational potential energy of pendulum and pellet\n\n$$= 71.6 \\times 10^{- 3} \\mathrm{kg} \\times 9.81 \\mathrm{Nkg}^{- 1} \\times 0.226 \\mathrm{m} = 0.16 \\mathrm{J}$$\n\ntherefore kinetic energy of pendulum and pellet immediately after collision = 0.16 J\n\ntherefore kinetic energy of pellet immediately before collision = 0.16J\n\ntherefore speed of pellet before collision = 19.5 m s-1\n\nThere are no mathematical errors but the student's answer for the speed is too small.\n\nExplain which of the statements in the calculations are correct and which are not.\n\n[Total: 16]\n\n[4]\n\n6James Chadwick is credited with 'discovering'the neutron in 1932.\n\nBeryllium was bombarded with alpha particles, knocking neutrons out of the beryllium atoms. Chadwick placed various targets between the beryllium and a detector. Hydrogen and nitrogen atoms were knocked out of the targets by the neutrons and the kinetic energies of these atoms were measured by the detector.\n\n(a) The maximum energy of a nitrogen atom was found to be 1.2 MeV.\n\nShow that the maximum velocity of the atom is about 4× 10⁶m s−1.\n\nmass of nitrogen atom = 14u, where u = 1.66 × 10−27kg[3]\n\n(b) The mass of a neutron is Nu (where N is the relative mass of the neutron) and its initial velocity is x. The nitrogen atom, mass 14u, is initially stationary and is then knocked out of the target with a velocity, y, by a collision with a neutron.\n\n→ x\n\n[FIG-19-X2: figure]\n\n[FIG-19-X3: figure]\n\n(i) Show that the velocity, z, of the neutron after the collision can be written as\n\n$$z = \\frac{N x - 14 y}{N} \\tag{3}$$\n\n(ii) The collision between this neutron and the nitrogen atom is elastic. What is meant by an elastic collision?\n\n(iii) Explain why the kinetic energy Ek of the nitrogen atom is given by\n\n[1]\n\n$$E_{\\mathrm{k}} = \\frac{\\mathrm{N} u \\left(\\boldsymbol{x}^{2} - \\boldsymbol{z}^{2}\\right)}{2} \\tag{2}$$\n\n(c) The two equations in (b) can be combined and z can be eliminated to give\n\n$$y = \\frac{2 N x}{N + 14}$$",
+  "figures": [
+   "FIG-19-X2",
+   "FIG-19-X3"
+  ],
+  "mentions": [],
+  "words": 330
+ },
+ {
+  "id": 14,
+  "path": [
+   "Deep space collision",
+   "ENDOFTHEWORLD?",
+   "Calculations:"
+  ],
+  "section": "Calculations:",
+  "box": null,
+  "page": 19,
+  "text": "Deep space collision › ENDOFTHEWORLD? › Calculations:\n\n(i) The maximum velocity of hydrogen atoms knocked out by neutrons in the same experiment was 3.0 × 107 m s−1. The mass of a hydrogen atom is 1u. Show that the relative mass N of the neutron is 1. [3]\n\n(ii) This equation can not be applied to all collisions in this experiment. Explain why.\n\n[1]\n\n[Total: 13]",
+  "figures": [],
+  "mentions": [],
+  "words": 59
+ },
+ {
+  "id": 15,
+  "path": [
+   "Deep space collision",
+   "TOPIC 6 Further mechanics",
+   "Introduction"
+  ],
+  "section": "Introduction",
+  "box": null,
+  "page": 20,
+  "text": "Deep space collision › TOPIC 6 Further mechanics › Introduction\n\n[FIG-20-X: figure]\n\nWhat is it that makes the swing carousel an exhilarating fairground ride? How do the engineers that build it have WP confidence that it will be safe in operation? The motion of objects in circles is very common in everyday life. We see the Moon orbiting the Earth, and the Earth orbiting the Sun, whilst the Earth itself is making us rotate in a circle every day. The mathematics of the forces governing this motion are essentially simple, but the application to a particular real-life situation, like the amount of tension in the chains of the swing carousel pictured here, can often leave people confused.\n\nIn this chapter, we will learn how simple trigonometry and basic mechanics can generate the mathematics we need to be able to analyse and predict the circular motions of many things, from subatomic particles being accelerated in the Large Hadron Collider, to the routing of a spacecraft travelling to Mars. Indeed, very simple circular motion calculations on entire galaxies led scientists to the realisation that there must be as-yet-undetected dark matter throughout the Universe.",
+  "figures": [
+   "FIG-20-X"
+  ],
+  "mentions": [],
+  "words": 181
+ },
+ {
+  "id": 16,
+  "path": [
+   "Deep space collision",
+   "TOPIC 6 Further mechanics",
+   "Introduction"
+  ],
+  "section": "Introduction",
+  "box": "other_box",
+  "page": 20,
+  "text": "Deep space collision › TOPIC 6 Further mechanics › Introduction  [other_box]\n\nUse of trigonometric functions (e.g. in deriving the equations for centripetal acceleration)\n\nUse of an appropriate number of significant figures (e.g. calculating angular velocities of planets)\n\nUse of small angle approximations (e.g. in deriving the equations for centripetal acceleration)\n\nChanging the subject of an equation (e.g. finding the time period of orbits from a known angular velocity)\n\nTranslating information between numerical and graphical forms (e.g. finding the square of the angular velocity to plot a graph)\n\nDetermining the slope of a linear graph (e.g. finding the gradient of the line in a centripetal force experiment analysis)",
+  "figures": [],
+  "mentions": [],
+  "words": 96
+ },
+ {
+  "id": 17,
+  "path": [
+   "Deep space collision",
+   "TOPIC 6 Further mechanics",
+   "What have I studied before?"
+  ],
+  "section": "What have I studied before?",
+  "box": null,
+  "page": 21,
+  "text": "Deep space collision › TOPIC 6 Further mechanics › What have I studied before?\n\nSpeed and acceleration\n\nHow to add vectors\n\nHow to resolve vectors\n\nNewton's laws of motion\n\nThe radian\n\nTension forces",
+  "figures": [],
+  "mentions": [],
+  "words": 19
+ },
+ {
+  "id": 18,
+  "path": [
+   "Deep space collision",
+   "TOPIC 6 Further mechanics",
+   "What will I study later?"
+  ],
+  "section": "What will I study later?",
+  "box": null,
+  "page": 21,
+  "text": "Deep space collision › TOPIC 6 Further mechanics › What will I study later?\n\nThe circular motion of charged particles in magnetic fields\n\nParticle accelerators\n\nParticle detectors\n\nThe Large Hadron Collider\n\nGravitational fields and orbital motion\n\nSimple harmonic motion",
+  "figures": [],
+  "mentions": [],
+  "words": 25
+ },
+ {
+  "id": 19,
+  "path": [
+   "Deep space collision",
+   "TOPIC 6 Further mechanics",
+   "What will I study in this chapter?"
+  ],
+  "section": "What will I study in this chapter?",
+  "box": null,
+  "page": 21,
+  "text": "Deep space collision › TOPIC 6 Further mechanics › What will I study in this chapter?\n\nHow to use both radians and degrees in angle measurements\n\nThe concept of angular velocity, and how to calculate it\n\nCentripetal acceleration and how to derive its equations\n\nThe need for a centripetal force to enable circular motion\n\nCalculations of centripetal force\n\n[FIG-22-X: figure]",
+  "figures": [
+   "FIG-22-X"
+  ],
+  "mentions": [],
+  "words": 44
+ },
+ {
+  "id": 20,
+  "path": [
+   "Deep space collision",
+   "TOPIC 6 Further mechanics",
+   "What will I study in this chapter?"
+  ],
+  "section": "What will I study in this chapter?",
+  "box": "objectives",
+  "page": 22,
+  "text": "Deep space collision › TOPIC 6 Further mechanics › What will I study in this chapter?  [objectives]\n\nexpress angular displacement in radians and in degrees, and convert between these units\n\ndefine angular velocity, and make calculations using it\n\ndefine centripetal acceleration, and derive and use the equations for it\n\ntravels around the circumference (also in metres) would be equal to the angle swept out in radians.\n\n$$\\begin{array}{l} \\mathrm{angle (inradians)} = \\frac{\\mathrm{lengthofarc}}{\\mathrm{radiusofarc}} \\\\ \\theta = \\frac{s}{r} \\\\ \\end{array}$$\n\nSo, for a complete circle, in which the circumference is equal to 2πr, the angle swept out would be:\n\nIn our study of wave phase in Book 1, Section 5.2.1, we learned how angles can be measured in radians as well as in degrees, and how to convert between these two units. In this section, we will see how that can be taken further to measure movements around a circle.",
+  "figures": [],
+  "mentions": [],
+  "words": 130
+ },
+ {
+  "id": 21,
+  "path": [
+   "Deep space collision",
+   "TOPIC 6 Further mechanics",
+   "Going round in circles"
+  ],
+  "section": "Going round in circles",
+  "box": null,
+  "page": 22,
+  "text": "Deep space collision › TOPIC 6 Further mechanics › Going round in circles\n\nFor an object moving in a circle, we often need to measure where it is around that circle. For example, to consider the relative positions of planets in their orbits at a particular moment, we need to be able to state where each one is (ignoring, for the sake of this example, the fact that planetary orbits are not perfect circles!).\n\nAngles measured in degrees are used extensively in navigation in order to locate places and discuss the difference between moving from one starting point to two possible destinations. This is measuring angular displacement on the surface of the Earth. Each degree is subdivided into 60 'minutes' and each of those minutes intc, ds.\n\n[FIG-22-A: fig A Measuring angles in degrees.]\n\nWhen we are measuring rotation, we often use the alternative unit to measure angles – the radian. This is defined by the nature of a circle itself. Imagine an object moves around part of the circumference of a circle. The angle through which it moves, measured in radians, is defined as the distance it travels, divided by its distance from the centre of the circle (the radius). If the radius of the circle were one metre, then the distance the object\n\n$$\\theta = \\frac{2 \\pi r}{r} = 2 \\pi \\mathrm{radians}$$\n\nThis means that the angle will be 1 radian (rad) if the distance moved around the circle is the same as the radius; just over 1 of 6 the distance around the circumference.\n\n[FIG-22-B: fig B Measuring angles in radians.]\n\nAngular displacement is the vector measurement of the angle through which something has moved. The standard convention is that anticlockwise rotation is a positive number and clockwise rotation is a negative number.",
+  "figures": [
+   "FIG-22-A",
+   "FIG-22-B"
+  ],
+  "mentions": [],
+  "words": 283
+ },
+ {
+  "id": 22,
+  "path": [
+   "Deep space collision",
+   "TOPIC 6 Further mechanics",
+   "Going round in circles"
+  ],
+  "section": "Going round in circles",
+  "box": null,
+  "page": 22,
+  "text": "Deep space collision › TOPIC 6 Further mechanics › Going round in circles\n\n[TABLE p22: table AAngles measuredin degrees and radians.]\ntable AAngles measuredin degrees and radians.\n\n| Angle in radians 0   | Angle in degrees 0   |\n|----------------------|----------------------|\n| π/4                  | 45                   |\n| π/2                  | 90                   |\n|                      | 135                  |\n| 3π/4                 |                      |\n| π                    | 180                  |\n| 5π/4 3π/2            | 225 270              |\n| 7π/4                 | 315                  |\n|                      | 360                  |\n| 2π                   |                      |",
+  "figures": [],
+  "mentions": [],
+  "words": 69
+ },
+ {
+  "id": 23,
+  "path": [
+   "Deep space collision",
+   "TOPIC 6 Further mechanics",
+   "Military angles"
+  ],
+  "section": "Military angles",
+  "box": null,
+  "page": 23,
+  "text": "Deep space collision › TOPIC 6 Further mechanics › Military angles\n\nThe British Army uses a system for angle measurement in which a complete circle is divided into 6400 'mils'. This is an abbreviation for milliradian. They have rounded the numbers for easy use though, as strictly speaking there should be 6283 milliradians in a complete circle. The idea is that at 1 kilometre distance, an angle of 1 mil would represent a distance of 1 metre. So, when aiming artillery fire, a horizontal adjustment of 1 mil in angle of fire should move to a target 1 metre sideways for every kilometre distance away.\n\ns = rθ . for 1 mil angle at 1 km distance: s = 1000 × 0.001 = 1 m\n\n[FIG-23-C: fig C Measuring angles in mils.]",
+  "figures": [
+   "FIG-23-C"
+  ],
+  "mentions": [],
+  "words": 121
+ },
+ {
+  "id": 24,
+  "path": [
+   "Deep space collision",
+   "TOPIC 6 Further mechanics",
+   "Angular velocity"
+  ],
+  "section": "Angular velocity",
+  "box": null,
+  "page": 23,
+  "text": "Deep space collision › TOPIC 6 Further mechanics › Angular velocity\n\nAn object moving in a circle sweeps out a certain angle in a certain time, depending upon how fast it is moving. The rate at which the angular displacement changes is called the angular velocity, ω. So, angular velocity is measured in rad s−1, and is defined mathematically by: An object moving in a circle sweeps out a certain angle in a certain time, depending upon how fast it is moving. The rate at which the angular displacement changes is called the angular velocity, ω. So, angular velocity is measured in rad s−1, and is defined mathematically by:\n\n$$\\omega = \\frac{\\theta}{t}$$\n\nIf the object completes a full circle (2π radians) in a time period, T then the angular yelocity is givon bw If the object completes a full circle (2π radians) in a time period, T, then the angular velocity is given by:\n\n$$\\omega = \\frac{2 \\pi}{T}$$\n\n$$T = \\frac{2 \\pi}{\\omega}$$\n\nThe frequency of rotation is the reciprocal of the time period. f= T 1\n\nω = 2πf",
+  "figures": [],
+  "mentions": [],
+  "words": 168
+ },
+ {
+  "id": 25,
+  "path": [
+   "Deep space collision",
+   "TOPIC 6 Further mechanics",
+   "Instantaneous velocity"
+  ],
+  "section": "Instantaneous velocity",
+  "box": null,
+  "page": 23,
+  "text": "Deep space collision › TOPIC 6 Further mechanics › Instantaneous velocity\n\nRather than thinking about the angular movement, let us consider the actual velocity through space of the moving object\n\n(sometimes called the 'instantaneous velocity'). We know that sit ν= and from the definition of the angle in radians θ = so that s = rθ.\n\n$$\\begin{array}{l} \\nu = \\frac{r \\theta}{t} \\\\ \\nu = r \\omega \\\\ \\end{array}$$",
+  "figures": [],
+  "mentions": [],
+  "words": 57
+ },
+ {
+  "id": 26,
+  "path": [
+   "Deep space collision",
+   "TOPIC 6 Further mechanics",
+   "Instantaneous velocity"
+  ],
+  "section": "Instantaneous velocity",
+  "box": "worked_example",
+  "page": 23,
+  "text": "Deep space collision › TOPIC 6 Further mechanics › Instantaneous velocity  [worked_example]\n\nIn fig D we can see a geostationary satellite orbiting the Earth. What is its angular velocity?\n\nIn order to find the angular velocity, remember that it completes an orbit at the same rate as the Earth revolves, so one full circle every 24 hours.\n\n[FIG-23-D: fig D How quickly does a satellite rotate through a certain angle? fig D How quickly does a satellite rotate through a certain angle?]\n\nIf the radius of the Earth is 6400 km and the satellite in fig D is in orbit 35 600 km above the Earth's surface, what is the velocity of the satellite? If the radius of the Earth is 6400 km and the satellite in fig D is in orbit 35 600 km above the Earth's surface, what is the velocity of the satellite?\n\nFrom before, ω = 7.27 × 10-⁵ rad s-1 ν = rω = (6400 + 35 600)×10³× 7.27× 10-5 ν = 3050 m s-1 From before, ω = 7.27 × 10-⁵ rad s-1 ν = rω = (6400 + 35 600)×10³× 7.27× 10-5 ν = 3050 m s-1",
+  "figures": [
+   "FIG-23-D"
+  ],
+  "mentions": [],
+  "words": 182
+ },
+ {
+  "id": 27,
+  "path": [
+   "Deep space collision",
+   "TOPIC 6 Further mechanics",
+   "Centripetal acceleration"
+  ],
+  "section": "Centripetal acceleration",
+  "box": null,
+  "page": 23,
+  "text": "Deep space collision › TOPIC 6 Further mechanics › Centripetal acceleration\n\nVelocity is a vector, and so it is correctly described by quoting both its magnitude and direction. An acceleration can change either of these, or both. An object moving in a circle may travel at a constant speed (and a constant angular velocity) but the direction it is moving in must constantly change. This means it is constantly accelerating. As this acceleration represents the changes in direction around the circle, it is called the centripetal acceleration, a. In order to determine how to calculate the centripetal acceleration, we must consider how quickly the direction, and therefore the velocity, is changing.\n\n[FIG-24-E: fig E Vector components of velocity leads us to the centripetal acceleration equation.]\n\nAt the arbitrary positions of the rotating object, A and, at a time t later, B, we consider the components of the object's velocity, in the x and y directions.\n\nAs A and B are equal distances above and below point C, the vertical velocity component, vy, is the same in both cases:\n\nThe centripetal acceleration in this case is just the horizontal acceleration, as we considered the object in a position along a horizontal radius. Following a similar derivation at any point around the circle will always have identical components of velocity that are perpendicular to the radius on either side of the point being considered. Thus, the centripetal acceleration is always directed towards the centre of the circle.",
+  "figures": [
+   "FIG-24-E"
+  ],
+  "mentions": [],
+  "words": 234
+ },
+ {
+  "id": 28,
+  "path": [
+   "Deep space collision",
+   "TOPIC 6 Further mechanics",
+   "Centripetal acceleration"
+  ],
+  "section": "Centripetal acceleration",
+  "box": "other_box",
+  "page": 24,
+  "text": "Deep space collision › TOPIC 6 Further mechanics › Centripetal acceleration  [other_box]\n\nWhat is the centripetal acceleration of the satellite in fig D?\n\n$$\\begin{array}{l} a = \\frac{v^{2}}{r} = \\frac{(3050)^{2}}{(6400 + 35600) \\times 10^{3}} \\\\ a = 0.22 \\mathrm{ms}^{- 2} \\\\ \\end{array}$$\n\n$$\\begin{array}{l} a = r \\omega^{2} = (6400 + 35600) \\times 10^{3} \\times (7.27 \\times 10^{- 5})^{2} \\\\ a = 0.22 \\mathrm{ms}^{- 2} \\\\ \\end{array}$$",
+  "figures": [],
+  "mentions": [],
+  "words": 53
+ },
+ {
+  "id": 29,
+  "path": [
+   "Deep space collision",
+   "TOPIC 6 Further mechanics",
+   "Questions"
+  ],
+  "section": "Questions",
+  "box": null,
+  "page": 24,
+  "text": "Deep space collision › TOPIC 6 Further mechanics › Questions\n\n$$\\nu_{y} = \\nu \\cos \\theta$$\n\nSo the vertical acceleration is zero:\n\n$$a_{y} = 0$$\n\nHorizontally, the magnitude of the velocity is equal at both points, but in opposite directions:\n\n$$\\begin{array}{l} \\mathrm{atA}: v_{x} = v \\sin \\theta \\\\ \\mathrm{atB}: v_{x} = - v \\sin \\theta \\\\ \\end{array}$$\n\nSo, the acceleration is just the horizontal acceleration, calculated as change in velocity divided by time:\n\n$$a_{x} = \\frac{2 \\nu \\sin \\theta}{t}$$\n\nFrom the definition of angular velocity above:\n\n$$\\underline{{r \\theta}}$$\n\n$$\\begin{array}{l} v = \\frac{r \\theta}{t} \\\\ t = \\frac{r \\theta}{\\nu} \\\\ \\end{array}$$\n\nHere, the angle moved in time t is labelled as 2θ, so:\n\n$$t = \\frac{r 2 \\theta}{\\nu}$$\n\n$$a_{x} = \\frac{\\nu 2 \\nu \\sin \\theta}{r 2 \\theta} = \\frac{\\nu^{2}}{r} \\frac{\\sin \\theta}{\\theta}$$\n\nThis must be true for all values of θ, and as we want to find the instantaneous acceleration at any point on the circumference, we must consider the general answer as we reduce θ to zero. In the limit, as θ tends to zero:\n\n$$\\frac{\\sin \\theta}{\\theta} = 1$$\n\n$$\\mathrm{centripetalacceleration} a = \\frac{\\nu^{2}}{r}$$\n\nFrom the definition of the instantaneous velocity above:\n\n$$\\left| \\begin{array}{l} \\nu = r \\omega \\\\ a = \\frac{(r \\omega)^{2}}{r} \\end{array} \\right.$$\n\ncentripetal acceleration a = rω2\n\n1\n\nConvert:\n\n(a)4π radians into degrees\n\n(b) 36° into radians.\n\n2 What is the angular velocity of an athletics hammer if the athlete spins at a rate of three revolutions per second?\n\n3 Vinyl records are played at one of three speeds. Calculate the angular velocity of each:\n\n(a)(i) 33 revolutions per minute\n\n(ii) 45 revolutions per minute\n\n(iii) 78 revolutions per minute.\n\n(b) Vinyl records played at the speeds in part (a) (i) are usually 12 inches (or 30 cm) in diameter. What would be the centripetal acceleration of a point on the outside circumference of a record such as this?\n\n4 A man standing on the Equator will be moving due to the rotation of the Earth.\n\n(a) What is his angular velocity?\n\n(b) What is his instantaneous velocity?\n\n(c) What is his centripetal acceleration?",
+  "figures": [],
+  "mentions": [],
+  "words": 334
+ },
+ {
+  "id": 30,
+  "path": [
+   "Deep space collision",
+   "TOPIC 6 Further mechanics",
+   "Questions"
+  ],
+  "section": "Questions",
+  "box": null,
+  "page": 24,
+  "text": "Deep space collision › TOPIC 6 Further mechanics › Questions\n\n5 What is the percentage error in the British Army measurement system that uses 6400 mils for a complete circle?",
+  "figures": [],
+  "mentions": [],
+  "words": 20
+ },
+ {
+  "id": 31,
+  "path": [
+   "Deep space collision",
+   "TOPIC 6 Further mechanics",
+   "Questions"
+  ],
+  "section": "Questions",
+  "box": "key_definitions",
+  "page": 24,
+  "text": "Deep space collision › TOPIC 6 Further mechanics › Questions  [key_definitions]\n\nA radian is a unit of angle measurement, equivalent to 57.3 degrees.\n\nAngular displacement is the vector measurement of the angle through which something has moved.\n\nAngular velocity ω is the rate at which the angular displacement changes, unit, radians per second.\n\nCentripetal acceleration, a is the acceleration towards the centre of a circle that corresponds to the changes in direction to maintain an object's motion around that circle.\n\n6.2\n\n[FIG-25-X: figure]",
+  "figures": [
+   "FIG-25-X"
+  ],
+  "mentions": [],
+  "words": 72
+ },
+ {
+  "id": 32,
+  "path": [
+   "Deep space collision",
+   "TOPIC 6 Further mechanics",
+   "Centripetal force"
+  ],
+  "section": "Centripetal force",
+  "box": null,
+  "page": 25,
+  "text": "Deep space collision › TOPIC 6 Further mechanics › Centripetal force\n\nBy the end of this section, you should be able to...\n\nexplain that a centripetal force is required to produce and maintain circular motion\n\nuse the equations for centripetal force\n\nIn Section 6.2.1 we saw how an object moving in a circle must be constantly accelerating towards the centre of the circle in order to maintain its motion around the circle.",
+  "figures": [],
+  "mentions": [],
+  "words": 61
+ },
+ {
+  "id": 33,
+  "path": [
+   "Deep space collision",
+   "TOPIC 6 Further mechanics",
+   "Why circular motion?"
+  ],
+  "section": "Why circular motion?",
+  "box": null,
+  "page": 25,
+  "text": "Deep space collision › TOPIC 6 Further mechanics › Why circular motion?\n\nWhen a hammer thrower whirls an athletics hammer around in a circle, the hammer has an angular velocity. Yet when the thrower lets the hammer go, it will fly off, following a straight line which is the direction in which it was moving at the instant of release. This direction is always along the edge of the circle (a tangent) at the point when it was released.\n\n[FIG-25-A: fig A The instantaneous velocity of an object moving in a circle is tangential to the circle. When there is no resultant force, velocity will be constant, so it moves in a straight line.]\n\nAs the hammer is whirled at a constant speed, the magnitude of the velocity is always the same. However, the direction of the velocity is constantly changing. This means that the vector of velocity is constantly changing, and a change in velocity is an acceleration. Newton's first law tells us that acceleration will only happen if there is a resultant force. The hammer is constantly being pulled towards the centre of the circle. In this example, the force providing this pull is the tension in the string (or chain). For any object moving in a circle, there must be a resultant force to cause this acceleration, and it is called the centripetal force.",
+  "figures": [
+   "FIG-25-A"
+  ],
+  "mentions": [],
+  "words": 215
+ },
+ {
+  "id": 34,
+  "path": [
+   "Deep space collision",
+   "TOPIC 6 Further mechanics",
+   "Centripetal force"
+  ],
+  "section": "Centripetal force",
+  "box": null,
+  "page": 25,
+  "text": "Deep space collision › TOPIC 6 Further mechanics › Centripetal force\n\n[FIG-25-B: fig B Astronauts are subject to extreme acceleration forces. These forces are simulated in training by the centripetal force in a giant centrifuge.]",
+  "figures": [
+   "FIG-25-B"
+  ],
+  "mentions": [],
+  "words": 24
+ },
+ {
+  "id": 35,
+  "path": [
+   "Deep space collision",
+   "TOPIC 6 Further mechanics",
+   "Centripetal force"
+  ],
+  "section": "Centripetal force",
+  "box": "learning_tip",
+  "page": 25,
+  "text": "Deep space collision › TOPIC 6 Further mechanics › Centripetal force  [learning_tip]\n\nThere is no special centripetal force, any resultant force that makes an object move in a circle is labelled as the centripetal force for that object and circle. For example, a satellite will move in a circular orbit around the Earth because its weight acts towards the centre of the Earth. The weight is the only force acting, so could be referred to as the centripetal force.\n\nThe mathematical formula for the centripetal force on an object moving in a circle can be found from Newton's second law, and the equation we already have for the centripetal acceleration:\n\n$$\\begin{array}{l} F = m a \\quad \\mathrm{and} \\quad a = \\frac{v^{2}}{r} \\\\ F = \\frac{m v^{2}}{r} \\\\ \\mathrm{centripetalforce} = \\frac{\\mathrm{mass} \\times (\\mathrm{velocity})^{2}}{\\mathrm{radius}} \\\\ \\end{array}$$\n\nNoting that v = rω, there is an alternative equation for centripetal force in terms of angular velocity:\n\n$$\\begin{array}{l} F = \\frac{m v^{2}}{r} = \\frac{m (r \\omega)^{2}}{r} \\\\ F = m r \\omega^{2} \\\\ \\end{array}$$\n\nThe resultant centripetal force needed will be larger if:\n\nthe rotating object has more mass\n\nthe object rotates faster\n\nthe object is further away from the centre of the circle.",
+  "figures": [],
+  "mentions": [],
+  "words": 187
+ },
+ {
+  "id": 36,
+  "path": [
+   "Deep space collision",
+   "TOPIC 6 Further mechanics",
+   "Centripetal force"
+  ],
+  "section": "Centripetal force",
+  "box": "worked_example",
+  "page": 26,
+  "text": "Deep space collision › TOPIC 6 Further mechanics › Centripetal force  [worked_example]\n\nEstimate the centripetal force on an astronaut in the astronaut training centrifuge (see fig B) if his capsule rotated once every 2 seconds.\n\nEstimate of radius of revolution: r = 6 m.\n\nEstimate of astronaut's mass: m = 80 kg.\n\n$$= 4700 N$$\n\n$$\\begin{array}{l} v e l o c i t y, v = \\frac{s}{t} = \\frac{2 \\pi (6)}{2} = 18.8 \\mathrm{ms}^{- 1} \\\\ \\mathrm{centripetalforce}, F = \\frac{m v^{2}}{r} = \\frac{(80) \\times(18.8)^{2}}{6}. \\\\ \\end{array}$$\n\nThis is about 6 times his weight.\n\nIf the operator of the centrifuge were to increase its rate of rotation to once every second, what would the astronaut's angular velocity, centripetal force and acceleration now be?\n\n$$\\begin{array}{l} \\mathrm{angularvelocity ,} \\omega = 2 \\pi f = 6.28 \\mathrm{rad} s^{- 1} \\\\ \\mathrm{centripetalforce ,} F = m r \\omega^{2} = (80) \\times (6) \\times (6.28)^{2} = 18900 \\mathrm{N} \\\\ \\mathrm{centripetalacceleration ,} a = r \\omega^{2} = (6) \\times (6.28)^{2} = 237 \\mathrm{ms}^{- 2} \\\\ \\end{array}$$\n\nThis is about 24 times the acceleration due to gravity and would most likely be fatal if maintained for more than a few seconds.",
+  "figures": [],
+  "mentions": [
+   "FIG-25-B"
+  ],
+  "words": 181
+ },
+ {
+  "id": 37,
+  "path": [
+   "Deep space collision",
+   "TOPIC 6 Further mechanics",
+   "Centripetal force"
+  ],
+  "section": "Centripetal force",
+  "box": "learning_tip",
+  "page": 26,
+  "text": "Deep space collision › TOPIC 6 Further mechanics › Centripetal force  [learning_tip]\n\nCircular motion equations summary:\n\n$$\\begin{array}{l} \\mathrm{angulardisplacement}, \\theta = \\frac{s}{r} \\\\ \\mathrm{angularvelocity}, \\omega = 2 \\pi f = \\frac{2 \\pi}{T} = \\frac{v}{r} \\\\ \\mathrm{centripetalacceleration}, a = r \\omega^{2} = \\frac{v^{2}}{r} \\\\ \\mathrm{centripetalforce}, F = m r \\omega^{2} = \\frac{m v^{2}}{r} \\\\ \\end{array}$$\n\nr",
+  "figures": [],
+  "mentions": [],
+  "words": 42
+ },
+ {
+  "id": 38,
+  "path": [
+   "Deep space collision",
+   "TOPIC 6 Further mechanics",
+   "Investigating centripetal force"
+  ],
+  "section": "Investigating centripetal force",
+  "box": null,
+  "page": 27,
+  "text": "Deep space collision › TOPIC 6 Further mechanics › Investigating centripetal force\n\n[FIG-27-C: fig C Verifying the centripetal force equation. Eye protection should be worn during this investigation.]\n\n[FIG-27-D: fig D Experimental detail for centripetal force experiment.]\n\nYou can investigate the centripetal force equation by spinning a rubber bung on a string around in a circle. The tension in the string, which is the centripetal force, will be provided by the hanging masses at the bottom of the vertical string and thus will be known. Spin the rubber bung around in a circle at a speed that keeps a paperclip marker in a constant position near the handle. The paperclip marker allows you to maintain a fixed length of string (radius) which you can measure. You will also need to measure the mass of the rubber bung. Your partner can then time ten revolutions in order to give you the angular velocity. Take angular velocity measurements for different forces (different numbers of hanging masses).\n\n$$\\begin{array}{l} F = m r \\omega^{2} \\\\ \\omega^{2} = \\frac{F}{m r} \\\\ \\end{array}$$\n\n1 A graph of ω² plotted against F should give a straight best-fit line. The gradient of this line will be mr\n\n[FIG-27-X: figure]\n\nA roller coaster has a complete (circular) loop with a radius of 20 m. A 65 kg woman rides the roller coaster and the car travels once round the loop in 4.5 seconds. What centripetal force does the woman experience?\n\n2 A man with a mass of 75 kg standing on the Equator is moving because of the rotation of the Earth.\n\n(a)What centripetal force is required to keep him movingin this circle?\n\n(b) How does this compare with his weight?\n\n(c) How would the reaction force with the ground be different if he went to the South Pole? (Assume the Earth is a perfect sphere.)",
+  "figures": [
+   "FIG-27-C",
+   "FIG-27-D",
+   "FIG-27-X"
+  ],
+  "mentions": [],
+  "words": 295
+ },
+ {
+  "id": 39,
+  "path": [
+   "Deep space collision",
+   "TOPIC 6 Further mechanics",
+   "Investigating centripetal force"
+  ],
+  "section": "Investigating centripetal force",
+  "box": "key_definitions",
+  "page": 27,
+  "text": "Deep space collision › TOPIC 6 Further mechanics › Investigating centripetal force  [key_definitions]\n\nCentripetal force is the resultant force towards the centre of the circle to maintain an object's circular motion.\n\n[FIG-27-X2: figure]\n\n[FIG-27-X3: figure]\n\n[FIG-28-X: figure]\n\n[FIG-28-X2: figure]",
+  "figures": [
+   "FIG-27-X2",
+   "FIG-27-X3",
+   "FIG-28-X",
+   "FIG-28-X2"
+  ],
+  "mentions": [],
+  "words": 26
+ },
+ {
+  "id": 40,
+  "path": [
+   "Deep space collision",
+   "TOPIC 6 Further mechanics",
+   "ARTIFICIAL GRAVITY"
+  ],
+  "section": "ARTIFICIAL GRAVITY",
+  "box": null,
+  "page": 28,
+  "text": "Deep space collision › TOPIC 6 Further mechanics › ARTIFICIAL GRAVITY\n\n[FIG-28-X3: figure]\n\nAstronauts on long-term space missions would benefit from the generation of artificial gravity within their ships. Common designs for this involve rotating the spaceship, but this movement can lead to motion sickness.\n\n[FIG-28-A: fig A This is how artificial gravity is generated in a spacecraft.]\n\nArtificial gravity, as it is usually conceived, is the inertial reaction to the centripetal acceleration that acts on a body in circular motion. Artificialgravity environments are often characterized in terms of four parameters:\n\nradius from the centre of rotation (in metres)\n\nangular velocity or 'spin rate' (usually quoted in revolutions per minute)\n\ntangential velocity or 'rim speed' (in metres per second)\n\ncentripetal acceleration or 'gravity level' (in multiples of the Earth's surface gravity).",
+  "figures": [
+   "FIG-28-X3",
+   "FIG-28-A"
+  ],
+  "mentions": [],
+  "words": 120
+ },
+ {
+  "id": 41,
+  "path": [
+   "Deep space collision",
+   "TOPIC 6 Further mechanics",
+   "Comfort criteria"
+  ],
+  "section": "Comfort criteria",
+  "box": null,
+  "page": 28,
+  "text": "Deep space collision › TOPIC 6 Further mechanics › Comfort criteria\n\nDeliberate architectural design for the unusual conditions of artificial gravity ought to aid adaptation and improve the habitability of the environment (Hall).\n\nHere is a summary of five research articles which consider the parameters leading to rotational discomfort:\n\n[TABLE p28: ]\n| Author           |   Year | Radius [m] - min.   |   Angular Velocity [rpm] - max. | Tangential Velocity [m/s] - min.   |   Centripetal Acceleration [g] - min. |   Centripetal Acceleration [g] - max. |\n|------------------|--------|---------------------|---------------------------------|------------------------------------|---------------------------------------|---------------------------------------|\n| Hill & Schnitzer |   1962 | not known           |                               4 | 6                                  |                                 0.035 |                                   1.0 |\n| Gilruth          |   1969 | 12                  |                               6 | not known                          |                                   0.3 |                                   0.9 |\n| Gordon & Gervais |   1969 | 12                  |                               6 | 7                                  |                                   0.2 |                                   1.0 |\n| Stone            |   1973 | 4                   |                               6 | 10                                 |                                   0.2 |                                   1.0 |\n| Cramer           |   1985 | not known           |                               3 | 7                                  |                                   0.1 |                                   1.0 |\n\nWhere else will I encounter these themes?\n\n[FIG-28-X4: figure]\n\nRadius Because centripetal acceleration – the nominal artificial gravity - is directly proportional to radius, inhabitants will experience a head-tofoot 'gravity gradient'. To minimize the gradient, maximize the radius.\n\nAngular velocity The cross-coupling of normal head rotations with the habitat rotation can lead to dizziness and motion sickness. To minimize this cross-coupling, minimize the habitat's angular velocity.\n\nGraybiel conducted a series of experiments in a 15-foot-diameter 'slow rotation room'and observed:\n\nIn brief, at 1.0 rpm even highly susceptible subjects were symptomfree, or nearly so. At 3.0 rpm subjects experienced symptoms but were not significantly handicapped. At 5.4 rpm, only subjects with low susceptibility performed well and by the second day were almost free from symptoms. At 10 rpm, however, adaptation presented a challenging but interesting problem. Even pilots without a history of air sickness did not fully adapt in a period of twelve days.\n\nOn the other hand, Lackner and DiZio found that:",
+  "figures": [
+   "FIG-28-X4"
+  ],
+  "mentions": [],
+  "words": 320
+ },
+ {
+  "id": 42,
+  "path": [
+   "Deep space collision",
+   "TOPIC 6 Further mechanics",
+   "Comfort criteria"
+  ],
+  "section": "Comfort criteria",
+  "box": null,
+  "page": 28,
+  "text": "Deep space collision › TOPIC 6 Further mechanics › Comfort criteria\n\nSensory-motor adaptation to 10 rpm can be achieved relatively easily and quickly if subjects make the same movement repeatedly. This repetition allows the nervous system to gauge how the Coriolis forces generated by movements in a rotating reference frame are deflecting movement paths and endpoints, and to institute corrective adaptations.\n\nTangential velocity When people or objects move within a rotating habitat, they're subjected to Coriolis accelerations that distort the apparent gravity. For relative motion in the plane of rotation, the ratio of Coriolis to centripetal acceleration is twice the ratio of the relative velocity to the habitat's tangential velocity. To minimize this ratio, maximize the habitat's tangential velocity.\n\nCentripetal acceleration The centripetal acceleration must have some minimum value to offer any practical advantage over weightlessness. One common criterion is to provide adequate floor traction. The minimum required to preserve health remains unknown.\n\nFrom a webpage to calculate artificial gravity, maintained by Ted Hall: Hall, Theodore W. (2012). 'SpinCalc: An Artificial-Gravity Calculator in JavaScript'; www.artificial-gravity.com/sw/SpinCalc/SpinCalc.htm (as at 24 October 2014).\n\n[FIG-29-X: figure]\n\n8.3\n\n9.1\n\n13.1",
+  "figures": [
+   "FIG-29-X"
+  ],
+  "mentions": [],
+  "words": 174
+ },
+ {
+  "id": 43,
+  "path": [
+   "Deep space collision",
+   "TOPIC 6 Further mechanics",
+   "Exam-style questions"
+  ],
+  "section": "Exam-style questions",
+  "box": null,
+  "page": 30,
+  "text": "Deep space collision › TOPIC 6 Further mechanics › Exam-style questions\n\n[Note: In questions marked with an asterisk (*), marks will be awarded for your ability to structure your answer logically showing how the points that you make are related or follow on from each other.]\n\n1Which of the following is not a correct unit for angular velocity?\n\nA radmin−1\n\nB degrees per minute\n\nC rads\n\nD °s−1\n\n[1]\n\n[Total: 1]\n\n2Considering the centripetal force to make a car drive around a roundabout, it is more likely to skid outwards if:\n\nAit has fewer passengers\n\nBit has worn tyres\n\nC it travels more slowly\n\nDit drives around further from the centre of the roundabout.\n\n(a) Calculate the average force used to accelerate a fully loaded train along the horizontal track.\n\nTotal mass of fully loaded train = 12 000 kg\n\n[2]\n\n(b) Point X is just before the train leaves the horizontal track and moves into the first bend. Complete the free-body diagram below to show the two forces acting on a rider in the train at this point. [3]\n\n(c) The mass of the rider is m and g is the acceleration of free fall. Just after point X, the reaction force of the train on the rider is 4 mg and can be assumed to be vertical.\n\nThis is referred to as a g-force of 4 g. Show that the radius of curvature of the track at this point is about 100 m. [3]\n\n(d) Show that the speed of the train as it reaches the top of the vertical tower is about 20 m s-1. Assume that resistance forces are negligible.\n\nThe height of the vertical tower is 139 m. [2]\n\n(e) Riders will feel momentarily weightless if the vertical reaction force becomes zero.\n\n[FIG-30-X: figure]\n\n[1]\n\n[Total: 1]\n\n3A particle moves in a circle, completing14.5 complete revolutions in one minute. What is its angular velocity?\n\nA0.24rads−1\n\nB 1.52 rad s−1\n\nC 14.5 rad s−1\n\nThe track is designed so that this happens at point Y.\n\nD 87 rad s−-1\n\nCalculate the radius of the track at point Y.\n\n[1]\n\n[Total: 1]",
+  "figures": [
+   "FIG-30-X"
+  ],
+  "mentions": [],
+  "words": 344
+ },
+ {
+  "id": 44,
+  "path": [
+   "Deep space collision",
+   "TOPIC 6 Further mechanics",
+   "Exam-style questions"
+  ],
+  "section": "Exam-style questions",
+  "box": null,
+  "page": 30,
+  "text": "Deep space collision › TOPIC 6 Further mechanics › Exam-style questions\n\n4Kingda Ka was the highest roller coaster in the world in 2007. A train is initially propelled along a horizontal track by a hydraulic system. It reaches a speed of 57 m s-1 from rest in 3.5 s. It then climbs a vertical tower before falling back towards the ground.\n\n[FIG-30-X2: figure]\n\n[2]\n\n[Total: 12]",
+  "figures": [
+   "FIG-30-X2"
+  ],
+  "mentions": [],
+  "words": 55
+ },
+ {
+  "id": 45,
+  "path": [
+   "Deep space collision",
+   "TOPIC 6 Further mechanics",
+   "Exam-style questions"
+  ],
+  "section": "Exam-style questions",
+  "box": null,
+  "page": 30,
+  "text": "Deep space collision › TOPIC 6 Further mechanics › Exam-style questions\n\n5 Astronauts can be weakened by the long-term effects of microgravity. To keep in shape it has been suggested that they can do some exercise using a Space Cycle: a horizontal beam from which an exercise bike and a cage are suspended. One astronaut sits on the exercise bike and pedals, which causes the whole Space Cycle to rotate around a pole. Another astronaut standing in the cage experiences artificial gravity. When rotated at 20 revolutions per minute, this is of similar strength to the gravitational field on Earth.\n\n[FIG-31-X: figure]\n\n(a) Calculate the angular velocity, in rad s-1, corresponding to 20 revolutions per minute. [2]\n\n(b) Use the diagram to estimate the radius of the path followed by the cage's platform and in this way calculate the platform's acceleration. [3]\n\n[Total: 5]\n\n6The London Eye consists of a large vertical circle with 32 equally-spaced passenger cabins attached to it. The wheel rotates so that each cabin has a constant speed of 0.26 m s-1 and moves around a circle of radius 61 m.\n\n(a) Calculate the time taken for each cabin to make one complete revolution.\n\n(b) Calculate the centripetal force acting on each cabin. Mass of cabin = 9.7 × 10³ kg\n\n[FIG-31-X2: figure]\n\n[2]\n\n[2]\n\n(c) (i) The diagram shows just the circle and the cabins. Draw arrows to show the direction of the centripetal force acting on a person in a cabin when the person is at each of positions A, B and C. [1]\n\n*(ii)As the person in a cabin moves around the circle, the normal contact force between the person and the cabin varies.\n\nState the position at which this force will be a maximum and the position at which it will be a minimum. Explain your answers.\n\n[FIG-31-X3: figure]\n\n[Total: 9]\n\n[4]",
+  "figures": [
+   "FIG-31-X",
+   "FIG-31-X2",
+   "FIG-31-X3"
+  ],
+  "mentions": [],
+  "words": 299
+ },
+ {
+  "id": 46,
+  "path": [
+   "Deep space collision",
+   "TOPIC 6 Further mechanics",
+   "Exam-style questions"
+  ],
+  "section": "Exam-style questions",
+  "box": null,
+  "page": 31,
+  "text": "Deep space collision › TOPIC 6 Further mechanics › Exam-style questions\n\n7 Describe an experiment you could carry out in a school laboratory to verify the equation for the centripetal force:\n\n$$F = \\frac{m v^{2}}{r}$$\n\nInclude details of the measurements to be made, and the precautions that would minimise experimental errors. Also include explanations of the analysis of the experimental results that would confirm the verification. [6]\n\n[Total: 6]",
+  "figures": [],
+  "mentions": [],
+  "words": 58
+ },
+ {
+  "id": 47,
+  "path": [
+   "Deep space collision",
+   "TOPIC 7 Electric and magnetic fields"
+  ],
+  "section": "TOPIC 7 Electric and magnetic fields",
+  "box": null,
+  "page": 32,
+  "text": "Deep space collision › TOPIC 7 Electric and magnetic fields\n\nCHAPTER 7.1",
+  "figures": [],
+  "mentions": [],
+  "words": 2
+ },
+ {
+  "id": 48,
+  "path": [
+   "Deep space collision",
+   "TOPIC 7 Electric and magnetic fields",
+   "Introduction"
+  ],
+  "section": "Introduction",
+  "box": null,
+  "page": 32,
+  "text": "Deep space collision › TOPIC 7 Electric and magnetic fields › Introduction\n\n[FIG-32-X: figure]\n\nThe usual explanation for the spiky hair caused by touching a Van de Graaff generator is that the excess charges it puts WP on the body all repel each other, so each hair feels a force pushing it away from the others and from the head. Whilst this is true, it is a bit of an over-simplification. The hair shows us the existence of an electric field emanating from the person's head, with the hair trying to follow the electric field lines. Gravity also affects the hair, so there is a resultant force effect. If your school has a Van de Graaff generator, you could try setting up an experiment where the person in contact with it is in different positions (i.e. lying down on a wooden bench, bending over at the waist etc.), so that the electrical and gravitational forces are not working against each other quite so much!\n\nIn this chapter, we will see the difference between uniform and radial fields, and learn how to calculate the strength of both types of electric field. We will also explore the concept of electric potential, which relates to the storage and delivery of electrical energy.",
+  "figures": [
+   "FIG-32-X"
+  ],
+  "mentions": [],
+  "words": 197
+ },
+ {
+  "id": 49,
+  "path": [
+   "Deep space collision",
+   "TOPIC 7 Electric and magnetic fields",
+   "Introduction"
+  ],
+  "section": "Introduction",
+  "box": "other_box",
+  "page": 32,
+  "text": "Deep space collision › TOPIC 7 Electric and magnetic fields › Introduction  [other_box]\n\nRecognising and use of appropriate units in calculations (e.g. comparing N C-1 and V m-1)\n\nUse of trigonometric functions (e.g. in verifying Coulomb's law from angled strings)\n\nIdentifying uncertainties in measurements (e.g. the error in the conclusions from Millikan's oil drop experiment)\n\nSolving quadratic equations (e.g. in calculations of radial electric field strength)\n\nChanging the subject of an equation (e.g. finding the separation of two charges from Coulomb's law)\n\nPlotting two variables from experimental data (e.g. from a Coulomb's law experiment)",
+  "figures": [],
+  "mentions": [],
+  "words": 81
+ },
+ {
+  "id": 50,
+  "path": [
+   "Deep space collision",
+   "TOPIC 7 Electric and magnetic fields",
+   "What have I studied before?"
+  ],
+  "section": "What have I studied before?",
+  "box": null,
+  "page": 33,
+  "text": "Deep space collision › TOPIC 7 Electric and magnetic fields › What have I studied before?\n\nElectric charges and their movement\n\nPotential difference\n\nElectrical energy\n\nGravitational potential energy",
+  "figures": [],
+  "mentions": [],
+  "words": 12
+ },
+ {
+  "id": 51,
+  "path": [
+   "Deep space collision",
+   "TOPIC 7 Electric and magnetic fields",
+   "What will I study later?"
+  ],
+  "section": "What will I study later?",
+  "box": null,
+  "page": 33,
+  "text": "Deep space collision › TOPIC 7 Electric and magnetic fields › What will I study later?\n\nCharging and discharging capacitors\n\nGenerating electricity\n\nAlternating current and voltage\n\nAlpha particle scattering by nuclear electric fields\n\nAccelerating subatomic particles using electric fields\n\nComparisons with gravitational fields",
+  "figures": [],
+  "mentions": [],
+  "words": 27
+ },
+ {
+  "id": 52,
+  "path": [
+   "Deep space collision",
+   "TOPIC 7 Electric and magnetic fields",
+   "What will I study in this chapter?"
+  ],
+  "section": "What will I study in this chapter?",
+  "box": null,
+  "page": 33,
+  "text": "Deep space collision › TOPIC 7 Electric and magnetic fields › What will I study in this chapter?\n\nElectric fields causing forces on charges\n\nCoulomb's law and how to calculate the forces caused by electric fields\n\nUniform electric fields expressed in terms of voltages\n\nRadial electric fields generated by point charges or charged spheres\n\nHow to calculate field strength and electric potential\n\nHow to draw electric fields, including lines of equipotential\n\nElectric fields in combination\n\nMillikan's oil drop experiment to find the charge on an electron\n\nBy the end of this section, you should be able to... By the end of this section, you should be able to...\n\ndefine an electric field define an electric field\n\nuse the equation E = F for electric field strength Q F use the equation E = for electric field strength Q\n\ndescribe the concept of a uniform electric field describe the concept of a uniform electric field\n\nV use the equation E = for uniform electric field strength d between parallel plates V use the equation E = for uniform electric field strength d between parallel plates",
+  "figures": [],
+  "mentions": [],
+  "words": 166
+ },
+ {
+  "id": 53,
+  "path": [
+   "Deep space collision",
+   "TOPIC 7 Electric and magnetic fields",
+   "Pushing charges"
+  ],
+  "section": "Pushing charges",
+  "box": null,
+  "page": 34,
+  "text": "Deep space collision › TOPIC 7 Electric and magnetic fields › Pushing charges\n\nMany machines function through the use of fast-moving charged particles. For example, in a hospital X-ray machine high speed electrons are crashed into a metal target in order to produce the X-rays. So how do we cause the electrons to move at high speed? A region of space that will cause charged particles to accelerate is said to have an electric field.\n\n[FIG-34-A: fig A An electric field accelerates electrons in an X-ray machine.]\n\n[FIG-34-B: fig B An X-ray machine.]\n\nA T L b p t S A charged particle will feel a force when it is in an electric field. To visualise the forces caused by the field, we draw electric field lines which show the direction a positively charged particle will be pushed by the force the field produces. As with magnetic field patterns - indeed as with all field patterns - the closer together the lines are, the stronger the field is. A stronger field causes stronger forces.\n\nT s The force, F, that a charged particle will feel is the electric field strength (E) multiplied by the amount of charge in coulombs (Q), as given by the equation:\n\n$$F = E Q$$\n\nFrom this force equation, we can also see how quickly a charge would accelerate. Newton's second law is that F= ma, so we can equate the two equations:\n\n$$\\mathrm{So}: a = \\frac{E Q}{m}$$\n\n$$\\begin{array}{l} F = E Q = m a \\\\ a = \\frac{E Q}{m} \\\\ \\end{array}$$",
+  "figures": [
+   "FIG-34-A",
+   "FIG-34-B"
+  ],
+  "mentions": [],
+  "words": 244
+ },
+ {
+  "id": 54,
+  "path": [
+   "Deep space collision",
+   "TOPIC 7 Electric and magnetic fields",
+   "Pushing charges"
+  ],
+  "section": "Pushing charges",
+  "box": "worked_example",
+  "page": 34,
+  "text": "Deep space collision › TOPIC 7 Electric and magnetic fields › Pushing charges  [worked_example]\n\n(a) What force will an electron feel when it is in an X-ray machine's electric field which has a strength of 4.5 × 10⁵ V m-1?\n\n$$\\begin{array}{l} F = E Q \\\\ = 4.5 \\times 10^{5} \\times - 1.6 \\times 10^{- 19} \\\\ F = - 7.2 \\times 10^{- 14} N \\\\ \\end{array}$$\n\nThe minus sign indicates that the electron will feel a force trying to accelerate it towards the more positive end of the field. This is the opposite direction to the conventional field direction which, like electric current, goes from positive to negative.\n\n(b) How fast will the electron be travelling if this field accelerates it from rest and it is within the field for a distance of 10 cm?\n\nThe kinematics equations of motion have v² = u² + 2as. 'From rest' means that u = 0, so:\n\n$$\\begin{array}{l} v = \\sqrt{2 a s} = \\sqrt{\\frac{2 E Q s}{m}} \\\\ = \\sqrt{\\frac{2 \\times (4.5 \\times 10^{5}) \\times (- 1.6 \\times 10^{- 19}) \\times (0.1)}{(9.11 \\times 10^{- 31})}} \\\\ v = - 1.26 \\times 10^{8} m s^{- 1} \\\\ \\end{array}$$\n\nAgain, the minus sign indicates that the motion is in the opposite direction to the electric field, i.e. towards the more positive end of it. Relativistic effects are ignored in this example.\n\nIn the worked example above, the kinetic energy gained by the electron was provided in a transfer from electrical potential energy that it had because of its location within the electric field. Every location within a field gives a charged particle a certain electric potential energy per unit of charge. This is called electric Ep potential, V =\n\nThis is similar to the relationship between force and field strength: field strength Q F is the force felt by a charged particle per unit of charge, expressed by the equation E = The .0",
+  "figures": [],
+  "mentions": [],
+  "words": 307
+ },
+ {
+  "id": 55,
+  "path": [
+   "Deep space collision",
+   "TOPIC 7 Electric and magnetic fields",
+   "Pushing charges"
+  ],
+  "section": "Pushing charges",
+  "box": "worked_example",
+  "page": 35,
+  "text": "Deep space collision › TOPIC 7 Electric and magnetic fields › Pushing charges  [worked_example]\n\ndifference between that and a new location that the electron might move to is called the potential difference through which the electron moves. You may remember (Book 1, Section 3.1.2) that we previously defined potential difference for a device in an electrical circuit as the energy transferred per coulomb of charge passing through the device. In an electric field, we can follow exactly the same idea in order to find out how much kinetic energy a charged particle will gain by moving within the field. This is given by the equation:\n\n$$E_{k} = V Q$$\n\n(a) What is the kinetic energy of the electron in part (b) of the previous worked example above?\n\n$$\\begin{array}{l} E_{k} = \\frac{1}{2} m v^{2} \\\\ = \\frac{1}{2} \\times \\left(9.11 \\times 10^{- 31}\\right) \\times \\left(1.26 \\times 10^{8}\\right)^{2} \\\\ E_{k} = 7.2 \\times 10^{- 15} J \\\\ \\end{array}$$\n\n(b) What is the kinetic energy gained by an electron as it is accelerated through a potential difference of 45 kV?\n\n$$\\begin{array}{l} E_{k} = V Q = 45 \\times 10^{3} \\times 1.6 \\times 10^{- 19} \\\\ E_{k} = 7.2 \\times 10^{- 15} J \\\\ \\end{array}$$\n\nThese two answers are the same because they are actually calculations of the same thing, looked at from different perspectives.",
+  "figures": [],
+  "mentions": [],
+  "words": 206
+ },
+ {
+  "id": 56,
+  "path": [
+   "Deep space collision",
+   "TOPIC 7 Electric and magnetic fields",
+   "Uniform fields"
+  ],
+  "section": "Uniform fields",
+  "box": null,
+  "page": 35,
+  "text": "Deep space collision › TOPIC 7 Electric and magnetic fields › Uniform fields\n\n[FIG-35-C: fig C The blue arrows show the direction of the uniform electric field produced between parallel plates that have a potential difference between them. The dashed lines indicate the equipotential lines along which the potential is constant.]\n\nAn electric field exists between any objects which are at different electrical potentials. Thus, if we connect parallel metal plates to a power supply, we can set up a potential difference, and therefore an electric field, between them. This is shown in fig C. The field is uniform if its field lines are parallel across the whole field.\n\nThe strength of a uniform electric field is a measure of how rapidly it changes the potential over distance. The equation which describes this divides the potential difference, V, by the distance over which the potential difference exists, d:\n\n$$E = \\frac{V}{d}$$",
+  "figures": [
+   "FIG-35-C"
+  ],
+  "mentions": [],
+  "words": 138
+ },
+ {
+  "id": 57,
+  "path": [
+   "Deep space collision",
+   "TOPIC 7 Electric and magnetic fields",
+   "Uniform fields"
+  ],
+  "section": "Uniform fields",
+  "box": "other_box",
+  "page": 35,
+  "text": "Deep space collision › TOPIC 7 Electric and magnetic fields › Uniform fields  [other_box]\n\nIn the X-ray machine shown in fig A, there is a potential difference of 45 000 V between a cathode and an anode, which are 10 cm apart. What is the electrical field strength between the plates?\n\n$$\\underline{{V}} = \\underline{{45000}}$$\n\n$$E = \\frac{V}{d} = \\frac{45000}{0.1}$$\n\n$$E = 4.5 \\times 10^{5} \\mathrm{Vm}^{- 1}$$",
+  "figures": [],
+  "mentions": [],
+  "words": 52
+ },
+ {
+  "id": 58,
+  "path": [
+   "Deep space collision",
+   "TOPIC 7 Electric and magnetic fields",
+   "Uniform fields"
+  ],
+  "section": "Uniform fields",
+  "box": "learning_tip",
+  "page": 36,
+  "text": "Deep space collision › TOPIC 7 Electric and magnetic fields › Uniform fields  [learning_tip]\n\nUniform electric field strength can be defined in two ways:\n\n$$E = \\frac{F}{Q}$$\n\nV E =\n\nd\n\nThis gives rise to two equally valid SI units for electric field strength: NC-1 and Vm-1.",
+  "figures": [],
+  "mentions": [],
+  "words": 33
+ },
+ {
+  "id": 59,
+  "path": [
+   "Deep space collision",
+   "TOPIC 7 Electric and magnetic fields",
+   "Investigation"
+  ],
+  "section": "Investigation",
+  "box": null,
+  "page": 36,
+  "text": "Deep space collision › TOPIC 7 Electric and magnetic fields › Investigation\n\nInvestigating electric fields\n\n[FIG-36-X: figure]\n\n[FIG-36-D: fig D Finding electric field lines in the lab.]",
+  "figures": [
+   "FIG-36-X",
+   "FIG-36-D"
+  ],
+  "mentions": [],
+  "words": 15
+ },
+ {
+  "id": 60,
+  "path": [
+   "Deep space collision",
+   "TOPIC 7 Electric and magnetic fields",
+   "Investigation"
+  ],
+  "section": "Investigation",
+  "box": null,
+  "page": 36,
+  "text": "Deep space collision › TOPIC 7 Electric and magnetic fields › Investigation\n\nInvestigating equipotentials Investigating equipotentials\n\n[FIG-36-E: fig E Apparatus for investigating equipotentials. fig E Apparatus for investigating equipotentials.]\n\nYou can investigate how electrical potential varies across an electric field by measuring the voltage between zero and the point within the field that you are interested in. A simple experiment using conducting paper and a low voltage power supply to set up an electric field will allow you to map out equipotentials, and this will enable you to produce a picture of the electric field. Again, you can try it with differently shaped electrodes in order to see how they change the field shape. You can investigate how electrical potential varies across an electric field by measuring the voltage between zero and the point within the field that you are interested in. A simple experiment using conducting paper and a low voltage power supply to set up an electric field will allow you to map out equipotentials, and this will enable you to produce a picture of the electric field. Again, you can try it with differently shaped electrodes in order to see how they change the field shape.",
+  "figures": [
+   "FIG-36-E"
+  ],
+  "mentions": [],
+  "words": 187
+ },
+ {
+  "id": 61,
+  "path": [
+   "Deep space collision",
+   "TOPIC 7 Electric and magnetic fields",
+   "Questions"
+  ],
+  "section": "Questions",
+  "box": null,
+  "page": 36,
+  "text": "Deep space collision › TOPIC 7 Electric and magnetic fields › Questions\n\nWhat is the force on an electron in an electric field of 300 V m-1?\n\nMake sure you know how to use an EHT power supply safely before conducting this experiment. Only use an EHT power supply provided by the technicians.\n\nYou can investigate the shapes of electric fields using an EHT power supply to provide a potential difference, and castor oil with floating semolina to show the field lines. The semolina becomes slightly charged, and the charges on the semolina grains cause them to line up, thereby showing the lines of action of the forces produced by the field. Try it with different shaped electrodes to see uniform and nonuniform fields.",
+  "figures": [],
+  "mentions": [],
+  "words": 112
+ },
+ {
+  "id": 62,
+  "path": [
+   "Deep space collision",
+   "TOPIC 7 Electric and magnetic fields",
+   "Equipotentials"
+  ],
+  "section": "Equipotentials",
+  "box": null,
+  "page": 36,
+  "text": "Deep space collision › TOPIC 7 Electric and magnetic fields › Equipotentials\n\nAs we move through an electric field, the electrical potential\n\n2 What is the strength of an electric field that will put a force of 1.28 × 10-15N on a proton?\n\n3 How much acceleration will an alpha particle undergo whilst in an electric field of 10 kV m-1?\n\n4 In the electron beam of a cathode ray oscilloscope, electrons are accelerated through a potential difference of 3000 V, which is set up between parallelplate electrodes that are 3 cm apart.\n\n(a) Calculate the electric field strength between these electrodes, assuming it is a uniform field.\n\n(b) How much faster will the electrons be moving when they emerge from this field?\n\n(c) Draw a diagram to illustrate the field produced by these plates.\n\nchanges from place to place. Those locations that all have the same potential can be connected by lines called equipotentials. These are very much like the contours on a map, which are lines of equal height, and thus indicate lines of gravitational equipotential. The field will always be perpendicular to the equipotential lines, as a field is defined as a region which changes the potential. How close the equipotentials are indicates the strength of the electric field, as this shows how rapidly the electric potential is changing.",
+  "figures": [],
+  "mentions": [],
+  "words": 210
+ },
+ {
+  "id": 63,
+  "path": [
+   "Deep space collision",
+   "TOPIC 7 Electric and magnetic fields",
+   "Equipotentials"
+  ],
+  "section": "Equipotentials",
+  "box": "learning_tip",
+  "page": 36,
+  "text": "Deep space collision › TOPIC 7 Electric and magnetic fields › Equipotentials  [learning_tip]\n\nField lines can never cross each other. Equipotentials can never cross either.\n\n(d) Explain how the field's effects would be different if a proton were placed in it.",
+  "figures": [],
+  "mentions": [],
+  "words": 28
+ },
+ {
+  "id": 64,
+  "path": [
+   "Deep space collision",
+   "TOPIC 7 Electric and magnetic fields",
+   "Equipotentials"
+  ],
+  "section": "Equipotentials",
+  "box": "key_definitions",
+  "page": 36,
+  "text": "Deep space collision › TOPIC 7 Electric and magnetic fields › Equipotentials  [key_definitions]\n\nAn electric field is a region of space that will cause charged particles to experience a force.\n\nElectric field lines are imaginary visualisations of the region of influence of an electric field.\n\nElectric field strength is the force-to-charge ratio for a charged particle experiencing a force due to an electric field.\n\nPotential is a measure of possible field energy in a given location within that field. Electric potential is the energy per unit charge at that location.\n\nPotential difference is the change in potential between two locations in a given field.\n\nEquipotentials are positions within a field with zero potential difference between them.\n\n[FIG-36-X2: figure]\n\n7.1\n\n[FIG-37-X: figure]",
+  "figures": [
+   "FIG-36-X2",
+   "FIG-37-X"
+  ],
+  "mentions": [],
+  "words": 108
+ },
+ {
+  "id": 65,
+  "path": [
+   "Deep space collision",
+   "TOPIC 7 Electric and magnetic fields",
+   "Millikan's oil drop experiment"
+  ],
+  "section": "Millikan's oil drop experiment",
+  "box": null,
+  "page": 37,
+  "text": "Deep space collision › TOPIC 7 Electric and magnetic fields › Millikan's oil drop experiment\n\n[FIG-37-X2: figure]",
+  "figures": [
+   "FIG-37-X2"
+  ],
+  "mentions": [],
+  "words": 2
+ },
+ {
+  "id": 66,
+  "path": [
+   "Deep space collision",
+   "TOPIC 7 Electric and magnetic fields",
+   "Millikan's oil drop experiment"
+  ],
+  "section": "Millikan's oil drop experiment",
+  "box": "objectives",
+  "page": 37,
+  "text": "Deep space collision › TOPIC 7 Electric and magnetic fields › Millikan's oil drop experiment  [objectives]\n\ndescribe the experimental set-up which Robert Millikan used to determine the charge on an electron\n\nexplain how different areas of physics can be brought together in one experiment to solve a problem\n\nIn experiments to determine the nature of fundamental particles, scientists can use a mass spectrometer (see Section 7.3.3) to find the ratio of charge/mass for particles. This is a fundamental property of a charged particle and identifies it uniquely, but until the determination of the value of the charge on an electron, it was impossible to break down the ratio and find the mass of that particle. In 1909, Robert Millikan developed an experiment which determined the charge on a single electron.\n\nAlthough Millikan had a variety of extra bits and pieces to make his experiment function successfully, the basic essence of the experiment is very simple. A charged droplet of oil has its weight balanced by the force from a uniform electric field. (He also undertook a variation in which there is no field and the terminal velocity is measured, and then one in which the field provides a stronger force than gravity and the terminal velocity upwards is measured.) When oil is squirted into the upper chamber from the vaporiser, friction gives the droplets an electrostatic charge. This will be some (unknown) multiple of the charge on an electron, because electrons have been added or removed due to friction. As the drops fall under gravity, some will go through the anode and enter the uniform field created between the charged plates. If the field is switched off, they will continue to fall at their terminal velocity.\n\n[FIG-37-B: fig B Schematic of Millikan's oil drop chamber.]",
+  "figures": [
+   "FIG-37-B"
+  ],
+  "mentions": [],
+  "words": 279
+ },
+ {
+  "id": 67,
+  "path": [
+   "Deep space collision",
+   "TOPIC 7 Electric and magnetic fields",
+   "Millikan's oil drop experiment"
+  ],
+  "section": "Millikan's oil drop experiment",
+  "box": "learning_tip",
+  "page": 37,
+  "text": "Deep space collision › TOPIC 7 Electric and magnetic fields › Millikan's oil drop experiment  [learning_tip]\n\nThe content in this section has been included to illustrate how different areas of physics can be brought together in one experiment to solve a problem. It is not required by the specification.\n\n[FIG-37-A: fig A Millikan's oil drop apparatus for finding the charge on an electron. The chamber shown was suspended in a trough of motor oil to reduce heat transfer within it, and thus reduce any problems of convection currents affecting falling oil droplets within the chamber.]",
+  "figures": [
+   "FIG-37-A"
+  ],
+  "mentions": [],
+  "words": 79
+ },
+ {
+  "id": 68,
+  "path": [
+   "Deep space collision",
+   "TOPIC 7 Electric and magnetic fields",
+   "Stokes' law"
+  ],
+  "section": "Stokes' law",
+  "box": null,
+  "page": 38,
+  "text": "Deep space collision › TOPIC 7 Electric and magnetic fields › Stokes' law\n\nSir George Gabriel Stokes investigated fluid dynamics and derived an equation for the viscous drag (F) on a small sphere moving through a fluid at low speeds:\n\n$$F = 6 \\pi \\eta v r$$\n\nwhere r is the radius of sphere, v is the velocity of sphere, and η is the coefficient of viscosity of the fluid.\n\nFor Millikan's oil drops, the density of air in the chamber is so low that its upthrust is generally insignificant (although it would have to be considered if we wanted to do really accurate calculations). Under terminal velocity, the weight equals the viscous drag force:\n\n$$m g = 6 \\pi \\eta \\nu_{\\mathrm{term}} r$$\n\nwhere η is the viscosity of air, and ris the radius of the drop.\n\nWhen held stationary by switching on the electric field and adjusting the potential, V, until the drop stands still:\n\n$$\\begin{array}{l} \\mathrm{weight} = \\mathrm{electricforce} \\\\ m g = E Q = \\frac{V Q}{d} \\\\ \\end{array}$$\n\nBy eliminating the weight from the two situations, this means that:\n\n$$\\underline{{V Q}}$$\n\n$$\\begin{array}{l} 6 \\pi \\eta \\nu_{\\mathrm{term}} r = \\frac{V Q}{d} \\\\ \\mathrm{or}: Q = \\frac{6 \\pi \\eta \\nu_{\\mathrm{term}} r d}{V} \\\\ \\end{array}$$\n\nMillikan could not measure r directly, so he had to eliminate it from the equations. Further development of Stokes' law tells us that a small drop falling at a low terminal velocity will follow the equation:\n\n$$v_{\\mathrm{term}} = \\frac{2 r^{2} g \\left(\\rho_{\\mathrm{oil}} - \\rho_{\\mathrm{air}}\\right)}{9 \\eta}$$\n\nwhich, if we again ignore the low density of air, rearranges to:\n\n$$r = \\left(\\frac{9 \\eta \\nu_{\\mathrm{term}}}{2 g \\rho_{\\mathrm{oil}}}\\right)^{\\frac{1}{2}}$$\n\nOverall then:\n\n$$Q = \\frac{6 \\pi \\eta \\nu_{\\mathrm{term}} d}{V} \\times \\left(\\frac{9 \\eta \\nu_{\\mathrm{term}}}{2 g \\rho_{\\mathrm{oil}}}\\right)^{\\frac{1}{2}}$$",
+  "figures": [],
+  "mentions": [],
+  "words": 271
+ },
+ {
+  "id": 69,
+  "path": [
+   "Deep space collision",
+   "TOPIC 7 Electric and magnetic fields",
+   "Stokes' law"
+  ],
+  "section": "Stokes' law",
+  "box": null,
+  "page": 38,
+  "text": "Deep space collision › TOPIC 7 Electric and magnetic fields › Stokes' law\n\nMillikan did the experiment several hundred times, including repeated measurements on each drop, over and over again letting it fall, halting it with an electric field, and then lifting it up again with a stronger field, before letting it fall again. From this data, he found that the charges on the droplets were always a multiple of 1.59 × 10-19C, which is less than 1% away from the currently accepted value of 1.602 × 10-19C. For this (and work on the photoelectric effect) Millikan was awarded the 1923 Nobel Prize for Physics.",
+  "figures": [],
+  "mentions": [],
+  "words": 92
+ },
+ {
+  "id": 70,
+  "path": [
+   "Deep space collision",
+   "TOPIC 7 Electric and magnetic fields",
+   "Questions"
+  ],
+  "section": "Questions",
+  "box": null,
+  "page": 38,
+  "text": "Deep space collision › TOPIC 7 Electric and magnetic fields › Questions\n\nFig Cshows a positively charged oil drop held at rest between two parallel conducting plates, A and B.\n\n[FIG-38-X: figure]",
+  "figures": [
+   "FIG-38-X"
+  ],
+  "mentions": [],
+  "words": 20
+ },
+ {
+  "id": 71,
+  "path": [
+   "Deep space collision",
+   "TOPIC 7 Electric and magnetic fields",
+   "Questions"
+  ],
+  "section": "Questions",
+  "box": "other_box",
+  "page": 38,
+  "text": "Deep space collision › TOPIC 7 Electric and magnetic fields › Questions  [other_box]\n\n(a) The oil drop has a mass of 9.79 × 10-15 kg. The potential difference between the plates is 5000 V and plate B is at a potential of 0 V. Is plate A positive or negative?\n\n(b) Draw a labelled free-body force diagram which shows the forces acting on the drop.\n\n(c) Calculate the electric field strength between the plates.\n\n(d) Calculate the magnitude of the charge Q on the drop.\n\n(e) How many electrons would have to be removed from a neutral oil drop for it to acquire this charge?\n\n[FIG-39-X: figure]",
+  "figures": [
+   "FIG-39-X"
+  ],
+  "mentions": [],
+  "words": 94
+ },
+ {
+  "id": 72,
+  "path": [
+   "Deep space collision",
+   "TOPIC 7 Electric and magnetic fields",
+   "Radial electric fields"
+  ],
+  "section": "Radial electric fields",
+  "box": "objectives",
+  "page": 39,
+  "text": "Deep space collision › TOPIC 7 Electric and magnetic fields › Radial electric fields  [objectives]\n\ndefine radial electric fields\n\ndraw and interpret diagrams of electric fields\n\ndescribe the relationship between electric field strength and electric potential\n\nuse the equations relating to field strength and potential for radial electric fields",
+  "figures": [],
+  "mentions": [],
+  "words": 34
+ },
+ {
+  "id": 73,
+  "path": [
+   "Deep space collision",
+   "TOPIC 7 Electric and magnetic fields",
+   "Radial fields"
+  ],
+  "section": "Radial fields",
+  "box": null,
+  "page": 39,
+  "text": "Deep space collision › TOPIC 7 Electric and magnetic fields › Radial fields\n\n[FIG-39-A: fig A The radial electric field around a proton (or any positively charged sphere).]\n\nIn the region around a positively charged sphere, or point charge such as a proton, the electric field will act outwards in all directions away from the centre of the sphere, as shown in fig A. You will see that the arrows in fig A get further apart as you move further away from the sphere, indicating that the field strength reduces as you move away from the centre. This means that the distance between equipotentials also increases as you move further away. The field is the means by which the potential changes, so if it is weaker, the potential changes less quickly.\n\nWithin a charged sphere, there is no electric field, as a charged particle would feel no resultant force on it. The overall effect of all the charges on the sphere cancel out within the sphere itself. Distance measurements for use in calculations should always be considered from the centre of a charged sphere.",
+  "figures": [
+   "FIG-39-A"
+  ],
+  "mentions": [],
+  "words": 171
+ },
+ {
+  "id": 74,
+  "path": [
+   "Deep space collision",
+   "TOPIC 7 Electric and magnetic fields",
+   "Radial electric field strength"
+  ],
+  "section": "Radial electric field strength",
+  "box": null,
+  "page": 39,
+  "text": "Deep space collision › TOPIC 7 Electric and magnetic fields › Radial electric field strength\n\nWe have seen that a radial field has its field lines spreading further apart simply due to geometry. This means that the equation for the field strength of a radial electric field must incorporate this weakening of the field with distance from the charge. The expression for radial field strength at a distance r from a charge Q is:\n\n$$E = \\frac{Q}{4 \\pi \\varepsilon_{0} r^{2}}$$\n\nStrictly speaking, this is only correct for a field that is produced in a vacuum, as the value ε0 - the permittivity of free space - is a constant which relates to the ability of the fabric of the universe to support electric fields. Its value is ε0 = 8.85 × 10−12 F m−1. Other substances, for example water, may be better or worse at supporting electric fields, so an extra factor (the relative permittivity, εr) would appear in the equation to account for this. Air is considered to be near enough a vacuum that we use the equation given above for electric fields in air.",
+  "figures": [],
+  "mentions": [],
+  "words": 171
+ },
+ {
+  "id": 75,
+  "path": [
+   "Deep space collision",
+   "TOPIC 7 Electric and magnetic fields",
+   "Radial electric field strength"
+  ],
+  "section": "Radial electric field strength",
+  "box": "worked_example",
+  "page": 39,
+  "text": "Deep space collision › TOPIC 7 Electric and magnetic fields › Radial electric field strength  [worked_example]\n\nWhat is the electric field strength at a distance of 1 angstrom (1 × 10-10 m) from a proton?\n\n$$\\begin{array}{l} E = \\frac{Q}{4 \\pi \\varepsilon_{0} r^{2}} \\\\ = \\frac{\\left(1.6 \\times 10^{- 19}\\right)}{4 \\times 3.14 \\times 8.85 \\times 10^{- 12} \\times \\left(1 \\times 10^{- 10}\\right)^{2}} \\\\ E = 1.44 \\times 10^{11} V m^{- 1} \\\\ \\end{array}$$",
+  "figures": [],
+  "mentions": [],
+  "words": 55
+ },
+ {
+  "id": 76,
+  "path": [
+   "Deep space collision",
+   "TOPIC 7 Electric and magnetic fields",
+   "Potential in a radial electric field"
+  ],
+  "section": "Potential in a radial electric field",
+  "box": null,
+  "page": 39,
+  "text": "Deep space collision › TOPIC 7 Electric and magnetic fields › Potential in a radial electric field\n\nElectric field strength tells us how quickly the electric potential is changing. A stronger field will have the equipotentials closer together. This equation states that the electric field strength, E, is equal to the rate of change of potential, V, with distance, x.\n\n$$E = \\frac{- d V}{d x}$$\n\nThis leads to the expression for radial field potential at a distance r from a charge Q:\n\n$$V = \\frac{Q}{4 \\pi \\varepsilon_{0} r}$$\n\nYou will see from the equation above that the position of zero potential can be considered to be at infinity.",
+  "figures": [],
+  "mentions": [],
+  "words": 92
+ },
+ {
+  "id": 77,
+  "path": [
+   "Deep space collision",
+   "TOPIC 7 Electric and magnetic fields",
+   "Potential in a radial electric field"
+  ],
+  "section": "Potential in a radial electric field",
+  "box": "other_box",
+  "page": 39,
+  "text": "Deep space collision › TOPIC 7 Electric and magnetic fields › Potential in a radial electric field  [other_box]\n\n$$\\begin{array}{l} V = \\frac{Q}{4 \\pi \\varepsilon_{0} r} \\\\ = \\frac{(1.6 \\times 10^{- 19})}{4 \\times 3.14 \\times 8.85 \\times 10^{- 12} \\times (1 \\times 10^{- 10})} \\\\ V = 14.4 V \\\\ \\end{array}$$",
+  "figures": [],
+  "mentions": [],
+  "words": 32
+ }
+]
