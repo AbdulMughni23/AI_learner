@@ -2,3 +2,4 @@ data/
 node_modules/
 .env
 study-service/parse_out/
+study-service/runtime.json
