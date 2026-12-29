@@ -1,5 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import {
+  BookOpen,
+  MagnifyingGlass,
   Books,
   Plus,
   SignOut,
@@ -26,6 +28,60 @@ const providers = {
   openai: "OpenAI",
   openrouter: "OpenRouter",
 };
+
+// [start %, end %, expected seconds] for each ingestion step
+const STAGES = {
+  waiting: [0, 1, 10],
+  parse: [0, 35, 90],
+  structure: [35, 55, 60],
+  formulas: [55, 75, 60],
+  chunks: [75, 85, 5],
+  embed: [85, 100, 15],
+};
+const STAGE_TEXT = {
+  waiting: "Starting…",
+  parse: "Reading the PDF",
+  structure: "Building the chapter tree",
+  formulas: "Converting formulas",
+  chunks: "Making chunks and figures",
+  embed: "Preparing search",
+};
+function ProcessingOverlay({ doc }) {
+  const s = doc.ingest;
+  const [shown, setShown] = useState(0);
+  const since = useRef({ stage: null, t: 0 });
+  useEffect(() => {
+    if (since.current.stage !== s.stage) since.current = { stage: s.stage, t: Date.now() };
+    const tick = () => {
+      const [start, end, expected] = STAGES[s.stage] || [0, 99, 60];
+      const elapsed = (Date.now() - since.current.t) / 1000;
+      const creep = start + (end - 1 - start) * Math.min(1, elapsed / expected);
+      // never go backwards; creep (or real progress) but stop 1 below the step's end
+      setShown((prev) => Math.max(prev, start, Math.min(end - 1, Math.max(creep, s.percent || 0))));
+    };
+    tick();
+    const t = setInterval(tick, 250);
+    return () => clearInterval(t);
+  }, [s.stage, s.percent]);
+  return (
+    <div className="processing" role="alert" aria-busy="true">
+      <div className="icon">
+        <BookOpen size={84} className="book" />
+        <MagnifyingGlass size={44} weight="bold" className="glass" />
+      </div>
+      <strong>{Math.floor(shown)}%</strong>
+      <div className="bar">
+        <div style={{ width: shown + "%" }} />
+      </div>
+      <p>Processing {doc.name}</p>
+      <small>
+        {STAGE_TEXT[s.stage] || s.stage}
+        {s.message ? " · " + s.message : ""}
+      </small>
+    </div>
+  );
+}
+
 function Brand() {
   return (
     <div className="brand">
@@ -89,7 +145,8 @@ export default function App() {
     [view, setView] = useState("chat"),
     [taking, setTaking] = useState(null),
     [picks, setPicks] = useState([]),
-    [result, setResult] = useState(null);
+    [result, setResult] = useState(null),
+    [library, setLibrary] = useState(null);
     
   const end = useRef(),
     input = useRef();
@@ -148,6 +205,25 @@ export default function App() {
   const update = (i, q) =>
     setQuiz((list) => list.map((x, k) => (k === i ? q : x)));
   
+    const processing = detail?.docs?.find(
+    (d) => d.ingest && !["done", "error", "none"].includes(d.ingest.stage),
+  );
+  useEffect(() => {
+    if (!processing) return;
+    const t = setInterval(() => refresh().catch(() => {}), 2000);
+    return () => clearInterval(t);
+  }, [!!processing, id]);
+
+  const loadLibrary = async () => setLibrary(await api("library"));
+  const libProcessing = library?.files
+    .flatMap((f) => f.parts.map((p) => ({ ...p, fileName: f.name })))
+    .find((p) => !["done", "error"].includes(p.status.stage));
+  useEffect(() => {
+    if (!libProcessing) return;
+    const t = setInterval(() => loadLibrary().catch(() => {}), 2000);
+    return () => clearInterval(t);
+  }, [!!libProcessing]);
+
   const saveQuiz = (approved) =>
   run(async () => {
     const d = await api(base + "/quizzes", { id: quizId, title, questions: quiz, approved });
@@ -266,6 +342,21 @@ export default function App() {
             Users & roles
           </button>
         )}
+                {staff && (
+          <button
+            className="row"
+            disabled={busy}
+            onClick={() =>
+              run(async () => {
+                await loadLibrary();
+                show("Library");
+              })
+            }
+          >
+            <Books />
+            Library
+          </button>
+        )}
         <footer>
           <b>{user.name[0].toUpperCase()}</b>
           <div className="grow truncate">
@@ -288,6 +379,12 @@ export default function App() {
         </footer>
       </nav>
       <main>
+        {processing && <ProcessingOverlay doc={processing} />}
+        {libProcessing && (
+          <ProcessingOverlay
+            doc={{ name: `${libProcessing.title} (${libProcessing.fileName}, pp ${libProcessing.first}–${libProcessing.last})`, ingest: libProcessing.status }}
+          />
+        )}
         <header>
           <button
             className="hamb"
@@ -302,10 +399,17 @@ export default function App() {
               <button
                 disabled={busy}
                 className="btn"
-                onClick={() => show("Documents")}
+                
+              onClick={() =>
+                  run(async () => {
+                    if (w.manage && staff) await loadLibrary();
+                    show("Documents");
+                  })
+                }
               >
                 <FileText />
-                Files · {detail.docs.length}
+                Files · {detail.docs.length + (detail.parts?.length || 0)}
+
               </button>
               <button
                  className={view === "chat" ? "btn primary" : "btn"}
@@ -860,7 +964,7 @@ export default function App() {
                     <label className="upload">
                       <UploadSimple />
                       {busy ? "Processing…" : "Upload a document"}
-                      <small>TXT, MD, DOCX or text PDF · Up to 8 MB</small>
+                      <small>TXT, MD, DOCX or text PDF · Up to 200 MB</small>
                       <input
                         type="file"
                         accept=".txt,.md,.docx,.pdf"
@@ -881,6 +985,60 @@ export default function App() {
                       />
                     </label>
                   )}
+                                    <h3>From the library</h3>
+                  {!detail.parts?.length && <p>No library parts in this workspace yet.</p>}
+                  {detail.parts?.map((p) => (
+                    <div className="line item" key={"part" + p.id}>
+                      <Books />
+                      <span className="grow">
+                        {p.title} · {p.fileName}
+                      </span>
+                      {w.manage && (
+                        <button
+                          onClick={() =>
+                            run(async () => {
+                              await api(base + "/parts", { part: p.id, on: false });
+                              await refresh();
+                              if (staff) await loadLibrary();
+                            })
+                          }
+                        >
+                          Remove
+                        </button>
+                      )}
+                    </div>
+                  ))}
+                  {w.manage && library && (() => {
+                    const available = [
+                      ...library.files.flatMap((f) => f.parts.map((p) => ({ ...p, fileName: f.name }))),
+                      ...library.sharedWithMe,
+                    ].filter((p) => p.status.stage === "done" && !detail.parts?.some((x) => x.id === p.id));
+                    return available.length ? (
+                      <form
+                        className="line"
+                        style={{ gap: 6 }}
+                        onSubmit={submit(async (v) => {
+                          await api(base + "/parts", { part: Number(v.part), on: true });
+                          await refresh();
+                          await loadLibrary();
+                        })}
+                      >
+                        <select name="part" required className="grow">
+                          {available.map((p) => (
+                            <option key={p.id} value={p.id}>
+                              {p.title} · pp {p.first}–{p.last} · {p.fileName}
+                              {p.ownerName ? " (from " + p.ownerName + ")" : ""}
+                            </option>
+                          ))}
+                        </select>
+                        <button className="primary">Add</button>
+                      </form>
+                    ) : (
+                      <small>No other ready parts in your library. Process one in Library first.</small>
+                    );
+                  })()}
+                  <h3>Uploaded to this workspace</h3>
+                  
                   {!detail.docs.length && <p>No files yet.</p>}
                   {detail.docs.map((d) => (
                     <div className="line item" key={d.id}>
@@ -911,7 +1069,146 @@ export default function App() {
                 </>
               )}
 
-              
+              {panel === "Library" && library && (
+                <>
+                  <label className="upload">
+                    <UploadSimple />
+                    Upload a textbook PDF to your library
+                    <small>PDF · Up to 200 MB · nothing is processed until you choose pages</small>
+                    <input
+                      type="file"
+                      accept=".pdf"
+                      onChange={(e) => {
+                        const f = e.target.files[0];
+                        e.target.value = "";
+                        if (f)
+                          run(async () => {
+                            await api("library/upload?name=" + encodeURIComponent(f.name), f);
+                            await loadLibrary();
+                          });
+                      }}
+                    />
+                  </label>
+                    
+                  {!library.files.length && <p>Your library is empty.</p>}
+                  {library.files.map((f) => (
+                    <div key={f.id} className="item" style={{ borderTop: "1px solid #444", paddingTop: 10, marginTop: 10 }}>
+                      <div className="line">
+                        <strong className="grow">
+                          <FileText /> {f.name}
+                        </strong>
+                        {admin && f.owner !== user.id && <small>({f.ownerName})</small>}
+                        <button
+                          aria-label="Delete file"
+                          onClick={() =>
+                            confirm("Delete this PDF and all its processed parts?") &&
+                            run(async () => {
+                              await api("library/" + f.id, undefined, "DELETE");
+                              await loadLibrary();
+                            })
+                          }
+                        >
+                          <Trash />
+                        </button>
+                      </div>
+                        
+                      {f.parts.map((p) => (
+                        <div key={p.id} style={{ marginLeft: 20, marginTop: 6 }}>
+                          <div className="line">
+                            <span className="grow">
+                              {p.title} · pp {p.first}–{p.last}
+                            </span>
+                            <small>
+                              {p.status.stage === "done"
+                                ? "Ready"
+                                : p.status.stage === "error"
+                                  ? "Failed: " + p.status.message
+                                  : "Processing…"}
+                            </small>
+                            {p.status.stage === "error" && (
+                              <button
+                                onClick={() =>
+                                  run(async () => {
+                                    await api("library/parts/" + p.id + "/process", {});
+                                    await loadLibrary();
+                                  })
+                                }
+                              >
+                                Retry
+                              </button>
+                            )}
+                            <button
+                              aria-label="Delete part"
+                              onClick={() =>
+                                confirm("Delete this processed part?") &&
+                                run(async () => {
+                                  await api("library/parts/" + p.id, undefined, "DELETE");
+                                  await loadLibrary();
+                                })
+                              }
+                            >
+                              <Trash />
+                            </button>
+                          </div>
+                          {p.status.stage === "done" && (
+                            <div className="line" style={{ justifyContent: "flex-start", gap: 10, flexWrap: "wrap" }}>
+                              <small>Share with:</small>
+                              {users
+                                .filter((t) => t.role !== "student" && t.id !== f.owner)
+                                .map((t) => (
+                                  <label key={t.id} style={{ display: "inline-flex", gap: 4 }}>
+                                    <input
+                                      type="checkbox"
+                                      checked={p.shared.includes(t.id)}
+                                      onChange={(e) =>
+                                        run(async () => {
+                                          await api("library/parts/" + p.id + "/share", { u: t.id, on: e.target.checked });
+                                          await loadLibrary();
+                                        })
+                                      }
+                                    />
+                                    {t.name}
+                                  </label>
+                                ))}
+                            </div>
+                          )}
+                        </div>
+                      ))}
+
+                      <form
+                        className="line"
+                        style={{ marginLeft: 20, marginTop: 6, gap: 6, flexWrap: "wrap" }}
+                        onSubmit={submit(async (v) => {
+                          await api("library/" + f.id + "/parts", {
+                            title: v.title, first: Number(v.first), last: Number(v.last), model: v.model,
+                          });
+                          await loadLibrary();
+                        })}
+                      >
+                        <input name="title" required placeholder="Part title, e.g. Ch 2.1 Motion" />
+                        <input name="first" required type="number" min="1" placeholder="From page" style={{ width: 100 }} />
+                        <input name="last" required type="number" min="1" placeholder="To page" style={{ width: 100 }} />
+                        <input name="model" placeholder="OpenRouter model (optional)" />
+                        <button className="primary">Process</button>
+                      </form>
+                    </div>
+                  ))}
+
+                  {library.sharedWithMe.length > 0 && (
+                    <>
+                      <h3>Shared with me</h3>
+                      {library.sharedWithMe.map((p) => (
+                        <div key={p.id} className="line item">
+                          <span className="grow">
+                            {p.title} · pp {p.first}–{p.last} · {p.fileName}
+                          </span>
+                          <small>from {p.ownerName}</small>
+                        </div>
+                      ))}
+                    </>
+                  )}
+                </>
+              )}
               
               {panel === "Settings" && (
                 <Settings

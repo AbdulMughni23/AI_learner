@@ -8,7 +8,7 @@ from .chunks import make_chunks
 from .embed import embed
 
 
-def run(pdf, out, pages=None):
+def run(pdf, out, pages=None, model=""):
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
     progress, rt, start = Progress(out), runtime(), time.time()
@@ -16,9 +16,9 @@ def run(pdf, out, pages=None):
         progress("parse", 0, f"reading the PDF on {rt['device']} (OCR on)")
         doc = parse(pdf, out, pages, rt)
         progress("structure", 35, "building the chapter tree")
-        tree = structure(read_items(doc), out, progress)
+        tree = structure(read_items(doc), out, progress, model=model)
         progress("formulas", 55, f"converting formulas ({rt['formula_mode']})")
-        latex = formulas(pdf, out, doc, rt, progress)
+        latex = formulas(pdf, out, doc, rt, progress, model=model)
         progress("chunks", 75, "making chunks and figures")
         chunks = make_chunks(out, doc, tree, latex)
         progress("embed", 85, f"embedding {len(chunks)} chunks")

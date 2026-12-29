@@ -15,7 +15,7 @@ def clean_latex(t):
                   lambda m: "\\mathrm{" + re.sub(r"(?<=\w) (?=\w)", "", m.group(1)) + "}", t)
 
 
-def formulas(pdf, out, doc, rt, progress):
+def formulas(pdf, out, doc, rt, progress, model=""):
     from docling_core.types.doc import DocItemLabel
     from latex2mathml.converter import convert as latex_check
 
@@ -46,7 +46,7 @@ def formulas(pdf, out, doc, rt, progress):
             for _ in range(0 if cloud["off"] else 3):  # cloud first, unless it's been switched off
                 raw = ask_openrouter("formula", [{"role": "user", "content": [
                     {"type": "text", "text": FORMULA_PROMPT + f"\nRough text reading (may be wrong): {job['hint']}" + extra},
-                    {"type": "image_url", "image_url": {"url": "data:image/png;base64," + job["png"]}}]}], timeout=120, fallback=False)
+                    {"type": "image_url", "image_url": {"url": "data:image/png;base64," + job["png"]}}]}], timeout=120, model=model or None)
                 if not raw:
                     with lock:
                         cloud["fails"] += 1

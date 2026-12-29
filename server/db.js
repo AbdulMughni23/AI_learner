@@ -30,6 +30,25 @@ db.exec(`CREATE TABLE IF NOT EXISTS attempts(
   quiz INTEGER REFERENCES quizzes ON DELETE CASCADE,
   u INTEGER REFERENCES users ON DELETE CASCADE,
   answers TEXT, score INTEGER, total INTEGER, created INTEGER)`);
+
+db.exec(`
+CREATE TABLE IF NOT EXISTS files(          -- original uploads, one library per teacher
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  owner INTEGER REFERENCES users ON DELETE CASCADE,
+  name TEXT, path TEXT, created INTEGER);
+CREATE TABLE IF NOT EXISTS parts(          -- a processed page range of a file
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  file INTEGER REFERENCES files ON DELETE CASCADE,
+  title TEXT, first INTEGER, last INTEGER, created INTEGER);
+CREATE TABLE IF NOT EXISTS part_shares(    -- parts shared with specific teachers
+  part INTEGER REFERENCES parts ON DELETE CASCADE,
+  u INTEGER REFERENCES users ON DELETE CASCADE,
+  PRIMARY KEY(part, u));
+CREATE TABLE IF NOT EXISTS workspace_parts(-- parts used by a workspace
+  w INTEGER REFERENCES workspaces ON DELETE CASCADE,
+  part INTEGER REFERENCES parts ON DELETE CASCADE,
+  PRIMARY KEY(w, part));`);
+
 const run = (sql, ...args) => db.prepare(sql).run(...args);
 const get = (sql, ...args) => db.prepare(sql).get(...args);
 const all = (sql, ...args) => db.prepare(sql).all(...args);

@@ -51,7 +51,7 @@ Reply with JSON only, one entry per heading, same order:
 {{"headings":[{{"id":0,"level":1}},{{"id":5,"box":"learning_tip"}}]}}"""
 
 
-def structure(items, out, progress, batch_size=80, context_size=8):
+def structure(items, out, progress, batch_size=80, context_size=8, model=""):
     import hashlib
     heads = []
     for idx, x in enumerate(items):
@@ -138,7 +138,7 @@ def structure(items, out, progress, batch_size=80, context_size=8):
             messages = [{"role": "system", "content": TREE_PROMPT}, {"role": "user", "content": user}]
             for attempt in range(1, 4):
                 progress("structure", pct, f"batch {n}/{len(batches)}: asking AI about {len(batch)} headings (attempt {attempt})")
-                text = ask_openrouter("structure", messages)
+                text = ask_openrouter("structure", messages, model=model or None)
                 try:
                     problems, part = check(json.loads(text[text.index("{"): text.rindex("}") + 1]), batch, prev)
                 except Exception:

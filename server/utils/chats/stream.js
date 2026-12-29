@@ -1,4 +1,6 @@
-const { all, run } = require("../../db");
+const { all, run, data } = require("../../db");
+const path = require("node:path");
+const STUDY = process.env.STUDY_URL || "http://127.0.0.1:8001";
 const { check, clean } = require("../../auth");
 const providers = { openai: "OpenAI", openrouter: "OpenRouter" };
 const CLOUD = {
@@ -10,9 +12,13 @@ const stop = new Set(
     " ",
   ),
 );
-function search(w, q) {
+
+const STOP_WORDS = new Set(
+  "a an the how do does is are for to in of it that and or from where can i about what why was when who which with me tell please".split(" "),
+);
+function keywordSearch(w, q) {
   const words = [...new Set(q.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [])]
-    .filter((x) => !stop.has(x))
+    .filter((x) => !STOP_WORDS.has(x))
     .slice(0, 24);
   if (!words.length) return [];
   return all(
@@ -22,6 +28,34 @@ function search(w, q) {
   ).map((r) => ({
     ...r,
     text: r.page ? "Page " + r.page + " · " + r.text : r.text,
+  }));
+}
+
+async function search(w, q) {
+  const parts = all(
+    "SELECT parts.id, parts.file FROM workspace_parts JOIN parts ON parts.id=workspace_parts.part WHERE workspace_parts.w=?",
+    w,
+  );
+  if (!parts.length) return keywordSearch(w, q);  // no library parts: old keyword search
+  const r = await fetch(STUDY + "/search", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      query: q,
+      // only the parts linked to THIS workspace: access is decided here, in Node
+      parts: parts.map((p) => ({ id: p.id, dir: path.join(data, "library", String(p.file), "parts", String(p.id)) })),
+      top: 5,
+      min_score: 0.3,
+    }),
+    signal: AbortSignal.timeout(60000),
+  }).catch(() => null);
+  if (!r?.ok) return keywordSearch(w, q);  // study service down: fall back
+  return (await r.json()).map((h) => ({
+    id: h.part * 100000 + h.chunk,
+    title: h.path.slice(2).join(" › ") || h.path.join(" › "),
+    text: "Page " + h.page + " · " + h.text.split("\n\n").slice(1).join("\n\n"),  // drop the heading line; it's in the title
+    page: h.page,
+    figures: h.figures,
   }));
 }
 async function* generate(workspace, messages, signal) {
@@ -87,7 +121,7 @@ async function streamChatWithWorkspace(req, res) {
       "Response mode changed. Reload before sending.",
       409,
     );
-  const sources = search(w.id, q);
+  const sources = await search(w.id, q);
   const cloud = CLOUD[w.provider];
   if (cloud)
     check(process.env[cloud.key], "Set " + cloud.key + " on the server and restart.", 409);
@@ -175,3 +209,4 @@ async function streamChatWithWorkspace(req, res) {
   res.end();
 }
 module.exports = { streamChatWithWorkspace, generate };
+

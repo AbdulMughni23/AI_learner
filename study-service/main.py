@@ -124,4 +124,108 @@ async def edit(req: EditRequest):
         {"role": "user", "content":
             f"Passage [1]:\n{req.chunk.text}\n\nCurrent question:\n{json.dumps(current)}\n\n"
             f"Teacher's instruction: {req.instruction}"},
-    ], 1)
+    ], 1, req.model)
+
+
+import threading
+from ingest.run import run as ingest_run
+
+DATA = Path(os.environ.get("DATA_DIR") or (HERE.parent / "data")).resolve()
+_ingest_lock = threading.Lock()  # one document at a time (GPU)
+
+
+class IngestRequest(BaseModel):
+    pdf: str
+    out: str
+    first: int | None = None
+    last: int | None = None
+    model: str = ""
+
+
+def inside_data(p):
+    p = Path(p).resolve()
+    if not p.is_relative_to(DATA):
+        raise HTTPException(400, "Path must be inside the data folder")
+    return p
+
+
+@app.post("/ingest")
+def start_ingest(req: IngestRequest):
+    pdf, out = inside_data(req.pdf), inside_data(req.out)
+    if not pdf.exists():
+        raise HTTPException(404, "PDF not found")
+    if not _ingest_lock.acquire(blocking=False):
+        raise HTTPException(409, "Another document is being processed. Try again when it finishes.")
+    pages = (req.first, req.last) if req.first and req.last else None
+
+    def work():
+        try:
+            ingest_run(pdf, out, pages, req.model)
+        except Exception as e:
+            print("Ingest failed:", e)
+        finally:
+            _ingest_lock.release()
+
+    threading.Thread(target=work, daemon=True).start()
+    return {"started": True}
+
+
+@app.get("/ingest/status")
+def ingest_status(out: str):
+    f = inside_data(out) / "status.json"
+    return json.loads(f.read_text()) if f.exists() else {"stage": "waiting", "percent": 0, "message": ""}
+
+import numpy as np
+from ingest.common import runtime
+from ingest.embed import embedder, rerank
+
+_index = {}  # part folder -> (file time, chunks, vectors); reloads if the part is re-processed
+
+
+def load_part(d):
+    stamp = (d / "embeddings.npy").stat().st_mtime
+    if _index.get(d, (None,))[0] != stamp:
+        _index[d] = (stamp, json.loads((d / "chunks.json").read_text(encoding="utf-8")), np.load(d / "embeddings.npy"))
+    return _index[d][1], _index[d][2]
+
+
+class SearchPart(BaseModel):
+    id: int
+    dir: str
+
+
+class SearchRequest(BaseModel):
+    query: str
+    parts: list[SearchPart]
+    scope: str = ""        # e.g. "TOPIC 2 Mechanics › CHAPTER 2.1 Motion › Moments" (for the heading panel later)
+    top: int = 5
+    min_score: float = 0.0
+
+
+@app.post("/search")
+def search(req: SearchRequest):
+    rt = runtime()
+    cands, vecs = [], []
+    for p in req.parts:
+        d = inside_data(p.dir)
+        if not (d / "embeddings.npy").exists():
+            continue
+        chunks, v = load_part(d)
+        for i, c in enumerate(chunks):
+            if req.scope and not " › ".join(c["path"]).startswith(req.scope):
+                continue
+            cands.append((p.id, c))
+            vecs.append(v[i])
+    if not cands:
+        return []
+    qv = embedder(rt).encode([req.query], prompt_name="query", normalize_embeddings=True)[0]
+    top = np.argsort(-(np.stack(vecs) @ qv))[:20]  # recall
+    scores = rerank(req.query, [cands[i][1]["text"] for i in top], rt)  # precision
+    out = []
+    for i, s in sorted(zip(top, scores), key=lambda x: -x[1])[: req.top]:
+        if s < req.min_score:
+            continue
+        pid, c = cands[i]
+        out.append({"part": pid, "chunk": c["id"], "score": round(float(s), 3), "path": c["path"], "box": c["box"],
+                    "page": c["page"], "text": c["text"], "figures": c["figures"], "mentions": c["mentions"]})
+    return out

@@ -96,10 +96,48 @@ app.use("/api/w/:id", (req, res, next) => {
   req.workspace = w;
   next();
 });
+
+const STUDY = process.env.STUDY_URL || "http://127.0.0.1:8001";
+function ingestStatus(d) {
+  if (!d.path || !/\.pdf$/i.test(d.path)) return null;  // only PDFs are ingested
+  try {
+    return JSON.parse(fs.readFileSync(path.join(path.dirname(d.path), "status.json"), "utf8"));
+  } catch {
+    const queued = fs.existsSync(path.join(path.dirname(d.path), "ingest.json"));
+    return { stage: queued ? "waiting" : "none", percent: 0, message: "" };
+  }
+}
+async function startIngest(w, pdf, first, last) {
+  const out = path.dirname(pdf);
+  const r = await fetch(STUDY + "/ingest", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ pdf, out, first, last, model: w.provider === "openrouter" ? w.model : "" }),
+    signal: AbortSignal.timeout(15000),
+  }).catch(() => null);
+  if (!r?.ok) {
+    const msg = r ? (await r.json().catch(() => ({}))).detail || "Study service error" : "Study service is not running";
+    fs.writeFileSync(path.join(out, "status.json"), JSON.stringify({ stage: "error", percent: -1, message: msg }));
+  }
+}
+app.post("/api/w/:id/docs/:doc/ingest", async (req, res) => {
+  manage(req);
+  const d = get("SELECT path FROM docs WHERE id=? AND w=?", req.params.doc, req.workspace.id);
+  check(d?.path && /\.pdf$/i.test(d.path), "Only PDFs can be processed.", 400);
+  let o = {};
+  try { o = JSON.parse(fs.readFileSync(path.join(path.dirname(d.path), "ingest.json"), "utf8")); } catch {}
+  await startIngest(req.workspace, d.path, o.first || null, o.last || null);
+  res.json({ ok: true });
+});
+
 app.get("/api/w/:id", (req, res) => {
   const w = req.workspace.id;
   res.json({
-    docs: all("SELECT id,name FROM docs WHERE w=?", w),
+    docs: all("SELECT id,name,path FROM docs WHERE w=?", w).map((d) => ({ id: d.id, name: d.name, ingest: ingestStatus(d) })),
+    parts: all(
+      `SELECT parts.id, parts.title, files.name AS fileName FROM workspace_parts
+       JOIN parts ON parts.id=workspace_parts.part JOIN files ON files.id=parts.file
+       WHERE workspace_parts.w=?`, w),
     members: req.manage
       ? all("SELECT u FROM members WHERE w=?", w).map((m) => m.u)
       : [],
@@ -169,7 +207,7 @@ app.post(
     );
     const chunks = await parse(name, req.body);
     check(
-      chunks.length,
+       chunks.length || /\.pdf$/i.test(name),
       "No readable text. Use a text PDF or a smaller file.",
       422,
     );
@@ -189,20 +227,7 @@ app.post(
     const file = path.join(dir, "original" + path.extname(name).toLowerCase());
     fs.writeFileSync(file, req.body);
     run("UPDATE docs SET path=? WHERE id=?", file, id);
-    // transaction(() => {
-    //   const id = run(
-    //     "INSERT INTO docs(w,name) VALUES(?,?)",
-    //     w,
-    //     name,
-    //   ).lastInsertRowid;
-    //   for (const c of chunks)
-    //     run(
-    //       "INSERT INTO chunks(text,doc,page) VALUES(?,?,?)",
-    //       c.text,
-    //       id,
-    //       c.page,
-    //     );
-    // });
+
     res.json({ chunks: chunks.length });
   },
 );
@@ -372,6 +397,159 @@ app.post("/api/w/:id/quizzes/:quiz/attempt", (req, res) => {
   res.json({ score, total: qs.length, results });
 });
 
+// ---------------- Library: original uploads + processed parts ----------------
+const staff = (req) => check(req.user.role !== "student", "Staff only.", 403);
+const partDir = (p) => path.join(data, "library", String(p.file), "parts", String(p.id));
+function partStatus(p) {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(partDir(p), "status.json"), "utf8"));
+  } catch {
+    return { stage: "waiting", percent: 0, message: "" };
+  }
+}
+async function startPart(pdf, out, first, last, model) {
+  const r = await fetch(STUDY + "/ingest", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ pdf, out, first, last, model }),
+    signal: AbortSignal.timeout(15000),
+  }).catch(() => null);
+  if (!r?.ok) {
+    const msg = r ? (await r.json().catch(() => ({}))).detail || "Study service error" : "Study service is not running";
+    fs.writeFileSync(path.join(out, "status.json"), JSON.stringify({ stage: "error", percent: -1, message: msg }));
+  }
+}
+function ownPart(req) {  // owner or admin only
+  const p = get("SELECT parts.*, files.owner, files.path AS pdf FROM parts JOIN files ON files.id=parts.file WHERE parts.id=?", req.params.part);
+  check(p && (p.owner === req.user.id || admin(req)), "Part not found.", 404);
+  return p;
+}
+const partInfo = (p) => ({
+  id: p.id, title: p.title, first: p.first, last: p.last, file: p.file,
+  fileName: p.fileName, ownerName: p.ownerName, status: partStatus(p),
+  shared: all("SELECT u FROM part_shares WHERE part=?", p.id).map((r) => r.u),
+  workspaces: all("SELECT w FROM workspace_parts WHERE part=?", p.id).map((r) => r.w),
+});
+
+// Upload an original PDF to my library
+app.post(
+  "/api/library/upload",
+  (req, res, next) => { staff(req); next(); },
+  express.raw({ type: "application/octet-stream", limit: "200mb" }),
+  (req, res) => {
+    const name = clean(req.query.name, 180);
+    check(
+      !/[\\/\x00-\x1f]/.test(name) && /\.pdf$/i.test(name) && Buffer.isBuffer(req.body) &&
+        req.body.subarray(0, 4).toString() === "%PDF",
+      "Choose a PDF file.",
+    );
+    const id = Number(run("INSERT INTO files(owner,name,created) VALUES(?,?,?)", req.user.id, name, Date.now()).lastInsertRowid);
+    const dir = path.join(data, "library", String(id));
+    fs.mkdirSync(dir, { recursive: true });
+    const file = path.join(dir, "original.pdf");
+    fs.writeFileSync(file, req.body);
+    run("UPDATE files SET path=? WHERE id=?", file, id);
+    res.json({ id });
+  },
+);
+
+// My library (admins see everyone's) + parts shared with me
+app.get("/api/library", (req, res) => {
+  staff(req);
+  const files = admin(req)
+    ? all("SELECT files.id, files.name, files.owner, users.name AS ownerName FROM files JOIN users ON users.id=files.owner ORDER BY files.id DESC")
+    : all("SELECT files.id, files.name, files.owner, users.name AS ownerName FROM files JOIN users ON users.id=files.owner WHERE files.owner=? ORDER BY files.id DESC", req.user.id);
+  const sharedWithMe = all(
+    `SELECT parts.*, files.name AS fileName, users.name AS ownerName FROM part_shares
+     JOIN parts ON parts.id=part_shares.part JOIN files ON files.id=parts.file
+     JOIN users ON users.id=files.owner WHERE part_shares.u=?`,
+    req.user.id,
+  ).map(partInfo);
+  res.json({
+    files: files.map((f) => ({
+      ...f,
+      parts: all("SELECT * FROM parts WHERE file=? ORDER BY first", f.id).map(partInfo),
+    })),
+    sharedWithMe,
+  });
+});
+
+// Delete an original (blocked if any of its parts is used in a workspace)
+app.delete("/api/library/:file", (req, res) => {
+  staff(req);
+  const f = get("SELECT * FROM files WHERE id=?", req.params.file);
+  check(f && (f.owner === req.user.id || admin(req)), "File not found.", 404);
+  check(
+    !get("SELECT 1 FROM workspace_parts JOIN parts ON parts.id=workspace_parts.part WHERE parts.file=?", f.id),
+    "Some parts of this file are used in workspaces. Remove them from those workspaces first.",
+    409,
+  );
+  run("DELETE FROM files WHERE id=?", f.id);
+  fs.rmSync(path.join(data, "library", String(f.id)), { recursive: true, force: true });
+  res.json({ ok: true });
+});
+
+// Process a page range into a new part
+app.post("/api/library/:file/parts", async (req, res) => {
+  staff(req);
+  const f = get("SELECT * FROM files WHERE id=?", req.params.file);
+  check(f && (f.owner === req.user.id || admin(req)), "File not found.", 404);
+  const title = clean(req.body?.title, 120);
+  const first = Number(req.body?.first), last = Number(req.body?.last);
+  check(Number.isInteger(first) && Number.isInteger(last) && first >= 1 && last >= first && last - first < 400,
+    "Check the page range.");
+  const id = Number(run("INSERT INTO parts(file,title,first,last,created) VALUES(?,?,?,?,?)",
+    f.id, title, first, last, Date.now()).lastInsertRowid);
+  const dir = partDir({ file: f.id, id });
+  fs.mkdirSync(dir, { recursive: true });
+  await startPart(f.path, dir, first, last, String(req.body?.model || "").slice(0, 120));
+  res.json({ id });
+});
+
+// Re-run processing for a part (e.g. after a failure)
+app.post("/api/library/parts/:part/process", async (req, res) => {
+  staff(req);
+  const p = ownPart(req);
+  await startPart(p.pdf, partDir(p), p.first, p.last, String(req.body?.model || "").slice(0, 120));
+  res.json({ ok: true });
+});
+
+// Delete a part (blocked if used in a workspace)
+app.delete("/api/library/parts/:part", (req, res) => {
+  staff(req);
+  const p = ownPart(req);
+  check(!get("SELECT 1 FROM workspace_parts WHERE part=?", p.id),
+    "This part is used in workspaces. Remove it from them first.", 409);
+  run("DELETE FROM parts WHERE id=?", p.id);
+  fs.rmSync(partDir(p), { recursive: true, force: true });
+  res.json({ ok: true });
+});
+
+// Share / unshare a part with a specific teacher
+app.post("/api/library/parts/:part/share", (req, res) => {
+  staff(req);
+  const p = ownPart(req);
+  const u = get("SELECT id, role FROM users WHERE id=?", Number(req.body?.u));
+  check(u && u.role !== "student" && u.id !== p.owner, "Choose a teacher.", 400);
+  run(req.body?.on ? "INSERT OR IGNORE INTO part_shares VALUES(?,?)" : "DELETE FROM part_shares WHERE part=? AND u=?",
+    p.id, u.id);
+  res.json({ ok: true });
+});
+
+// Add / remove a part in a workspace I manage
+app.post("/api/w/:id/parts", (req, res) => {
+  manage(req);
+  const pid = Number(req.body?.part);
+  const p = get("SELECT parts.*, files.owner FROM parts JOIN files ON files.id=parts.file WHERE parts.id=?", pid);
+  check(
+    p && (p.owner === req.user.id || admin(req) || get("SELECT 1 FROM part_shares WHERE part=? AND u=?", pid, req.user.id)),
+    "Part not found.", 404,
+  );
+  if (req.body?.on) check(partStatus(p).stage === "done", "This part hasn't finished processing.", 409);
+  run(req.body?.on ? "INSERT OR IGNORE INTO workspace_parts VALUES(?,?)" : "DELETE FROM workspace_parts WHERE w=? AND part=?",
+    req.workspace.id, pid);
+  res.json({ ok: true });
+});
 
 app.use(express.static(path.resolve(__dirname, "../frontend/dist")));
 app.use((e, req, res, next) => {
