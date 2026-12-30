@@ -9,8 +9,10 @@ FORMULA_PROMPT = ("Convert the formula in this image from a textbook to LaTeX. "
 
 
 def clean_latex(t):
-    t = re.sub(r"^```(?:latex)?|```$", "", t.strip()).strip()
-    t = re.sub(r"^\$\$|\$\$$|^\\\[|\\\]$|^\$|\$$", "", t).strip()
+    t = re.sub(r"```[a-zA-Z]*", "", t)                          # any ``` box, e.g. ```latex or ```markdown
+    t = re.sub(r"^\s*(latex|markdown|math)\s*\n", "", t, flags=re.I)  # a leftover label on its own line
+    t = re.sub(r"\$+|\\\[|\\\]|\\\(|\\\)", " ", t)              # every $, $$, \[ \] \( \) - we add our own later
+    t = re.sub(r"\s+", " ", t).strip()
     return re.sub(r"\\mathrm\s*\{([^{}]*)\}",
                   lambda m: "\\mathrm{" + re.sub(r"(?<=\w) (?=\w)", "", m.group(1)) + "}", t)
 

@@ -645,6 +645,15 @@ app.get("/api/w/:id/tree", (req, res) => {
   }));
 });
 
+app.get("/api/w/:id/figure/:part/:fig", (req, res) => {
+  check(/^FIG-\d+-[A-Z0-9]+$/.test(req.params.fig), "Figure not found.", 404);  // no odd file names
+  const p = linkedPart(req.workspace.id, req.params.part);
+  check(p, "Figure not found.", 404);
+  const file = path.join(partDir(p), "figures", req.params.fig + ".png");
+  check(fs.existsSync(file), "Figure not found.", 404);
+  res.sendFile(file);
+});
+
 app.use(express.static(path.resolve(__dirname, "../frontend/dist")));
 app.use((e, req, res, next) => {
   if (!e.codeHTTP) console.error("SERVER ERROR:", e);

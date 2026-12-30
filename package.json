@@ -15,13 +15,15 @@
     "@langchain/textsplitters": "^1.0.0",
     "chardet": "2.2.0",
     "express": "^5.1.0",
-    "mammoth": "1.11.0",
+    "mammoth": "^1.13.1",
     "pdfjs-dist": "^6.5.438"
   },
   "devDependencies": {
     "@phosphor-icons/react": "^2.1.7",
     "he": "^1.2.0",
     "i18next": "^25.0.0",
+    "katex": "^0.19.5",
+    "markdown-it": "^15.3.0",
     "postcss": "^8.5.0",
     "prettier": "^3.5.3",
     "react": "^18.3.1",

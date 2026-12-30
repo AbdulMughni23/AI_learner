@@ -10,6 +10,8 @@ def tidy_latex(t):
     t = re.sub(r"\s*([_^])\s*", r"\1", t)
     t = re.sub(r"(\\[a-zA-Z]+)\s+\{", r"\1{", t)
     t = re.sub(r"\}\s+\{", "}{", t)
+    t = t.replace("$", " ")  # stray $ inside a formula (OCR joined two formulas)
+    t = re.sub(r"\b(?:[A-Za-z] ){3,}[A-Za-z]\b", lambda m: m.group(0).replace(" ", ""), t)  # a c c e l -> accel
     return re.sub(r"\s{2,}", " ", t).strip()
 
 

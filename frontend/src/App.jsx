@@ -1,3 +1,6 @@
+import MarkdownIt from "markdown-it";
+import katex from "katex";
+import "katex/dist/katex.min.css";
 import { useEffect, useState, useRef } from "react";
 import {
   BookOpen,
@@ -23,7 +26,7 @@ import { ChatSidebarProvider } from "./components/WorkspaceChat/ChatContainer/Ch
 import SourcesSidebar from "./components/WorkspaceChat/ChatContainer/SourcesSidebar";
 import Citations from "./components/WorkspaceChat/ChatContainer/ChatHistory/Citation";
 const providers = {
-  
+  search: "Document search",
   ollama: "Ollama",
   openai: "OpenAI",
   openrouter: "OpenRouter",
@@ -46,6 +49,40 @@ const STAGE_TEXT = {
   chunks: "Making chunks and figures",
   embed: "Preparing search",
 };
+// Text with $...$, $$...$$, \(...\) or \[...\] maths rendered by KaTeX; everything else stays plain text
+function MathText({ text }) {
+  const parts = [];
+  const re = /\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)|\$([^$\n]+?)\$/g;
+  let last = 0, m, k = 0;
+  while ((m = re.exec(text))) {
+    if (m.index > last) parts.push(<span key={k++}>{text.slice(last, m.index)}</span>);
+    const display = m[1] !== undefined || m[2] !== undefined;
+    const tex = (m[1] ?? m[2] ?? m[3] ?? m[4]).replace(/\$/g, " ");  // stray $ inside maths breaks KaTeX
+    parts.push(
+      <span key={k++} dangerouslySetInnerHTML={{
+        __html: katex.renderToString(tex, { displayMode: display, throwOnError: false }),
+      }} />,
+    );
+    last = re.lastIndex;
+  }
+  if (last < text.length) parts.push(<span key={k++}>{text.slice(last)}</span>);
+  return <>{parts}</>;
+}
+
+const md = new MarkdownIt({ html: false, breaks: true });  // html:false = raw HTML is shown as text, never run
+const MATH = /\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)|\$([^$\n]+?)\$/g;
+// Markdown (bold, lists, headings) + KaTeX maths, for chat answers and worked solutions
+function RichText({ text }) {
+  const maths = [];
+  const kept = text.replace(MATH, (all, a, b, c, d) => {  // 1) set the maths aside
+    const tex = (a ?? b ?? c ?? d).replace(/\$/g, " ");
+    maths.push(katex.renderToString(tex, { displayMode: a !== undefined || b !== undefined, throwOnError: false }));
+    return `@@MATH${maths.length - 1}@@`;
+  });
+  const html = md.render(kept).replace(/@@MATH(\d+)@@/g, (_, i) => maths[Number(i)]);  // 2) Markdown, 3) maths back
+  return <div className="md" dangerouslySetInnerHTML={{ __html: html }} />;
+}
+
 function ProcessingOverlay({ doc }) {
   const s = doc.ingest;
   const [shown, setShown] = useState(0);
@@ -636,7 +673,7 @@ export default function App() {
                                 <summary>
                                   Worked solution (teachers only)
                                 </summary>
-                                <pre style={{ whiteSpace: "pre-wrap", fontSize: 13 }}>{q.solution}</pre>
+                                <div style={{ fontSize: 13 }}><RichText text={q.solution} /></div>
                               </details>
                             )}
                             <small>{q.source}</small>{" "}
@@ -797,7 +834,7 @@ export default function App() {
                       <ol>
                         {taking.questions.map((q, i) => (
                           <li key={i}>
-                            <strong>{q.question}</strong>
+                            <strong><MathText text={q.question} /></strong>
                             {q.options.map((o, j) => (
                               <label key={j} className="line" style={{ justifyContent: "flex-start", gap: 8 }}>
                                 <input
@@ -813,7 +850,7 @@ export default function App() {
                                     })
                                   }
                                 />
-                                {o}
+                                <MathText text={o} />
                                 {result && o === result.results[i].answer ? " ✔" : ""}
                               </label>
                             ))}
@@ -912,7 +949,22 @@ export default function App() {
                             <Books weight="duotone" />
                             Study
                           </div>
-                          <div className="answer">{answer || "Thinking…"}</div>
+                          <div className="answer">{answer ? <RichText text={answer} /> : "Thinking…"}</div>
+                          {sources?.some((s) => s.figures?.length) && (
+                            <div className="line" style={{ justifyContent: "flex-start", gap: 8, flexWrap: "wrap" }}>
+                              {sources.flatMap((s) =>
+                                (s.figures || []).map((f) => (
+                                  <a key={s.part + f} href={`/api/w/${id}/figure/${s.part}/${f}`} target="_blank" rel="noreferrer" title={f}>
+                                    <img
+                                      src={`/api/w/${id}/figure/${s.part}/${f}`}
+                                      alt={f}
+                                      style={{ height: 90, borderRadius: 6, border: "1px solid #444", background: "#fff" }}
+                                    />
+                                  </a>
+                                )),
+                              )}
+                            </div>
+                          )}
                           {sources?.length > 0 && (
                             <div className="refs">
                               <Citations sources={sources} />
@@ -1385,7 +1437,7 @@ export default function App() {
   );
 }
 function Settings({ w, submit, save, remove }) {
-    const [provider, set] = useState(w.provider === "search" ? "openrouter" : w.provider);
+    const [provider, set] = useState(w.provider);
   return (
     <form
       onSubmit={submit((data) =>

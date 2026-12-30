@@ -1,14 +1,17 @@
+import threading
+_load_lock = threading.Lock()  # load each model only once, even if two requests arrive together
 _models = {}
 
 
 def embedder(rt):
-    if "embed" not in _models:
-        import torch
-        from sentence_transformers import SentenceTransformer
-        dtype = torch.float16 if rt["device"] == "cuda" else torch.float32
-        m = SentenceTransformer("Qwen/Qwen3-Embedding-0.6B", device=rt["device"], model_kwargs={"torch_dtype": dtype})
-        m.max_seq_length = 1024
-        _models["embed"] = m
+    with _load_lock:
+        if "embed" not in _models:
+            import torch
+            from sentence_transformers import SentenceTransformer
+            dtype = torch.float16 if rt["device"] == "cuda" else torch.float32
+            m = SentenceTransformer("Qwen/Qwen3-Embedding-0.6B", device=rt["device"], model_kwargs={"dtype": dtype})
+            m.max_seq_length = 1024
+            _models["embed"] = m
     return _models["embed"]
 
 
@@ -24,22 +27,27 @@ TASK = "Given a student's question, judge whether this textbook passage helps an
 
 
 def reranker(rt):
-    if "rerank" not in _models:
-        import torch
-        from transformers import AutoModelForCausalLM, AutoTokenizer
-        dtype = torch.float16 if rt["device"] == "cuda" else torch.float32
-        tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-Reranker-0.6B", padding_side="left")
-        model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen3-Reranker-0.6B", torch_dtype=dtype).to(rt["device"]).eval()
-        _models["rerank"] = (tok, model, tok.convert_tokens_to_ids("yes"), tok.convert_tokens_to_ids("no"))
+    with _load_lock:
+        if "rerank" not in _models:
+            import torch
+            from transformers import AutoModelForCausalLM, AutoTokenizer
+            dtype = torch.float16 if rt["device"] == "cuda" else torch.float32
+            tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-Reranker-0.6B", padding_side="left")
+            model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen3-Reranker-0.6B", dtype=dtype).to(rt["device"]).eval()
+            _models["rerank"] = (tok, model, tok.convert_tokens_to_ids("yes"), tok.convert_tokens_to_ids("no"))
     return _models["rerank"]
 
 
-def rerank(q, docs, rt):
+def rerank(q, docs, rt, batch=5):
+    import numpy as np
     import torch
     tok, model, yes, no = reranker(rt)
     texts = [f"{PREFIX}<Instruct>: {TASK}\n<Query>: {q}\n<Document>: {d}{SUFFIX}" for d in docs]
-    inputs = tok(texts, padding=True, return_tensors="pt").to(rt["device"])
-    with torch.no_grad():
-        logits = model(**inputs).logits[:, -1, :]
-    pair = torch.stack([logits[:, no], logits[:, yes]], dim=1).float()
-    return torch.softmax(pair, dim=1)[:, 1].cpu().numpy()  # probability of "yes"
+    scores = []
+    for i in range(0, len(texts), batch):  # 5 at a time keeps GPU memory small
+        inputs = tok(texts[i:i + batch], padding=True, return_tensors="pt").to(rt["device"])
+        with torch.no_grad():
+            logits = model(**inputs, logits_to_keep=1).logits[:, -1, :]  # only the last word's prediction
+        pair = torch.stack([logits[:, no], logits[:, yes]], dim=1).float()
+        scores.extend(torch.softmax(pair, dim=1)[:, 1].cpu().tolist())
+    return np.array(scores)  # probability of "yes"

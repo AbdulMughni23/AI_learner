@@ -409,3 +409,19 @@ async def improve(req: ImproveRequest):
     if not out:
         raise HTTPException(502, "Local improver unavailable (is Ollama running?)")
     return {"text": out.strip()}
+
+
+from ingest.embed import reranker
+
+
+def _warm_up():  # load the search models in the background as soon as the service starts
+    try:
+        rt = runtime()
+        embedder(rt)
+        reranker(rt)
+        print("Search models ready")
+    except Exception as e:
+        print("Search model warm-up failed:", e)
+
+
+threading.Thread(target=_warm_up, daemon=True).start()
