@@ -1,4 +1,4 @@
-import json, os
+import json, os, re, io, base64
 from pathlib import Path
 
 import httpx
@@ -12,16 +12,19 @@ ROLES = json.loads((HERE / "roles.json").read_text())
 app = FastAPI()
 
 FORMAT = ('{"questions":[{"question":"...","options":["A","B","C","D"],'
-          '"answer":"exact text of the correct option","source":1}]}')
+          '"answer":"exact text of the correct option","source":1,"calc":""}]}')
 
 
 class Chunk(BaseModel):
-    id: int = 0
+    id: int | str = 0  # numbers for workspace uploads, "p<part>:<chunk>" for library chunks
     title: str
     text: str
 
 
 class QuizRequest(BaseModel):
+    context: str = ""
+    difficulty: str = "standard"
+    examples: list[str] = []
     model: str = ""
     chunks: list[Chunk]
     count: int = 3
@@ -40,7 +43,13 @@ from ingest.common import ask_openrouter  # cloud call + local fallback
 
 
 async def ask(role, messages, model=""):
-    text = await asyncio.to_thread(ask_openrouter, role, messages, 90, True, model or None)
+    if os.environ.get("SHOW_PROMPTS", "1") == "1":  # set SHOW_PROMPTS=0 in .env to hide
+        print("\n" + "=" * 30 + f" PROMPT ({role}) " + "=" * 30)
+        for m in messages:
+            content = m["content"] if isinstance(m["content"], str) else "[text + image]"
+            print(f"--- {m['role']} ---\n{content}")
+        print("=" * 80, flush=True)
+    text = await asyncio.to_thread(ask_openrouter, role, messages, 240, True, model or None)
     if not text:
         raise HTTPException(502, "Model unavailable (cloud and local)")
     return text
@@ -72,6 +81,126 @@ def check_quiz(data, n, count):
             problems.append(f"Q{i}: source must be a passage number from 1 to {n}")
     return problems
 
+import sympy
+from sympy.parsing.sympy_parser import parse_expr
+
+FUNCS = {"sqrt": sympy.sqrt, "sin": sympy.sin, "cos": sympy.cos, "tan": sympy.tan, "asin": sympy.asin,
+         "acos": sympy.acos, "atan": sympy.atan, "log": sympy.log, "ln": sympy.log, "exp": sympy.exp,
+         "pi": sympy.pi, "rad": lambda x: x * sympy.pi / 180}
+
+
+def calc_value(expr):
+    e = expr.replace("^", "**").strip()
+    rest = re.sub(r"\b(" + "|".join(FUNCS) + r")\b", "", e)
+    if len(e) > 300 or not re.fullmatch(r"[\d\s.+\-*/()eE,]*", rest):  # numbers and maths only
+        raise ValueError("calc may only contain numbers and maths functions")
+    value = parse_expr(e, local_dict=dict(FUNCS),
+                       global_dict={"Integer": sympy.Integer, "Float": sympy.Float, "Rational": sympy.Rational,
+                                    "Symbol": sympy.Symbol}).evalf()
+    return float(value)
+
+
+def answer_number(text):
+    t = str(text).replace("−", "-").replace("–", "-").translate(str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹⁻", "0123456789-"))
+    m = re.search(r"(-?\d+(?:\.\d+)?)(?:\s*(?:×|x|\*|\\times)\s*10\s*(?:\^|\*\*)?\s*\{?\s*(-?\d+)\s*\}?)?", t)
+    if not m:
+        return None
+    return float(m.group(1)) * (10 ** int(m.group(2)) if m.group(2) else 1)
+
+
+import math
+def close(a, b, tol=0.02):
+    return math.isclose(a, b, rel_tol=tol, abs_tol=0.0)  # relative only: works for 1e-27 and 1e27 alike
+
+
+def sympy_check(data):
+    problems = []
+    for i, q in enumerate(data["questions"], 1):
+        calc = str(q.get("calc") or "").strip()
+        if not calc:
+            continue
+        try:
+            value = calc_value(calc)
+        except Exception as e:
+            problems.append(f"Q{i}: calc could not be evaluated ({e})")
+            continue
+        got = answer_number(q["answer"])
+        print(f"  SymPy Q{i}: {calc} = {value:.4g}, marked answer: {q['answer']}")
+        if got is None:
+            problems.append(f"Q{i}: calc is set but the marked answer contains no number")
+        elif not close(value, got):
+            problems.append(f"Q{i}: the calculation gives {value:.4g}, but the marked answer is '{q['answer']}'. "
+                            "Fix the answer or the options")
+        else:
+            clash = [o for o in q["options"] if o != q["answer"] and (n := answer_number(o)) is not None and close(value, n, 0.005)]
+            if clash:
+                problems.append(f"Q{i}: another option ('{clash[0]}') also matches the correct value")
+            else:
+                q["_value"] = value  # remembered for the maths-model check
+    return problems
+
+
+CHECK_PROMPT = ("You check one multiple-choice question for students. Using the source material and correct subject "
+                "knowledge, decide: is the marked answer correct, is exactly one option correct, and is the question "
+                "clear and answerable without seeing the source material? "
+                'Reply with JSON only: {"ok": true or false, "reason": "short reason"}')
+
+
+def verdict(text):  # -> (True/False/None, reason)
+    try:
+        v = json.loads(text[text.index("{"): text.rindex("}") + 1])
+        return bool(v.get("ok")), str(v.get("reason", ""))
+    except Exception:
+        return None, "reply unreadable"
+
+
+MATH_PROMPT = ("Solve this problem step by step. Show the working clearly. "
+               "Put the final numerical answer (with its unit) in \\boxed{}.\n\n")
+
+
+def boxed_number(text):
+    boxes = re.findall(r"\\boxed\{((?:[^{}]|\{[^{}]*\})*)\}", text)
+    seg = boxes[-1] if boxes else next((l for l in reversed(text.strip().splitlines()) if re.search(r"\d", l)), "")
+    return answer_number(seg)
+
+
+async def check_one(q, chunks, model):
+    src = chunks[int(q["source"]) - 1]
+    base = (f"Source material:\n{src.text}\n\nQuestion: {q['question']}\n"
+            f"Options: {json.dumps(q['options'], ensure_ascii=False)}\nMarked answer: {q['answer']}")
+    calc = "_value" in q  # passed SymPy, so it's a calculation question
+    if calc:  # 1) local maths model: up to 3 independent tries
+        for attempt in range(1, 4):
+            sol = await asyncio.to_thread(ask_local, "math",
+                                          [{"role": "user", "content": MATH_PROMPT + q["question"]}], 180, 0.7)
+            got = boxed_number(sol) if sol else None
+            if got is not None and close(got, q["_value"]):
+                print(f"  Local maths solution matches on try {attempt} ({got:.4g})")
+                q["solution"], q["solved_by"] = sol.strip(), ROLES.get("math_local", "local")
+                return None
+            print(f"  Local maths try {attempt} gave {got}")
+        print("  Local maths model missed 3 times - asking the cloud model")
+    prompt = CHECK_PROMPT + (' Also include "steps": a clear step-by-step worked solution ending with the final answer.'
+                             if calc else "")
+    try:  # 2) cloud check (and steps for calculation questions)
+        text = await ask("checker", [{"role": "system", "content": prompt}, {"role": "user", "content": base}], model)
+    except HTTPException:
+        print("  Checker unavailable - question left unchecked")
+        return None
+    try:
+        v = json.loads(text[text.index("{"): text.rindex("}") + 1])
+    except Exception:
+        return "checker reply unreadable"
+    if not v.get("ok"):
+        return str(v.get("reason") or "rejected by checker")
+    if calc and v.get("steps"):
+        q["solution"], q["solved_by"] = str(v["steps"]), "cloud"
+    return None
+
+
+async def model_check(data, chunks, model):
+    results = await asyncio.gather(*(check_one(q, chunks, model) for q in data["questions"]))  # in parallel
+    return [f"Q{i}: {r}" for i, r in enumerate(results, 1) if r]
 
 async def generate(chunks, messages, count, model=""):
     for attempt in range(1, 4):
@@ -82,9 +211,14 @@ async def generate(chunks, messages, count, model=""):
         except Exception:
             problems = ["reply was not valid JSON"]
         if not problems:
+            problems = sympy_check(data)
+        if not problems:
+            problems = await model_check(data, chunks, model)
+        if not problems:
             for q in data["questions"]:
                 c = chunks[int(q["source"]) - 1]
                 q["source"], q["chunk"] = c.title, c.id
+                q.pop("_value", None)
             return data
         print(f"Attempt {attempt} failed:", problems)
         messages = messages + [
@@ -98,17 +232,37 @@ async def generate(chunks, messages, count, model=""):
 def health():
     return {"ok": True}
 
+LEVELS = {
+    "recall": "Recall: definitions, facts and key ideas.",
+    "standard": "Standard: apply one idea to a familiar situation. Include short calculations or worked "
+                "problems only if the subject normally uses them.",
+    "exam": "Exam: exam standard for the level in the course context. Multi-step reasoning, interpreting "
+            "data, graphs, diagrams or sources, unfamiliar contexts.",
+}
 
 @app.post("/quiz")
 async def quiz(req: QuizRequest):
     count = max(1, min(req.count, 10))
     avoid = "\n".join("- " + q for q in req.avoid) or "(none)"
+    examples = ("\nExample questions showing the style and level wanted (do NOT copy them):\n---\n"
+                + "\n---\n".join(req.examples[:8]) + "\n---\n") if req.examples else ""
     return await generate(req.chunks, [
         {"role": "system", "content":
-            f"Write {count} multiple-choice questions for a student, using ONLY the passages. "
-            "Every question must test something different, and must not repeat or closely "
-            f"resemble these existing questions:\n{avoid}\n"
-            f"Reply with JSON only, no other text: {FORMAT} where source is the passage number."},
+            f"You write {count} multiple-choice questions for students.\n"
+            + (f"Course context from the teacher (follow it closely):\n{req.context.strip()}\n" if req.context.strip() else "")
+            + "Base every question on the numbered source material, but write each question so it stands on its "
+            'own: NEVER mention "the passage", "the text", "the extract" or "according to".\n, "Put the options ONLY in the options list, never inside the question text.\n"'
+            f"Difficulty: {LEVELS.get(req.difficulty, LEVELS['standard'])}\n"
+            "Use a variety of question types that suit the subject (for example applying ideas, interpreting "
+            "data or sources, explaining why, spotting misconceptions, calculations where relevant).\n"
+            "Wrong options must be plausible, built from typical student mistakes and misconceptions in this "
+            "subject. Exactly one option is correct.\n"
+            f"Each question must test something different and must not repeat or closely resemble these:\n{avoid}\n"
+            f"{examples}"
+            f"Reply with JSON only, no other text: {FORMAT} where source is the number of the source material used."
+            "If the correct answer is a number, set calc to a plain arithmetic expression that computes it from the "
+            "values in the question (numbers, + - * / ** ( ), sqrt, sin, cos, tan, asin, acos, atan, log, exp, pi; "
+            "use rad(x) for degrees), giving the value in the SAME unit as the answer option. Otherwise set calc to \"\".\n"},
         {"role": "user", "content": passages(req.chunks)},
     ], count, req.model)
 
@@ -120,7 +274,10 @@ async def edit(req: EditRequest):
         {"role": "system", "content":
             "You edit one quiz question for a teacher. Apply the teacher's instruction, "
             "use ONLY the passage, and keep exactly 4 different options with one correct answer. "
-            f"Reply with JSON only, no other text: {FORMAT} with exactly one question and source 1."},
+            f"Reply with JSON only, no other text: {FORMAT} with exactly one question and source 1."
+            "If the correct answer is a number, set calc to a plain arithmetic expression that computes it from the "
+            "values in the question (numbers, + - * / ** ( ), sqrt, sin, cos, tan, asin, acos, atan, log, exp, pi; "
+            "use rad(x) for degrees), giving the value in the SAME unit as the answer option. Otherwise set calc to \"\".\n"},
         {"role": "user", "content":
             f"Passage [1]:\n{req.chunk.text}\n\nCurrent question:\n{json.dumps(current)}\n\n"
             f"Teacher's instruction: {req.instruction}"},
@@ -229,3 +386,26 @@ def search(req: SearchRequest):
         out.append({"part": pid, "chunk": c["id"], "score": round(float(s), 3), "path": c["path"], "box": c["box"],
                     "page": c["page"], "text": c["text"], "figures": c["figures"], "mentions": c["mentions"]})
     return out
+
+from ingest.common import ask_local
+
+IMPROVE_PROMPT = ("Rewrite the teacher's notes into clear, concise instructions for an AI that writes quiz "
+                  "questions. Keep every detail the teacher gave (subject, level, country, exam board, style, "
+                  "topics). Do not add requirements the teacher did not ask for. "
+                  "Reply with the improved instructions only, at most 120 words.")
+
+
+class ImproveRequest(BaseModel):
+    text: str
+
+
+@app.post("/improve")
+async def improve(req: ImproveRequest):
+    text = req.text.strip()[:1500]
+    if not text:
+        raise HTTPException(400, "Nothing to improve")
+    out = await asyncio.to_thread(ask_local, "improver",
+                                  [{"role": "system", "content": IMPROVE_PROMPT}, {"role": "user", "content": text}], 120)
+    if not out:
+        raise HTTPException(502, "Local improver unavailable (is Ollama running?)")
+    return {"text": out.strip()}

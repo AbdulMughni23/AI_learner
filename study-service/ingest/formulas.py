@@ -4,7 +4,7 @@ import httpx
 from .common import ROLES, OLLAMA_URL, ask_openrouter
 import threading
 
-FORMULA_PROMPT = ("Convert the formula in this image from a physics textbook to LaTeX. "
+FORMULA_PROMPT = ("Convert the formula in this image from a textbook to LaTeX. "
                   "Reply with the LaTeX only: no $$, no \\[ \\], no explanation. Keep units and symbols exactly as shown.")
 
 

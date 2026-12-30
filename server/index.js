@@ -270,47 +270,120 @@ async function study(route, body) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
-      signal: AbortSignal.timeout(120000),
+      signal: AbortSignal.timeout(1500000),  // 25 min: reasoning models think longer on hard questions
     },
   ).catch(() => null);
   check(r?.ok, "Study service could not make the question. Try again.", 502);
   return r.json();
 }
+
+const SKIP_BOXES = ["objectives", "questions", "command_word"];
+function linkedPart(w, partId) {
+  return get(
+    "SELECT parts.id, parts.file FROM workspace_parts JOIN parts ON parts.id=workspace_parts.part WHERE workspace_parts.w=? AND parts.id=?",
+    w, Number(partId),
+  );
+}
+function quizChunks(w, source, limit = 10) {
+  const out = [];
+  const docIds = Array.isArray(source?.docs) ? source.docs.map(Number).filter(Boolean).slice(0, 50) : [];
+  if (source?.part) {
+    const p = linkedPart(w, source.part);
+    check(p, "That library part isn't in this workspace.", 404);
+    let chunks = [];
+    try { chunks = JSON.parse(fs.readFileSync(path.join(partDir(p), "chunks.json"), "utf8")); } catch {}
+    const scope = String(source.path || "");
+    chunks = chunks.filter((c) =>
+      (!scope || c.path.join(" › ").startsWith(scope)) &&
+      !SKIP_BOXES.includes(c.box) &&
+      !c.path.some((t) => /^exam-style/i.test(t)) &&
+      c.words >= 30);
+    // spread picks across subsections: one from each in turn
+    const groups = {};
+    for (const c of chunks) (groups[c.path.join(" › ")] ||= []).push(c);
+    const lists = Object.values(groups).map((g) => g.sort(() => Math.random() - 0.5)).sort(() => Math.random() - 0.5);
+    const want = docIds.length ? Math.ceil(limit / 2) : limit;
+    while (out.length < want && lists.some((l) => l.length))
+      for (const l of lists)
+        if (l.length && out.length < want) {
+          const c = l.pop();
+          out.push({ id: `p${p.id}:${c.id}`, title: c.path.slice(2).join(" › ") || c.path.join(" › "), text: c.text });
+        }
+  }
+  if (docIds.length ||  !source?.part) {
+    const rest = limit - out.length;
+    const rows = docIds.length
+      ? all(`SELECT chunks.rowid AS id, docs.name AS title, text FROM chunks JOIN docs ON docs.id=chunks.doc
+             WHERE docs.w=? AND docs.id IN (${docIds.map(() => "?").join(",")}) ORDER BY random() LIMIT ?`, w, ...docIds, rest)
+      : all("SELECT chunks.rowid AS id, docs.name AS title, text FROM chunks JOIN docs ON docs.id=chunks.doc WHERE docs.w=? ORDER BY random() LIMIT ?", w, rest);
+    out.push(...rows);
+  }
+  return out;
+}
+
+// The book's own questions (Questions boxes, Exam-style questions) as style examples
+function quizExamples(w, source) {
+  if (!source?.part) return [];
+  const p = linkedPart(w, source.part);
+  if (!p) return [];
+  let chunks = [];
+  try { chunks = JSON.parse(fs.readFileSync(path.join(partDir(p), "chunks.json"), "utf8")); } catch {}
+  const isQ = (c) => c.box === "questions" || c.path.some((t) => /^exam-style/i.test(t));
+  const scope = String(source.path || "");
+  let pool = chunks.filter((c) => isQ(c) && (!scope || c.path.join(" › ").startsWith(scope)));
+  if (!pool.length) pool = chunks.filter(isQ);  // none in this section: use the whole part's
+  return pool.sort(() => Math.random() - 0.5).slice(0, 3)
+    .map((c) => c.text.split("\n\n").slice(1).join("\n\n").slice(0, 800));
+}
+
 app.post("/api/w/:id/quiz", async (req, res) => {
   manage(req);
   const count = Math.max(1, Math.min(Number(req.body?.count) || 3, 10));
   const avoid = (Array.isArray(req.body?.avoid) ? req.body.avoid : [])
     .slice(0, 30)
     .map((q) => String(q).slice(0, 500));
-  const chunks = all(
-    "SELECT chunks.rowid AS id, docs.name AS title, text FROM chunks JOIN docs ON docs.id=chunks.doc WHERE docs.w=? ORDER BY random() LIMIT 8",
-    req.workspace.id,
-  );
+  const chunks = quizChunks(req.workspace.id, req.body?.source || null);
   check(chunks.length, "Upload a document first.", 422);
-  res.json(await study("/quiz", { chunks, count, avoid, model: req.workspace.provider === "openrouter" ? req.workspace.model : "" }));
+    const src = req.body?.source || {};
+  const difficulty = ["recall", "standard", "exam"].includes(src.difficulty) ? src.difficulty : "standard";
+  const examples = [
+    ...quizExamples(req.workspace.id, src),
+    ...String(src.examples || "").split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean).slice(0, 5).map((s) => s.slice(0, 800)),
+  ];
+  res.json(await study("/quiz", {
+    chunks, count, avoid, difficulty, examples,
+    context: String(src.context || "").slice(0, 1500),
+    model: req.workspace.provider === "openrouter" ? req.workspace.model : "",
+  }));
 });
+
+app.post("/api/w/:id/quiz/improve", async (req, res) => {
+  manage(req);
+  res.json(await study("/improve", { text: clean(req.body?.text, 1500) }));
+});
+
 app.post("/api/w/:id/quiz/edit", async (req, res) => {
   manage(req);
   const q = req.body?.question || {};
   // The passage must belong to THIS workspace
-  const chunk = get(
-    "SELECT chunks.rowid AS id, docs.name AS title, text FROM chunks JOIN docs ON docs.id=chunks.doc WHERE chunks.rowid=? AND docs.w=?",
-    Number(q.chunk),
-    req.workspace.id,
-  );
-  check(chunk, "Source passage not found.", 404);
-  res.json(
-    await study("/quiz/edit", {
-      chunk,
-      model: req.workspace.provider === "openrouter" ? req.workspace.model : "",
-      question: {
-        question: String(q.question || "").slice(0, 1000),
-        options: (Array.isArray(q.options) ? q.options : []).slice(0, 4).map((o) => String(o).slice(0, 300)),
-        answer: String(q.answer || "").slice(0, 300),
-      },
-      instruction: clean(req.body?.instruction, 500),
-    }),
-  );
+    const ref = String(q.chunk ?? "");
+  const m = ref.match(/^p(\d+):(\d+)$/);
+  let chunk;
+  if (m) {  // library chunk: the part must be in THIS workspace
+    const p = linkedPart(req.workspace.id, m[1]);
+    check(p, "Source passage not found.", 404);
+    let list = [];
+    try { list = JSON.parse(fs.readFileSync(path.join(partDir(p), "chunks.json"), "utf8")); } catch {}
+    const c = list.find((x) => x.id === Number(m[2]));
+    check(c, "Source passage not found.", 404);
+    chunk = { id: ref, title: c.path.slice(2).join(" › "), text: c.text };
+  } else {  // workspace upload chunk (old style)
+    chunk = get(
+      "SELECT chunks.rowid AS id, docs.name AS title, text FROM chunks JOIN docs ON docs.id=chunks.doc WHERE chunks.rowid=? AND docs.w=?",
+      Number(ref), req.workspace.id,
+    );
+    check(chunk, "Source passage not found.", 404);
+  }
 });
 
 function checkQuestions(qs) {
@@ -325,7 +398,7 @@ function checkQuestions(qs) {
       `Question ${i + 1} needs 4 different options.`,
     );
     check(options.includes(answer), `Question ${i + 1}: pick the correct answer.`);
-    return { question, options, answer, source: String(q.source || "").slice(0, 180), chunk: Number(q.chunk) || 0 };
+    return { question, options, answer, source: String(q.source || "").slice(0, 180), chunk: /^p\d+:\d+$/.test(String(q.chunk)) ? String(q.chunk) : Number(q.chunk) || 0, solution: String(q.solution || "").slice(0, 6000), solved_by: String(q.solved_by || "").slice(0, 80), };
   });
 }
 app.get("/api/w/:id/quizzes", (req, res) => {
@@ -549,6 +622,27 @@ app.post("/api/w/:id/parts", (req, res) => {
   run(req.body?.on ? "INSERT OR IGNORE INTO workspace_parts VALUES(?,?)" : "DELETE FROM workspace_parts WHERE w=? AND part=?",
     req.workspace.id, pid);
   res.json({ ok: true });
+});
+
+// Heading tree of each library part in this workspace (headings only, no text)
+app.get("/api/w/:id/tree", (req, res) => {
+  const parts = all(
+    "SELECT parts.id, parts.file, parts.title FROM workspace_parts JOIN parts ON parts.id=workspace_parts.part WHERE workspace_parts.w=?",
+    req.workspace.id,
+  );
+  res.json(parts.map((p) => {
+    let tree = [];
+    try { tree = JSON.parse(fs.readFileSync(path.join(partDir(p), "tree.json"), "utf8")); } catch {}
+    let stack = [];
+    return {
+      part: p.id,
+      title: p.title,
+      nodes: tree.map((n) => {
+        stack = [...stack.slice(0, n.level - 1), n.title];  // same heading path as the chunks
+        return { level: n.level, title: n.title, page: n.page, path: stack.join(" › ") };
+      }),
+    };
+  }));
 });
 
 app.use(express.static(path.resolve(__dirname, "../frontend/dist")));

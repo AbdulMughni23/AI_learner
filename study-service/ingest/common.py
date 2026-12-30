@@ -38,7 +38,7 @@ def free_gpu():
         pass
 
 
-def ask_local(role, messages, timeout=600):
+def ask_local(role, messages, timeout=600, temperature=0):
     model = ROLES.get(role + "_local")
     if not model:
         return ""
@@ -54,7 +54,7 @@ def ask_local(role, messages, timeout=600):
     try:
         r = httpx.post(OLLAMA_URL + "/api/chat", timeout=timeout, json={
             "model": model, "messages": msgs, "stream": False, "think": False,
-            "options": {"temperature": 0, "num_ctx": 16384}})  # room for a batch of 80 headings
+            "options": {"temperature": temperature, "num_ctx": 16384}})  # room for a batch of 80 headings
         if r.status_code == 200:
             print(f"  (answered by local {model})")
             return r.json()["message"]["content"]

@@ -31,20 +31,22 @@ function keywordSearch(w, q) {
   }));
 }
 
-async function search(w, q) {
+async function search(w, q, scope) {
   const parts = all(
     "SELECT parts.id, parts.file FROM workspace_parts JOIN parts ON parts.id=workspace_parts.part WHERE workspace_parts.w=?",
     w,
   );
-  if (!parts.length) return keywordSearch(w, q);  // no library parts: old keyword search
+  const only = scope?.part ? parts.filter((p) => p.id === Number(scope.part)) : parts;  // only if linked here
+  if (!only.length) return keywordSearch(w, q);  // no library parts: old keyword search
   const r = await fetch(STUDY + "/search", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       query: q,
       // only the parts linked to THIS workspace: access is decided here, in Node
-      parts: parts.map((p) => ({ id: p.id, dir: path.join(data, "library", String(p.file), "parts", String(p.id)) })),
+      parts: only.map((p) => ({ id: p.id, dir: path.join(data, "library", String(p.file), "parts", String(p.id)) })),
       top: 5,
+      scope: scope?.part ? String(scope.path || "").slice(0, 500) : "",
       min_score: 0.3,
     }),
     signal: AbortSignal.timeout(60000),
@@ -121,18 +123,10 @@ async function streamChatWithWorkspace(req, res) {
       "Response mode changed. Reload before sending.",
       409,
     );
-  const sources = await search(w.id, q);
+  const sources = await search(w.id, q, req.body.scope);
   const cloud = CLOUD[w.provider];
   if (cloud)
     check(process.env[cloud.key], "Set " + cloud.key + " on the server and restart.", 409);
-
-  // const cloud = w.provider === "openai";
-  // if (cloud)
-  //   check(
-  //     process.env.OPENAI_API_KEY,
-  //     "Set OPENAI_API_KEY on the server and restart.",
-  //     409,
-  //   );
   const context = sources
     .map((s, i) => "[" + (i + 1) + "] " + s.title + "\n" + s.text)
     .join("\n\n");

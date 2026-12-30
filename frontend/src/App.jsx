@@ -146,7 +146,14 @@ export default function App() {
     [taking, setTaking] = useState(null),
     [picks, setPicks] = useState([]),
     [result, setResult] = useState(null),
-    [library, setLibrary] = useState(null);
+    [library, setLibrary] = useState(null),
+    [outline, setOutline] = useState([]),
+    [scope, setScope] = useState(null),
+    [qPart, setQPart] = useState(null),
+    [qDocs, setQDocs] = useState([]),
+    [qLevel, setQLevel] = useState("standard"),
+    [qExamples, setQExamples] = useState(""),
+    [qContext, setQContext] = useState("");
     
   const end = useRef(),
     input = useRef();
@@ -223,6 +230,15 @@ export default function App() {
     const t = setInterval(() => loadLibrary().catch(() => {}), 2000);
     return () => clearInterval(t);
   }, [!!libProcessing]);
+  useEffect(() => {
+    setScope(null);
+    setQPart(null);
+    try { setQContext(localStorage.getItem("quizContext:" + id) || ""); } catch { setQContext(""); }
+    setQDocs([]);
+    if (!id) return setOutline([]);
+    api("w/" + id + "/tree").then(setOutline).catch(() => setOutline([]));
+  }, [id, detail?.parts?.length]);
+
 
   const saveQuiz = (approved) =>
   run(async () => {
@@ -230,6 +246,13 @@ export default function App() {
     setQuizId(d.id);
     setSaved(await api(base + "/quizzes"));
   });
+
+  const quizSource = () => ({ part: qPart?.part, path: qPart?.path, docs: qDocs, difficulty: qLevel, examples: qExamples, context: qContext });
+
+  const saveContext = (v) => {
+    setQContext(v);
+    try { localStorage.setItem("quizContext:" + id, v); } catch {}
+  };
 
   useEffect(() => {
     const escape = (e) => {
@@ -287,7 +310,7 @@ export default function App() {
     let answer = "";
     const sources = await api(
       base + "/chat",
-      { q, provider: w.provider },
+      { q, provider: w.provider, scope },
       "POST",
       (text) => {
         answer += text;
@@ -468,7 +491,7 @@ export default function App() {
             {newButton}
           </section>
                 ) : view === "quiz" ? (
-          <section className="column">
+          <section className="column" style={{ minHeight: 0 }}>
             <div className="scroll">
               <div style={{ maxWidth: 820, width: "100%", margin: "0 auto", padding: "32px 4%" }}>
                 <h2>Quiz</h2>
@@ -519,7 +542,7 @@ export default function App() {
                       className="primary"
                       onClick={() =>
                         run(async () => {
-                          const d = await api(base + "/quiz", { count });
+                          const d = await api(base + "/quiz", { count, source: quizSource() });
                           setQuiz(d.questions);
                           setEditing(-1);
                           setQuizId(0);
@@ -527,16 +550,13 @@ export default function App() {
                         })
                       }
                     >
-                      Generate
+                      {busy ? "Writing questions…" : "Generate"}
                     </button>
                     {quiz.length > 0 && (
                       <button
                         onClick={() =>
                           run(async () => {
-                            const d = await api(base + "/quiz", {
-                              count,
-                              avoid: quiz.map((x) => x.question),
-                            });
+                            const d = await api(base + "/quiz", { count, avoid: quiz.map((x) => x.question), source: quizSource() });
                             setQuiz([...quiz, ...d.questions]);
                           })
                         }
@@ -611,6 +631,14 @@ export default function App() {
                                 </li>
                               ))}
                             </ul>
+                            {q.solution && (
+                              <details>
+                                <summary>
+                                  Worked solution (teachers only)
+                                </summary>
+                                <pre style={{ whiteSpace: "pre-wrap", fontSize: 13 }}>{q.solution}</pre>
+                              </details>
+                            )}
                             <small>{q.source}</small>{" "}
                             <button onClick={() => { setInstruction(""); setEditing(i); }}>Edit</button>{" "}
                             <button
@@ -619,6 +647,7 @@ export default function App() {
                                   const d = await api(base + "/quiz", {
                                     count: 1,
                                     avoid: quiz.map((x) => x.question),
+                                    source: quizSource()
                                   });
                                   update(i, d.questions[0]);
                                 })
@@ -631,6 +660,97 @@ export default function App() {
                       </li>
                     ))}
                   </ol>
+                  <fieldset style={{ border: "1px solid #444", borderRadius: 8, padding: 10, margin: "10px 0" }}>
+                    <legend>Questions from</legend>
+                    {outline.length > 0 && (
+                      <label>
+                        Textbook section{" "}
+                        <select
+                          value={qPart ? qPart.part + "|" + qPart.path : ""}
+                          onChange={(e) => {
+                            const v = e.target.value;
+                            if (!v) return setQPart(null);
+                            const i = v.indexOf("|");
+                            setQPart({ part: Number(v.slice(0, i)), path: v.slice(i + 1) });
+                          }}
+                        >
+                          <option value="">— none —</option>
+                          {outline.map((o) => (
+                            <optgroup key={o.part} label={o.title}>
+                              <option value={o.part + "|"}>Whole part</option>
+                              {o.nodes
+                                .filter((n) => n.level >= 2 && n.level <= 4)
+                                .map((n, i) => (
+                                  <option key={i} value={o.part + "|" + n.path}>
+                                    {"\u00A0\u00A0\u00A0".repeat(n.level - 2) + n.title}
+                                  </option>
+                                ))}
+                            </optgroup>
+                          ))}
+                        </select>
+                      </label>
+                    )}
+                    {detail.docs.length > 0 && (
+                      <div>
+                        <small>Workspace uploads: </small>
+                        {detail.docs.map((d) => (
+                          <label key={d.id} style={{ display: "inline-flex", gap: 4, marginRight: 10 }}>
+                            <input
+                              type="checkbox"
+                              checked={qDocs.includes(d.id)}
+                              onChange={(e) =>
+                                setQDocs(e.target.checked ? [...qDocs, d.id] : qDocs.filter((x) => x !== d.id))
+                              }
+                            />
+                            {d.name}
+                          </label>
+                        ))}
+                      </div>
+                    )}
+                    {!qPart && !qDocs.length && (
+                      <small>Nothing chosen: questions come from random workspace uploads.</small>
+                    )}
+                    <label>
+                      Course context (subject, level, exam board, style)
+                      <textarea
+                        rows={3}
+                        style={{ border: "1px solid #999", borderRadius: 8, padding: 8, background: "#fff", color: "#111" }}
+                        placeholder="e.g. UK A-level Physics, Year 12. Include numerical questions with SI units."
+                        value={qContext}
+                        onChange={(e) => saveContext(e.target.value)}
+                      />
+                    </label>
+                    <button
+                      type="button"
+                      disabled={!qContext.trim()}
+                      onClick={() =>
+                        run(async () => {
+                          const d = await api(base + "/quiz/improve", { text: qContext });
+                          saveContext(d.text);
+                        })
+                      }
+                    >
+                      Improve with AI
+                    </button>
+                      <label>
+                        Difficulty{" "}
+                        <select value={qLevel} onChange={(e) => setQLevel(e.target.value)}>
+                          <option value="recall">Recall: facts and definitions</option>
+                          <option value="standard">Standard: apply one idea, simple calculations</option>
+                          <option value="exam">Exam: multi-step, graphs, unfamiliar contexts</option>
+                        </select>
+                      </label>
+                      <label>
+                        Your example questions (optional)
+                        <textarea
+                          rows={3}
+                          style={{ border: "1px solid #999", borderRadius: 8, padding: 8, background: "#fff", color: "#111" }}
+                          placeholder="Paste questions you like, separated by a blank line"
+                          value={qExamples}
+                          onChange={(e) => setQExamples(e.target.value)}
+                        />
+                      </label>
+                  </fieldset>
                   {quiz.length > 0 && (
                     <div className="line">
                       <input
@@ -723,12 +843,38 @@ export default function App() {
               </div>
             </div>
           </section>
-
-
-
         ) : (
           <ChatSidebarProvider key={id + "-" + !!detail.history.length}>
             <div className="chat">
+              {outline.length > 0 && (
+                <aside className="outline">
+                  <div className="eyebrow">Chapters</div>
+                  <button
+                    className={"row " + (!scope ? "selected" : "")}
+                    onClick={() => setScope(null)}
+                  >
+                    Whole workspace
+                  </button>
+                  {outline.map((o) => (
+                    <div key={o.part}>
+                      <small>{o.title}</small>
+                      {o.nodes
+                        .filter((n) => n.level >= 2 && n.level <= 4)
+                        .map((n, i) => (
+                          <button
+                            key={i}
+                            className={"row " + (scope?.part === o.part && scope.path === n.path ? "selected" : "")}
+                            style={{ paddingLeft: 8 + (n.level - 2) * 14 }}
+                            title={n.path}
+                            onClick={() => setScope({ part: o.part, path: n.path, title: n.title })}
+                          >
+                            {n.title}
+                          </button>
+                        ))}
+                    </div>
+                  ))}
+                </aside>
+              )}
               <section className="column">
                 <div className="scroll">
                   <div className="thread">

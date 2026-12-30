@@ -502,3 +502,19 @@ input[type="checkbox"] {
   border-radius: 6px;
   transition: width 0.25s linear;
 }
+
+.outline {
+  width: 260px;
+  flex: none;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  padding: 16px 10px;
+}
+.outline .row {
+  width: 100%;
+  text-align: left;
+  font-size: 13px;
+}
+@media (max-width: 800px) {
+  .outline { display: none; }
+}
