@@ -24,6 +24,11 @@ def make_chunks(out, doc, tree, formula_latex):
     fig_dir = out / "figures"
     fig_dir.mkdir(exist_ok=True)
     used, letters, chunks = set(), {}, []
+    fe = out / "figure_edits.json"
+    fedits = json.loads(fe.read_text(encoding="utf-8")) if fe.exists() else {}
+    removed, captions, fig_index = set(fedits.get("remove", [])), fedits.get("captions", {}), []
+    fr = out / "formula_removed.json"
+    not_formulas = set(json.loads(fr.read_text(encoding="utf-8"))) if fr.exists() else set()
 
     def save_figure(ref, page, caption):
         m = FIG_LETTER.match(caption)
@@ -66,13 +71,20 @@ def make_chunks(out, doc, tree, formula_latex):
             lines, figs, words, page = [], [], 0, None
             for b in part["blocks"]:
                 if b["kind"] == "formula":
+                    if b["ref"] in not_formulas:  # teacher marked it "not a formula": leave it out
+                        continue
                     line = "$$" + tidy_latex(formula_latex.get(b["ref"], b["text"])) + "$$"
                 elif b["kind"] == "picture":
-                    fid, letter = save_figure(b["ref"], b["page"], b["text"])
+                    caption = captions.get(b["ref"], b["text"])
+                    fid, letter = save_figure(b["ref"], b["page"], caption)
+                    fig_index.append({"ref": b["ref"], "id": fid, "page": b["page"], "caption": caption,
+                                      "removed": b["ref"] in removed})
+                    if b["ref"] in removed:  # teacher removed it: keep the file for Review, leave it out of the chunks
+                        continue
                     if letter:
                         letters[section][letter] = fid
                     figs.append(fid)
-                    line = f"[{fid}: {tidy_caption(b['text']) or 'figure'}]"
+                    line = f"[{fid}: {tidy_caption(caption) or 'figure'}]"
                 elif b["kind"] == "table":
                     try:
                         md = RefItem(cref=b["ref"]).resolve(doc).export_to_markdown(doc)
@@ -96,5 +108,6 @@ def make_chunks(out, doc, tree, formula_latex):
             fid = letters.get(c["section"], {}).get(letter)
             if fid and fid not in c["figures"] and fid not in c["mentions"]:
                 c["mentions"].append(fid)
+    (out / "figures_index.json").write_text(json.dumps(fig_index, ensure_ascii=False), encoding="utf-8")
     (out / "chunks.json").write_text(json.dumps(chunks, indent=1, ensure_ascii=False), encoding="utf-8")
     return chunks

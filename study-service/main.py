@@ -292,6 +292,7 @@ _ingest_lock = threading.Lock()  # one document at a time (GPU)
 
 
 class IngestRequest(BaseModel):
+    start: str = "parse"
     pdf: str
     out: str
     first: int | None = None
@@ -317,7 +318,7 @@ def start_ingest(req: IngestRequest):
 
     def work():
         try:
-            ingest_run(pdf, out, pages, req.model)
+            ingest_run(pdf, out, pages, req.model, req.start if req.start in ("parse", "rebuild") else "parse")
         except Exception as e:
             print("Ingest failed:", e)
         finally:

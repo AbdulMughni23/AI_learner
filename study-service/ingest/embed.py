@@ -9,7 +9,10 @@ def embedder(rt):
             import torch
             from sentence_transformers import SentenceTransformer
             dtype = torch.float16 if rt["device"] == "cuda" else torch.float32
-            m = SentenceTransformer("Qwen/Qwen3-Embedding-0.6B", device=rt["device"], model_kwargs={"dtype": dtype})
+            try:  # from the PC first: no online version check (slow internet)
+                m = SentenceTransformer("Qwen/Qwen3-Embedding-0.6B", device=rt["device"], model_kwargs={"dtype": dtype}, local_files_only=True)
+            except Exception:  # not downloaded yet: fetch it once
+                m = SentenceTransformer("Qwen/Qwen3-Embedding-0.6B", device=rt["device"], model_kwargs={"dtype": dtype})
             m.max_seq_length = 1024
             _models["embed"] = m
     return _models["embed"]
@@ -32,8 +35,13 @@ def reranker(rt):
             import torch
             from transformers import AutoModelForCausalLM, AutoTokenizer
             dtype = torch.float16 if rt["device"] == "cuda" else torch.float32
-            tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-Reranker-0.6B", padding_side="left")
-            model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen3-Reranker-0.6B", dtype=dtype).to(rt["device"]).eval()
+            try:  # from the PC first
+                tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-Reranker-0.6B", padding_side="left", local_files_only=True)
+                model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen3-Reranker-0.6B", dtype=dtype, local_files_only=True)
+            except Exception:  # not downloaded yet
+                tok = AutoTokenizer.from_pretrained("Qwen/Qwen3-Reranker-0.6B", padding_side="left")
+                model = AutoModelForCausalLM.from_pretrained("Qwen/Qwen3-Reranker-0.6B", dtype=dtype)
+            model = model.to(rt["device"]).eval().to(rt["device"]).eval()
             _models["rerank"] = (tok, model, tok.convert_tokens_to_ids("yes"), tok.convert_tokens_to_ids("no"))
     return _models["rerank"]
 

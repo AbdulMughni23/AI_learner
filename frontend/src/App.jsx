@@ -83,6 +83,265 @@ function RichText({ text }) {
   return <div className="md" dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
+const BOX_TYPES = ["objectives", "learning_tip", "questions", "key_definitions", "investigation",
+  "investigation_title", "worked_example", "activity", "command_word", "term", "other_box"];
+const roleOf = (d) => (d.level ? "L" + d.level : "box:" + d.box);
+
+function ReviewTree({ part, run, done }) {
+  const [heads, setHeads] = useState(null);
+  const [edits, setEdits] = useState({});
+  const [open, setOpen] = useState(() => new Set());
+  const toggle = (id) => setOpen((s) => { const n = new Set(s); n.has(id) ? n.delete(id) : n.add(id); return n; });
+  useEffect(() => {
+    api("library/parts/" + part.id + "/headings").then((d) => {
+      setHeads(d.headings);
+      setEdits(d.edits || {});
+    });
+  }, [part.id]);
+  if (!heads) return <p>Loading…</p>;
+  if (!heads.length) return <p>Click <b>Rebuild</b> on this part once, then open Review again.</p>;
+
+  const change = (id, patch) =>
+    setEdits((all) => {
+      const e = { ...(all[id] || {}), ...patch };
+      Object.keys(e).forEach((k) => e[k] === undefined && delete e[k]);
+      const next = { ...all, [id]: e };
+      if (!Object.keys(e).length) delete next[id];
+      return next;
+    });
+
+  return (
+    <>
+      <p>
+        <b>{part.title}</b>: change a heading's role or name, then <b>Save &amp; rebuild</b>. The AI's choice is shown in grey.
+      </p>
+      {heads.map((h) => {
+        const e = edits[h.id] || {};
+        const role = e.level ? "L" + e.level : e.box ? "box:" + e.box : roleOf(h.ai);
+        const level = role.startsWith("L") ? Number(role.slice(1)) : 5;
+        return (
+          <div key={h.id}>
+            {h.ai.missing_section && (
+              <div className="line" style={{ marginLeft: 2 * 16, gap: 6 }}>
+                <small>New section (AI suggested):</small>
+                <input
+                  className="grow"
+                  value={e.section_title ?? h.ai.missing_section}
+                  onChange={(ev) =>
+                    change(h.id, { section_title: ev.target.value === h.ai.missing_section ? undefined : ev.target.value })
+                  }
+                />
+              </div>
+            )}
+            <div className="line" style={{ marginLeft: (Math.min(level, 5) - 1) * 16, gap: 6 }}>
+              <button
+                aria-label="Show what is under this heading"
+                style={{ width: 22, flex: "none", padding: 0 }}
+                onClick={() => toggle(h.id)}
+              >
+                {open.has(h.id) ? "▾" : "▸"}
+              </button>
+              <small style={{ width: 34 }}>p{h.page}</small>
+              <select
+                value={role}
+                onChange={(ev) => {
+                  const v = ev.target.value;
+                  if (v === roleOf(h.ai)) change(h.id, { level: undefined, box: undefined });
+                  else if (v.startsWith("L")) change(h.id, { level: Number(v.slice(1)), box: undefined });
+                  else change(h.id, { box: v.slice(4), level: undefined });
+                }}
+              >
+                {[1, 2, 3, 4].map((l) => (
+                  <option key={l} value={"L" + l}>Level {l}</option>
+                ))}
+                {BOX_TYPES.map((b) => (
+                  <option key={b} value={"box:" + b}>Box: {b.replace(/_/g, " ")}</option>
+                ))}
+              </select>
+              <input
+                className="grow"
+                value={e.title ?? h.text}
+                onChange={(ev) => change(h.id, { title: ev.target.value === h.text ? undefined : ev.target.value })}
+              />
+              <small style={{ color: "#888" }}>AI: {roleOf(h.ai).replace("box:", "")}</small>
+            </div>
+            {open.has(h.id) && (
+              <div style={{ marginLeft: (Math.min(level, 5) - 1) * 16 + 28, whiteSpace: "pre-wrap", fontSize: 12,
+                            border: "1px solid #333", borderRadius: 8, padding: 8, margin: "4px 0 8px", color: "#ccc" }}>
+                {h.preview || "(nothing directly under this heading)"}
+                <div style={{ color: "#888", marginTop: 4 }}>{h.size} items below</div>
+              </div>
+            )}
+          </div>
+        );
+      })}
+      <button
+        className="primary"
+        onClick={() =>
+          run(async () => {
+            await api("library/parts/" + part.id + "/edits", { edits });
+            await api("library/parts/" + part.id + "/rebuild", {});
+            await done();
+          })
+        }
+      >
+        Save &amp; rebuild
+      </button>
+    </>
+  );
+}
+
+const formulaOk = (tex) => {
+  try { katex.renderToString(tex, { throwOnError: true }); return true; } catch { return false; }
+};
+
+function ReviewFormulas({ part, run, done }) {
+  const [data, setData] = useState(null);
+  const [edits, setEdits] = useState({});
+  const [onlyBad, setOnlyBad] = useState(false);
+  const [removed, setRemoved] = useState(new Set());
+  useEffect(() => {
+    api("library/parts/" + part.id + "/review").then((d) => {
+      setData(d);
+      setEdits(d.formulaEdits || {});
+      setRemoved(new Set(d.formulaRemoved || []));
+    });
+  }, [part.id]);
+  if (!data) return <p>Loading…</p>;
+  if (!data.formulas.length) return <p>No formulas yet. Click <b>Rebuild</b> on this part once, then open Review again.</p>;
+  const rows = data.formulas.map((f) => {
+    const original = data.latex[f.ref] ?? f.hint ?? "";
+    const tex = edits[f.ref] ?? original;
+    return { ...f, original, tex, ok: formulaOk(tex) };
+  });
+  const bad = rows.filter((r) => !r.ok && !removed.has(r.ref)).length;
+  return (
+    <>
+      <div className="line" style={{ gap: 10 }}>
+        <span className="grow">{rows.length} formulas · <b style={{ color: bad ? "#e66" : "#4caf8a" }}>{bad} invalid</b></span>
+        <label><input type="checkbox" checked={onlyBad} onChange={(e) => setOnlyBad(e.target.checked)} /> Show only problems</label>
+      </div>
+      {rows.filter((r) => !onlyBad || (!r.ok && !removed.has(r.ref))).map((r) => (
+        <div key={r.ref} style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10, alignItems: "center",
+                                  borderTop: "1px solid #333", padding: "8px 0", opacity: removed.has(r.ref) ? 0.4 : 1, }}>
+          <div>
+            <small>p{r.page}</small>
+            <img src={`/api/library/parts/${part.id}/file/formulas/${r.img}`} alt="formula"
+                 style={{ maxWidth: "100%", background: "#fff", borderRadius: 4, display: "block" }} />
+            <label style={{ display: "flex", gap: 6, fontSize: 12 }}>
+              <input
+                type="checkbox"
+                checked={removed.has(r.ref)}
+                onChange={(e) => setRemoved((s) => {
+                  const n = new Set(s);
+                  e.target.checked ? n.add(r.ref) : n.delete(r.ref);
+                  return n;
+                })}
+              />
+              Not a formula (remove)
+            </label>
+          </div>
+          <textarea
+            rows={3}
+            style={{ border: "1px solid " + (r.ok ? "#999" : "#e66"), borderRadius: 8, padding: 6, background: "#fff", color: "#111", fontFamily: "monospace", fontSize: 12 }}
+            value={r.tex}
+            onChange={(e) => {
+              const v = e.target.value;
+              setEdits((all) => {
+                const next = { ...all };
+                if (v === r.original) delete next[r.ref]; else next[r.ref] = v;
+                return next;
+              });
+            }}
+          />
+          <div>
+            {r.ok
+              ? <span dangerouslySetInnerHTML={{ __html: katex.renderToString(r.tex, { displayMode: true, throwOnError: false }) }} />
+              : <b style={{ color: "#e66" }}>Invalid LaTeX</b>}
+            {edits[r.ref] !== undefined && <small> · edited</small>}
+          </div>
+        </div>
+      ))}
+      <button className="primary" onClick={() => run(async () => {
+        await api("library/parts/" + part.id + "/formula-edits", { edits, remove: [...removed] });
+        await api("library/parts/" + part.id + "/rebuild", {});
+        await done();
+      })}>Save &amp; rebuild</button>
+    </>
+  );
+}
+
+function ReviewFigures({ part, run, done }) {
+  const [data, setData] = useState(null);
+  const [remove, setRemove] = useState(new Set());
+  const [captions, setCaptions] = useState({});
+  useEffect(() => {
+    api("library/parts/" + part.id + "/review").then((d) => {
+      setData(d);
+      setRemove(new Set(d.figureEdits?.remove || []));
+      setCaptions(d.figureEdits?.captions || {});
+    });
+  }, [part.id]);
+  if (!data) return <p>Loading…</p>;
+  if (!data.figures.length) return <p>No figures yet. Click <b>Rebuild</b> on this part once, then open Review again.</p>;
+  return (
+    <>
+      <p>{data.figures.length} figures · {remove.size} removed. Tick <b>Remove</b> for decorative pictures (title images, icons).</p>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))", gap: 12 }}>
+        {data.figures.map((f) => {
+          const off = remove.has(f.ref);
+          return (
+            <div key={f.ref} style={{ border: "1px solid #444", borderRadius: 8, padding: 8, opacity: off ? 0.4 : 1 }}>
+              <img src={`/api/library/parts/${part.id}/file/figures/${f.id}.png`} alt={f.id}
+                   style={{ width: "100%", height: 140, objectFit: "contain", background: "#fff", borderRadius: 4 }} />
+              <small>{f.id} · p{f.page}</small>
+              <label style={{ display: "flex", gap: 6 }}>
+                <input type="checkbox" checked={off} onChange={(e) => setRemove((s) => {
+                  const n = new Set(s);
+                  e.target.checked ? n.add(f.ref) : n.delete(f.ref);
+                  return n;
+                })} />
+                Remove
+              </label>
+              <textarea
+                rows={2}
+                style={{ width: "100%", border: "1px solid #999", borderRadius: 6, padding: 4, background: "#fff", color: "#111", fontSize: 12 }}
+                placeholder="Caption"
+                value={captions[f.ref] ?? f.caption}
+                onChange={(e) => setCaptions((c) => ({ ...c, [f.ref]: e.target.value }))}
+              />
+            </div>
+          );
+        })}
+      </div>
+      <button className="primary" onClick={() => run(async () => {
+        await api("library/parts/" + part.id + "/figure-edits", { remove: [...remove], captions });
+        await api("library/parts/" + part.id + "/rebuild", {});
+        await done();
+      })}>Save &amp; rebuild</button>
+    </>
+  );
+}
+
+function Review(props) {
+  const [tab, setTab] = useState("headings");
+  return (
+    <>
+      <div className="line" style={{ gap: 6, justifyContent: "flex-start", marginBottom: 10 }}>
+        {["headings", "formulas", "figures"].map((t) => (
+          <button key={t} className={tab === t ? "primary" : ""} onClick={() => setTab(t)}>
+            {t[0].toUpperCase() + t.slice(1)}
+          </button>
+        ))}
+      </div>
+      {tab === "headings" && <ReviewTree {...props} />}
+      {tab === "formulas" && <ReviewFormulas {...props} />}
+      {tab === "figures" && <ReviewFigures {...props} />}
+    </>
+  );
+}
+
+
 function ProcessingOverlay({ doc }) {
   const s = doc.ingest;
   const [shown, setShown] = useState(0);
@@ -190,8 +449,11 @@ export default function App() {
     [qDocs, setQDocs] = useState([]),
     [qLevel, setQLevel] = useState("standard"),
     [qExamples, setQExamples] = useState(""),
-    [qContext, setQContext] = useState("");
-    
+    [qContext, setQContext] = useState(""),
+    [review, setReview] = useState(null),
+    [contents, setContents] = useState(null);
+
+
   const end = useRef(),
     input = useRef();
   const user = session?.user,
@@ -269,6 +531,7 @@ export default function App() {
   }, [!!libProcessing]);
   useEffect(() => {
     setScope(null);
+    setContents(null);
     setQPart(null);
     try { setQContext(localStorage.getItem("quizContext:" + id) || ""); } catch { setQContext(""); }
     setQDocs([]);
@@ -445,6 +708,7 @@ export default function App() {
             doc={{ name: `${libProcessing.title} (${libProcessing.fileName}, pp ${libProcessing.first}–${libProcessing.last})`, ingest: libProcessing.status }}
           />
         )}
+        
         <header>
           <button
             className="hamb"
@@ -888,7 +1152,7 @@ export default function App() {
                   <div className="eyebrow">Chapters</div>
                   <button
                     className={"row " + (!scope ? "selected" : "")}
-                    onClick={() => setScope(null)}
+                    onClick={() => { setScope(null); setContents(null); }}
                   >
                     Whole workspace
                   </button>
@@ -898,15 +1162,27 @@ export default function App() {
                       {o.nodes
                         .filter((n) => n.level >= 2 && n.level <= 4)
                         .map((n, i) => (
-                          <button
-                            key={i}
-                            className={"row " + (scope?.part === o.part && scope.path === n.path ? "selected" : "")}
-                            style={{ paddingLeft: 8 + (n.level - 2) * 14 }}
-                            title={n.path}
-                            onClick={() => setScope({ part: o.part, path: n.path, title: n.title })}
-                          >
-                            {n.title}
-                          </button>
+                          <div key={i} style={{ display: "flex", alignItems: "center", paddingLeft: (n.level - 2) * 14 }}>
+                            <button
+                              aria-label={"Show the text under " + n.title}
+                              title="Show the text under this heading"
+                              style={{ width: 22, flex: "none", padding: 0 }}
+                              onClick={() => {
+                                if (contents?.path === n.path && contents?.part === o.part) return setContents(null);
+                                api(`w/${id}/preview?part=${o.part}&path=${encodeURIComponent(n.path)}`)
+                                  .then((d) => setContents({ title: n.title, path: n.path, ...d }))
+                                  .catch(() => setContents(null));
+                              }}
+                            >
+                              {contents?.path === n.path && contents?.part === o.part ? "▾" : "▸"}
+                            </button>
+                            <button
+                              className={"row " + (scope?.part === o.part && scope.path === n.path ? "selected" : "")}
+                              onClick={() => setScope({ part: o.part, path: n.path, title: n.title })}
+                            >
+                              {n.title}
+                            </button>
+                          </div>
                         ))}
                     </div>
                   ))}
@@ -940,6 +1216,34 @@ export default function App() {
                           </button>
                         )}
                       </div>
+                    )}
+                                        {contents && (
+                      <details open className="contents" style={{ border: "1px solid #444", borderRadius: 10, padding: 10, marginBottom: 16 }}>
+                        <summary>
+                          <b>Contents of {contents.title}</b> · {contents.items.length} chunks{" "}
+                          <button onClick={(e) => { e.preventDefault(); setContents(null); }} aria-label="Close">×</button>
+                        </summary>
+                        {!contents.items.length && <p>No text under this heading.</p>}
+                        {contents.items.map((it, i) => (
+                          <details key={i} style={{ borderTop: "1px solid #333", padding: "6px 0" }}>
+                            <summary>
+                              {it.title}
+                              {it.box ? ` [${it.box.replace(/_/g, " ")}]` : ""} · p. {it.page}
+                            </summary>
+                            <RichText text={it.text} />
+                            {it.figures?.length > 0 && (
+                              <div className="line" style={{ justifyContent: "flex-start", gap: 8, flexWrap: "wrap" }}>
+                                {it.figures.map((f) => (
+                                  <a key={f} href={`/api/w/${id}/figure/${contents.part}/${f}`} target="_blank" rel="noreferrer">
+                                    <img src={`/api/w/${id}/figure/${contents.part}/${f}`} alt={f}
+                                         style={{ height: 80, borderRadius: 6, border: "1px solid #444", background: "#fff" }} />
+                                  </a>
+                                ))}
+                              </div>
+                            )}
+                          </details>
+                        ))}
+                      </details>
                     )}
                     {[...detail.history, ...(reply ? [reply] : [])].map(
                       ({ q, answer, sources }, i) => (
@@ -1066,7 +1370,11 @@ export default function App() {
             if (e.target === e.currentTarget && !busy) show("");
           }}
         >
-          <section className="card" role="dialog" aria-label={panel}>
+          <section
+            className={"card" + (["Review", "Library"].includes(panel) ? " wide" : "")}
+            role="dialog"
+            aria-label={panel}
+          >
             <div className="line">
               <h2>{panel}</h2>
               <button
@@ -1266,7 +1574,7 @@ export default function App() {
                   ))}
                 </>
               )}
-
+              
               {panel === "Library" && library && (
                 <>
                   <label className="upload">
@@ -1334,6 +1642,22 @@ export default function App() {
                               >
                                 Retry
                               </button>
+                            )}
+                            {["done", "error"].includes(p.status.stage) && (
+                              <button
+                                title="Remake chunks and search from saved results (seconds)"
+                                onClick={() =>
+                                  run(async () => {
+                                    await api("library/parts/" + p.id + "/rebuild", {});
+                                    await loadLibrary();
+                                  })
+                                }
+                              >
+                                Rebuild
+                              </button>
+                            )}
+                            {p.status.stage === "done" && (
+                              <button onClick={() => { setReview(p); show("Review"); }}>Review</button>
                             )}
                             <button
                               aria-label="Delete part"
@@ -1406,6 +1730,18 @@ export default function App() {
                     </>
                   )}
                 </>
+              )}
+
+              {panel === "Review" && review && (
+                <Review
+                  part={review}
+                  run={run}
+                  done={async () => {
+                    await loadLibrary();
+                    setReview(null);
+                    show("");
+                  }}
+                />
               )}
               
               {panel === "Settings" && (

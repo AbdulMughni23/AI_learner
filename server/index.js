@@ -112,7 +112,7 @@ async function startIngest(w, pdf, first, last) {
   const r = await fetch(STUDY + "/ingest", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ pdf, out, first, last, model: w.provider === "openrouter" ? w.model : "" }),
+    body: JSON.stringify({ pdf, out, first, last, model: w.provider === "openrouter" ? w.model : "",start }),
     signal: AbortSignal.timeout(15000),
   }).catch(() => null);
   if (!r?.ok) {
@@ -480,11 +480,11 @@ function partStatus(p) {
     return { stage: "waiting", percent: 0, message: "" };
   }
 }
-async function startPart(pdf, out, first, last, model) {
+async function startPart(pdf, out, first, last, model, start = "parse") {
   const r = await fetch(STUDY + "/ingest", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ pdf, out, first, last, model }),
+    body: JSON.stringify({ pdf, out, first, last, model, start }),
     signal: AbortSignal.timeout(15000),
   }).catch(() => null);
   if (!r?.ok) {
@@ -587,6 +587,99 @@ app.post("/api/library/parts/:part/process", async (req, res) => {
   res.json({ ok: true });
 });
 
+// Fast rebuild: chunks + embeddings from saved results (after manual corrections)
+app.post("/api/library/parts/:part/rebuild", async (req, res) => {
+  staff(req);
+  const p = ownPart(req);
+  check(fs.existsSync(path.join(partDir(p), "chapter.json")), "Process this part first.", 409);
+  await startPart(p.pdf, partDir(p), p.first, p.last, "", "rebuild");
+  res.json({ ok: true });
+});
+
+const BOX_TYPES = ["objectives", "learning_tip", "questions", "key_definitions", "investigation",
+  "investigation_title", "worked_example", "activity", "command_word", "term", "other_box"];
+// Headings + AI decisions + my edits, for the Review screen
+app.get("/api/library/parts/:part/headings", (req, res) => {
+  staff(req);
+  const d = partDir(ownPart(req));
+  const read = (f, def) => { try { return JSON.parse(fs.readFileSync(path.join(d, f), "utf8")); } catch { return def; } };
+  res.json({ headings: read("headings.json", []), edits: read("edits.json", {}) });
+});
+// Save my edits (applied on top of the AI's decisions at the next rebuild)
+app.post("/api/library/parts/:part/edits", (req, res) => {
+  staff(req);
+  const p = ownPart(req);
+  const input = req.body?.edits;
+  check(input && typeof input === "object", "No edits.", 400);
+  const out = {};
+  for (const [k, e] of Object.entries(input).slice(0, 3000)) {
+    const id = Number(k);
+    if (!Number.isInteger(id) || id < 0 || !e || typeof e !== "object") continue;
+    const v = {};
+    if (e.level !== undefined) {
+      check([1, 2, 3, 4].includes(Number(e.level)), "Levels are 1 to 4.");
+      v.level = Number(e.level);
+    } else if (e.box !== undefined) {
+      check(BOX_TYPES.includes(e.box), "Unknown box type.");
+      v.box = e.box;
+    }
+    if (e.title) v.title = clean(e.title, 200);
+    if (e.section_title) v.section_title = clean(e.section_title, 200);
+    if (Object.keys(v).length) out[id] = v;
+  }
+  fs.writeFileSync(path.join(partDir(p), "edits.json"), JSON.stringify(out));
+  res.json({ ok: true });
+});
+
+const readJSON = (dir, f, def) => { try { return JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")); } catch { return def; } };
+// Formula and figure data for the Review screen
+app.get("/api/library/parts/:part/review", (req, res) => {
+  staff(req);
+  const d = partDir(ownPart(req));
+  res.json({
+    formulas: readJSON(d, "formulas_index.json", []),
+    latex: readJSON(d, "formulas.json", {}),
+    formulaEdits: readJSON(d, "formula_edits.json", {}),
+    formulaRemoved: readJSON(d, "formula_removed.json", []),
+    figures: readJSON(d, "figures_index.json", []),
+    figureEdits: readJSON(d, "figure_edits.json", { remove: [], captions: {} }),
+  });
+});
+// Images for the Review screen (formula crops, figures)
+app.get("/api/library/parts/:part/file/:kind/:name", (req, res) => {
+  staff(req);
+  const p = ownPart(req);
+  check(["formulas", "figures"].includes(req.params.kind) && /^[A-Za-z0-9_.-]+\.png$/.test(req.params.name), "Not found.", 404);
+  const f = path.join(partDir(p), req.params.kind, req.params.name);
+  check(fs.existsSync(f), "Not found.", 404);
+  res.sendFile(f);
+});
+// Save formula corrections: { "#/texts/123": "v = u + at" }
+app.post("/api/library/parts/:part/formula-edits", (req, res) => {
+  staff(req);
+  const p = ownPart(req);
+  const out = {};
+  for (const [ref, tex] of Object.entries(req.body?.edits || {}).slice(0, 3000))
+    if (/^#\/texts\/\d+$/.test(ref) && typeof tex === "string" && tex.trim()) out[ref] = tex.slice(0, 2000);
+  fs.writeFileSync(path.join(partDir(p), "formula_edits.json"), JSON.stringify(out));
+  res.json({ ok: true });
+});
+// Save figure corrections: { remove: [refs], captions: { ref: text } }
+app.post("/api/library/parts/:part/figure-edits", (req, res) => {
+  staff(req);
+  const p = ownPart(req);
+  const ok = (r) => /^#\/(pictures|texts|tables)\/\d+$/.test(r);
+  const remove = (Array.isArray(req.body?.remove) ? req.body.remove : []).filter(ok).slice(0, 3000);
+  const captions = {};
+  for (const [ref, t] of Object.entries(req.body?.captions || {}).slice(0, 3000))
+    if (ok(ref) && typeof t === "string" && t.trim()) captions[ref] = t.slice(0, 500);
+  fs.writeFileSync(path.join(partDir(p), "figure_edits.json"), JSON.stringify({ remove, captions }));
+  const removed = (Array.isArray(req.body?.remove) ? req.body.remove : [])
+    .filter((r) => /^#\/texts\/\d+$/.test(r)).slice(0, 3000);
+  fs.writeFileSync(path.join(partDir(p), "formula_removed.json"), JSON.stringify(removed));
+  res.json({ ok: true });
+});
+
 // Delete a part (blocked if used in a workspace)
 app.delete("/api/library/parts/:part", (req, res) => {
   staff(req);
@@ -643,6 +736,22 @@ app.get("/api/w/:id/tree", (req, res) => {
       }),
     };
   }));
+});
+
+// All chunks under one heading (and its subsections) of a linked part
+app.get("/api/w/:id/preview", (req, res) => {
+  const p = linkedPart(req.workspace.id, req.query.part);
+  check(p, "Not found.", 404);
+  const want = String(req.query.path || "");
+  const items = readJSON(partDir(p), "chunks.json", [])
+    .filter((c) => { const at = c.path.join(" › "); return at === want || at.startsWith(want + " › "); })
+    .slice(0, 60)
+    .map((c) => ({
+      title: c.path.slice(2).join(" › ") || c.path.join(" › "),
+      box: c.box, page: c.page, figures: c.figures,
+      text: c.text.split("\n\n").slice(1).join("\n\n"),
+    }));
+  res.json({ part: p.id, items });
 });
 
 app.get("/api/w/:id/figure/:part/:fig", (req, res) => {

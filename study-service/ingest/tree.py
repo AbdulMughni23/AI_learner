@@ -58,12 +58,17 @@ def structure(items, out, progress, batch_size=80, context_size=8, model=""):
         if x["kind"] != "heading":
             continue
         x["id"], x["snippet"], x["size"] = len(heads), "", 0
+        parts = []
         for y in items[idx + 1:]:
             if y["kind"] == "heading":
                 break
             x["size"] += 1
             if y["kind"] == "text" and not x["snippet"]:
                 x["snippet"] = y["text"][:120]
+            parts.append(y["text"] if y["kind"] == "text"
+                         else f"[{y['kind']}: {y['text']}]" if y["kind"] in ("picture", "table")
+                         else f"[formula] {y['text']}")
+        x["preview"] = "\n\n".join(parts)[:1500]  # what's under this heading, for the Review screen
         heads.append(x)
 
     def check(data, batch, prev):
@@ -155,6 +160,29 @@ def structure(items, out, progress, batch_size=80, context_size=8, model=""):
         got.update(part)
         prev = last_level([part[h["id"]] for h in batch], prev)
 
+    # Save the headings + AI decisions for the Review screen, then apply the teacher's edits on top
+    (out / "headings.json").write_text(json.dumps(
+        [{"id": h["id"], "text": h["text"], "page": h["page"], "size": h["size"], "ai": got[h["id"]],
+          "preview": h.get("preview", "")} for h in heads],
+        ensure_ascii=False), encoding="utf-8")
+    edits_file = out / "edits.json"
+    for k, e in (json.loads(edits_file.read_text(encoding="utf-8")) if edits_file.exists() else {}).items():
+        i = int(k)
+        if i not in got:
+            continue
+        d = dict(got[i])
+        if "level" in e:
+            d.pop("box", None)
+            d["level"] = int(e["level"])
+        elif "box" in e:
+            d.pop("level", None)
+            d["box"] = e["box"]
+        if e.get("title"):
+            d["title"] = e["title"]
+        if e.get("section_title") and d.get("missing_section"):
+            d["missing_section"], d["section_edited"] = e["section_title"], True
+        got[i] = d
+
     tree, current, box = [], None, None
 
     def new_node(level, title, page):
@@ -166,15 +194,15 @@ def structure(items, out, progress, batch_size=80, context_size=8, model=""):
         if x["kind"] == "heading":
             e = got[x["id"]]
             if e.get("missing_section"):
-                current, box = new_node(3, e["missing_section"] + " (suggested)", x["page"]), None
+                current, box = new_node(3, e["missing_section"] + ("" if e.get("section_edited") else " (suggested)"), x["page"]), None
             if "box" in e:
                 if e["box"] in ("term", "investigation_title"):
                     current = current or new_node(1, "(before first heading)", x["page"])
-                    current["blocks"].append({"kind": "text", "text": x["text"], "page": x["page"], "box": box, "ref": x["ref"]})
+                    current["blocks"].append({"kind": "text", "text": e.get("title") or x["text"], "page": x["page"], "box": box, "ref": x["ref"]})
                 else:
                     box = e["box"]
                 continue
-            current, box = new_node(e["level"], x["text"], x["page"]), None
+            current, box = new_node(e["level"], e.get("title") or x["text"], x["page"]), None
             continue
         current = current or new_node(1, "(before first heading)", x["page"])
         current["blocks"].append({k: x[k] for k in ("kind", "text", "page", "ref")} | {"box": box})
