@@ -740,6 +740,7 @@ app.get("/api/w/:id/tree", (req, res) => {
 
 // All chunks under one heading (and its subsections) of a linked part
 app.get("/api/w/:id/preview", (req, res) => {
+  check(req.user.role !== "student", "Staff only.", 403);
   const p = linkedPart(req.workspace.id, req.query.part);
   check(p, "Not found.", 404);
   const want = String(req.query.path || "");

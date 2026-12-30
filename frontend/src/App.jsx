@@ -1163,7 +1163,7 @@ export default function App() {
                         .filter((n) => n.level >= 2 && n.level <= 4)
                         .map((n, i) => (
                           <div key={i} style={{ display: "flex", alignItems: "center", paddingLeft: (n.level - 2) * 14 }}>
-                            <button
+                            {staff ?(<button
                               aria-label={"Show the text under " + n.title}
                               title="Show the text under this heading"
                               style={{ width: 22, flex: "none", padding: 0 }}
@@ -1176,6 +1176,10 @@ export default function App() {
                             >
                               {contents?.path === n.path && contents?.part === o.part ? "▾" : "▸"}
                             </button>
+                            ) : (
+                              <span style={{ width: 22, flex: "none" }} />
+                            )}
+
                             <button
                               className={"row " + (scope?.part === o.part && scope.path === n.path ? "selected" : "")}
                               onClick={() => setScope({ part: o.part, path: n.path, title: n.title })}
